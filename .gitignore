@@ -1,0 +1,40 @@
+# Allowlist: everything at the top level is ignored unless it is listed
+# below, so a new file stays out until someone deliberately adds it here.
+/*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/CODE_OF_CONDUCT.md
+!/SECURITY.md
+!/.github/
+!/docs/
+!/LICENSE-APACHE
+!/LICENSE-MIT
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/tsconfig.build.json
+!/biome.json
+!/src/
+!/test/
+!/tools/
+
+# Never commit these anywhere in the tree.
+node_modules/
+dist/
+*.wasm
+*.tgz
+core.[0-9]*
+*.prof
+*.cpuprofile
+*.heapsnapshot
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.swp
+*~
+.DS_Store

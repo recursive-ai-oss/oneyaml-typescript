@@ -1,0 +1,77 @@
+{
+  "name": "oneyaml",
+  "version": "0.0.0",
+  "private": true,
+  "description": "JSON-style YAML 1.2 and comment-preserving editing for TypeScript and JavaScript, with JSON Patch and drop-in modules for js-yaml 4 and yaml 2",
+  "keywords": [
+    "yaml",
+    "yml",
+    "yaml-parser",
+    "parser",
+    "parse",
+    "stringify",
+    "comments",
+    "lossless",
+    "json-patch",
+    "merge-patch",
+    "config",
+    "typescript"
+  ],
+  "homepage": "https://github.com/recursive-ai-oss/oneyaml-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/recursive-ai-oss/oneyaml-typescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/recursive-ai-oss/oneyaml-typescript.git"
+  },
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/standalone.js",
+      "workerd": "./dist/standalone.js",
+      "edge-light": "./dist/standalone.js",
+      "module": "./dist/standalone.js",
+      "node": "./dist/index.js",
+      "default": "./dist/standalone.js"
+    },
+    "./compat/js-yaml": {
+      "types": "./dist/compat/js-yaml/index.d.ts",
+      "default": "./dist/compat/js-yaml/index.js"
+    },
+    "./compat/yaml": {
+      "types": "./dist/compat/yaml/index.d.ts",
+      "default": "./dist/compat/yaml/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "scripts": {
+    "build": "node --import ./tools/typescript.js tools/build.ts",
+    "format": "biome check --write .",
+    "gate": "node --import ./tools/typescript.js tools/gate.ts",
+    "lint": "biome ci .",
+    "prepublishOnly": "npm run gate",
+    "test": "node --import ./tools/typescript.js tools/test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/js-yaml": "4.0.9",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "js-yaml": "4.3.2",
+    "typescript": "^7.1.2",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      tools:
+        patterns: ["*"]
+    ignore:
+      # Pinned to the versions the drop-in modules follow.
+      - dependency-name: js-yaml
+      - dependency-name: "@types/js-yaml"
+      - dependency-name: yaml
+      # Its major version is that of the oldest Node the code is written for.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
