@@ -1,7 +1,8 @@
 // A block scalar on a last line that has no line break reads without a final
-// break. An edit keeps every value, so it changes the header of such a scalar
-// when text comes to follow it, and ends the line of one that comes to stand
-// last with a value that ends in a break.
+// break. An edit keeps every value, so such a scalar keeps its header when it
+// is set to another value without one, the header changes when text comes to
+// follow it, and the line of a scalar that comes to stand last with a value
+// that ends in a break is ended.
 import { isBreakAt } from "./lines.ts";
 import * as S from "./syntax.ts";
 import {
@@ -56,6 +57,28 @@ function endsInSpaces(text: string): boolean {
   let i = text.length;
   while (i > 0 && text.charCodeAt(i - 1) === 0x20) i--;
   return i < text.length && (i === 0 || isBreakAt(text, i - 1));
+}
+
+/**
+ * Whether a block scalar that reads `old` can be given `value` under the header
+ * it has, its text running to `end` in `text`, which runs to the end of the
+ * input. Without a line break after it, the header gives the value none.
+ */
+export function staysOpen(text: string, end: number, old: string, value: string): boolean {
+  return (
+    // Nothing but the rest of its last line follows the scalar, and no break.
+    unterminated(text) &&
+    !isBreakAt(text, end - 1) &&
+    !/[\r\n]/.test(text.slice(end)) &&
+    !endsInSpaces(text) &&
+    // A value with a final break is given one in the file.
+    !old.endsWith("\n") &&
+    // These need another header: the empty string, a value with a final break,
+    // and one whose last line of spaces would read as ending in a break.
+    value !== "" &&
+    !value.endsWith("\n") &&
+    !endsInSpaces(value)
+  );
 }
 
 /**

@@ -79,7 +79,13 @@ import {
   tagOfNode,
   textOf,
 } from "./tree.ts";
-import { atEndOfInput, openScalar, strippedHeader, unterminated } from "./unterminated.ts";
+import {
+  atEndOfInput,
+  openScalar,
+  staysOpen,
+  strippedHeader,
+  unterminated,
+} from "./unterminated.ts";
 import {
   gapOf,
   lineBefore,
@@ -669,6 +675,8 @@ export class Editor {
     const wasEmpty = node.kind === SCALAR && ps === st && st === en;
     const lineBreak = this.breakNear(text, en);
     let block: string | null = null;
+    // Whether the block ends the input and keeps its header, with no break.
+    let open = false;
     let content: string;
     // The comment on a block scalar's header line stays with the entry.
     const note = oldBlock ? headerComment(text, st) : "";
@@ -677,7 +685,8 @@ export class Editor {
     } else {
       const string = !item.plain && item.tag !== BINARY;
       if (string && oldBlock && !inFlow) {
-        block = this.blockFor(chain, win, item.text, lineBreak);
+        const laid = this.blockFor(chain, win, item.text, lineBreak);
+        if (laid !== null) ({ text: block, open } = laid);
       } else if (
         string &&
         item.text.includes("\n") &&
@@ -720,13 +729,25 @@ export class Editor {
       full += lineBreak;
     }
     const stop = prefix.length + written.length;
-    this.commit(chain, win, a, b, full, prefix.length, stop, wrap, rec);
+    this.commit(chain, win, a, b, full, prefix.length, stop, wrap, rec, open);
+    // Its header is made to strip if text comes to follow it.
+    if (open) this.open = targetOf(chain);
   }
 
-  /** A literal or folded scalar laid out like the old one, or `null`. */
-  private blockFor(chain: Chain, win: Window, value: string, lineBreak: string): string | null {
+  /**
+   * A literal or folded scalar laid out like the old one, or `null`. It is
+   * `open` if it ends the input and keeps a header that would give its value a
+   * final break, were its line to end.
+   */
+  private blockFor(
+    chain: Chain,
+    win: Window,
+    value: string,
+    lineBreak: string,
+  ): { text: string; open: boolean } | null {
     const { holder: parent } = chain[chain.length - 1] as Step;
-    const style = scalarStyle(targetOf(chain));
+    const node = targetOf(chain);
+    const style = scalarStyle(node);
     const { text, st, en, ext } = win;
     header.lastIndex = st;
     const found = header.exec(text) as RegExpExecArray;
@@ -767,8 +788,20 @@ export class Editor {
     } else if (ext > en && isBreakAt(text, ext - 1)) {
       body += lineBreak;
     }
-    const end = lineEnd(body, 0);
-    return body.slice(0, end) + headerComment(text, st) + body.slice(end);
+    let end = lineEnd(body, 0);
+    const [behind, next] = win.behind[win.behind.length - 1] as Ref;
+    const open =
+      chomp !== "-" &&
+      behind === this.stream &&
+      next === sizeOf(this.stream) &&
+      staysOpen(text, ext, S.scalarValue(node.syn, node.rec), value);
+    if (open) {
+      // The old header as it was, unless the value now needs an indicator.
+      const kept = digit === undefined ? body.slice(0, body.indexOf("-")) + chomp : found[0];
+      body = kept + body.slice(end);
+      end = kept.length;
+    }
+    return { text: body.slice(0, end) + headerComment(text, st) + body.slice(end), open };
   }
 
   private blockOverCollection(
