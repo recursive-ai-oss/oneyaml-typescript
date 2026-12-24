@@ -33,10 +33,10 @@ than the lowest of the other libraries, to do a task on a file of 1 MB:
 
 <!-- generated:memory-more -->
 - **Node:** oneyaml uses more in 1 of 3 rows:
-  - `dump records-1m`: 21.6 MB, 1.10 times the 19.6 MB of js-yaml 4
+  - `dump records-1m`: 20.9 MB, 1.03 times the 20.3 MB of js-yaml 4, which is level in practice
 - **Bun:** oneyaml uses more in 2 of 3 rows:
-  - `load records-1m`: 32.7 MB, 1.51 times the 21.6 MB of Bun.YAML
-  - `dump records-1m`: 27.2 MB, 6.45 times the 4.2 MB of Bun.YAML
+  - `load records-1m`: 28.9 MB, 1.35 times the 21.4 MB of Bun.YAML
+  - `dump records-1m`: 26.0 MB, 6.22 times the 4.2 MB of Bun.YAML
 <!-- end generated -->
 
 ## Results
@@ -143,9 +143,9 @@ together, and lower. The tables are of runs with the default settings.
 <!-- generated:memory-node -->
 | Row               | oneyaml          | js-yaml 4        | js-yaml 5        | yaml 2              | oneyaml / lowest other |
 | ----------------- | ---------------- | ---------------- | ---------------- | ------------------- | ---------------------- |
-| `load records-1m` | 20.8 (18.7–20.9) | 21.5 (20.1–23.9) | 48.4 (46.0–50.0) | 135.6 (129.3–138.9) | 0.97                   |
-| `dump records-1m` | 21.6 (19.6–22.1) | 19.6 (19.1–20.2) | 54.7 (46.9–56.6) | 58.3 (52.5–58.7)    | 1.10                   |
-| `edit records-1m` | 20.7 (20.1–21.0) | –                | –                | 147.6 (144.6–150.1) | 0.14                   |
+| `load records-1m` | 20.5 (18.4–23.6) | 21.9 (21.4–22.5) | 49.0 (46.3–54.7) | 136.9 (131.3–146.4) | 0.94                   |
+| `dump records-1m` | 20.9 (20.5–21.9) | 20.3 (19.0–22.1) | 55.8 (53.8–57.0) | 56.4 (52.7–67.6)    | 1.03                   |
+| `edit records-1m` | 20.9 (19.3–23.2) | –                | –                | 148.7 (142.8–158.1) | 0.14                   |
 <!-- end generated -->
 
 ### Bun
@@ -153,16 +153,16 @@ together, and lower. The tables are of runs with the default settings.
 <!-- generated:memory-bun -->
 | Row               | oneyaml          | js-yaml 4        | js-yaml 5        | yaml 2              | Bun.YAML         | oneyaml / lowest other |
 | ----------------- | ---------------- | ---------------- | ---------------- | ------------------- | ---------------- | ---------------------- |
-| `load records-1m` | 32.7 (24.1–37.4) | 33.5 (24.5–35.3) | 45.5 (37.7–50.3) | 102.3 (95.4–110.2)  | 21.6 (21.3–22.4) | 1.51                   |
-| `dump records-1m` | 27.2 (23.8–28.6) | 36.5 (30.8–39.1) | 46.8 (41.3–50.0) | 66.7 (59.0–69.5)    | 4.2 (3.6–4.5)    | 6.45                   |
-| `edit records-1m` | 38.6 (37.0–39.6) | –                | –                | 131.2 (125.9–136.0) | –                | 0.29                   |
+| `load records-1m` | 28.9 (22.3–36.6) | 27.1 (25.5–35.0) | 46.2 (38.2–49.9) | 105.9 (97.6–109.2)  | 21.4 (21.2–21.7) | 1.35                   |
+| `dump records-1m` | 26.0 (23.6–27.1) | 34.4 (31.1–37.7) | 43.1 (39.4–50.4) | 62.5 (58.7–65.7)    | 4.2 (3.9–4.3)    | 6.22                   |
+| `edit records-1m` | 38.0 (33.0–40.7) | –                | –                | 130.7 (121.7–152.1) | –                | 0.29                   |
 <!-- end generated -->
 
 <!-- generated:memory-runs -->
-| Results                                               | Runtime      | oneyaml revision                                                                                                  | CPU                                   | Cores | Date (UTC) |
-| ----------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----- | ---------- |
-| [memory-node.json](../bench/results/memory-node.json) | Node 26.15.1 | [`ddaa60d`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/ddaa60de12f0489ce759041664a311e96262f88a) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
-| [memory-bun.json](../bench/results/memory-bun.json)   | Bun 1.5.0    | [`ddaa60d`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/ddaa60de12f0489ce759041664a311e96262f88a) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
+| Results                                               | Runtime      | oneyaml revision                                                                                                           | CPU                                   | Cores | Date (UTC) |
+| ----------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----- | ---------- |
+| [memory-node.json](../bench/results/memory-node.json) | Node 26.15.1 | revision [`e73d17f`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/e73d17f78d39349d5b8b2b902878f6e9976eee05) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
+| [memory-bun.json](../bench/results/memory-bun.json)   | Bun 1.5.0    | revision [`e73d17f`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/e73d17f78d39349d5b8b2b902878f6e9976eee05) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
 <!-- end generated -->
 
 These were not measured on GitHub's runners. The result files have every run.

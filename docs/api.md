@@ -413,6 +413,9 @@ An error about a place in the input has all three of `line`, `column` and `offse
 and its message ends with the first two, as in `(line 3, column 1)`. For any other
 error, such as a failed edit, they are `undefined`.
 
+A syntax error points at the first character that cannot be part of any valid
+document. The drop-in modules mostly point where the libraries they replace do.
+
 LF, CR LF and a lone CR each end a line. For string input, `input.slice(offset)`
 starts at the error. For bytes, `offset` is an index into the text that
 `TextDecoder` returns, which leaves out a leading byte order mark.

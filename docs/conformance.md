@@ -16,20 +16,22 @@ We run both for each release and copy the results here.
 
 ## Results
 
-Run on TODO, with oneyaml at revision `TODO`, on Node TODO.
+Run on 2026-12-24, with oneyaml at
+revision [`e73d17f`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/e73d17f78d39349d5b8b2b902878f6e9976eee05), on
+Node 22.22.1.
 
 | Cases                                     | Count | Loose | Strict |
 | ----------------------------------------- | ----- | ----- | ------ |
-| yaml-test-suite: structure of valid input | 308   | TODO  | TODO   |
-| yaml-test-suite: invalid input            | 94    | TODO  | TODO   |
-| **yaml-test-suite: both of these**        | 402   | TODO  | TODO   |
-| yaml-test-suite: values of valid input    | 279   | TODO  | TODO   |
-| Our own: structure and values             | TODO  | TODO  | TODO   |
-| Our own: errors and where they point      | TODO  | TODO  | TODO   |
-| Our own: edits and patches                | TODO  | TODO  | TODO   |
-| Our own: written output                   | TODO  | TODO  | TODO   |
-| Our own: limits and hostile input         | TODO  | TODO  | TODO   |
-| **All**                                   | TODO  | TODO  | TODO   |
+| yaml-test-suite: structure of valid input | 308   | 308   | 308    |
+| yaml-test-suite: invalid input            | 94    | 94    | 83     |
+| **yaml-test-suite: both of these**        | 402   | 402   | 391    |
+| yaml-test-suite: values of valid input    | 279   | 278   | 278    |
+| Our own: structure and values             | 145   | 137   | 137    |
+| Our own: errors and where they point      | 110   | 110   | 110    |
+| Our own: edits and patches                | 514   | 512   | 512    |
+| Our own: written output                   | 33    | 32    | 32     |
+| Our own: limits and hostile input         | 72    | 72    | 72     |
+| **All**                                   | 1,555 | 1,543 | 1,532  |
 
 - **Loose** asks for the right outcome: for valid input exactly the expected
   structure, value or text, and for invalid input an error of any kind. Projects
@@ -45,8 +47,8 @@ Of the 402 cases, 279 also give the value of the file, which we compare with wha
 
 ## Cases that fail in both counts
 
-TODO of all cases fail in the loose count, and so in the strict one too. In one of
-them oneyaml refuses valid YAML: a mapping with both `1` and `1.0` as keys. The
+Twelve cases fail in the loose count, and so in the strict one too. In one of them
+oneyaml refuses valid YAML: a mapping with both `1` and `1.0` as keys. The
 others are about the value that comes out.
 
 ### JavaScript has one number type
@@ -81,25 +83,15 @@ gives the bytes it stands for, as a `Uint8Array`.
 
 ### The suite's expected result is wrong
 
-For TODO invalid files, the yaml-test-suite lists the wrong events before the error.
+For 11 invalid files, the yaml-test-suite lists the wrong events before the error.
 Some lists were copied from another case, and some leave out a marker or end a
-document that is still open. With the lists corrected, oneyaml passes TODO of 402 in
+document that is still open. With the lists corrected, oneyaml passes 402 of 402 in
 the strict count. The cases are `4H7K`, `BS4K`, `EB22`, `MUS6/01`, `T833` and
 `Y79Y/004` to `Y79Y/009`.
 
 We corrected one expected value too, and that one counts against us: `UGM3` lists
 the price `450.00` as the integer 450. oneyaml passes the case as it is published,
 but not as corrected, because of [the one number type](#javascript-has-one-number-type).
-
-### The error points to a place close by
-
-For TODO of our own invalid files, oneyaml reports the right kind of error, but a few
-characters away from the place that the case expects. The cases are
-`alias-without-a-name`, `block-mapping-on-the-document-start-line`,
-`byte-order-mark-after-a-block-entry-indicator`,
-`document-marker-in-an-unclosed-scalar`, `tab-before-a-block-mapping-key`,
-`tab-only-line-in-a-multi-line-quoted-value` and
-`value-indicator-after-a-root-scalar`.
 
 ## The drop-in modules
 

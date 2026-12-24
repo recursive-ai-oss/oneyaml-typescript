@@ -1,5 +1,5 @@
 {
- "revision": "ddaa60de12f0489ce759041664a311e96262f88a",
+ "revision": "e73d17f78d39349d5b8b2b902878f6e9976eee05",
  "runtime": {
   "name": "node",
   "version": "26.15.1"
@@ -14,7 +14,7 @@
   "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
   "cores": 32
  },
- "started": "2026-12-24T10:16:36.659Z",
+ "started": "2026-12-24T12:05:41.877Z",
  "rows": [
   {
    "row": "load records-1m",
@@ -22,37 +22,37 @@
    "library": "oneyaml",
    "samples": [
     {
-     "idle": 53328,
-     "peak": 72436
+     "idle": 54932,
+     "peak": 76296
     },
     {
-     "idle": 52316,
-     "peak": 73588
+     "idle": 54604,
+     "peak": 75572
     },
     {
-     "idle": 52860,
-     "peak": 74176
+     "idle": 55036,
+     "peak": 75044
     },
     {
-     "idle": 52740,
-     "peak": 74072
+     "idle": 55308,
+     "peak": 75884
     },
     {
-     "idle": 53548,
-     "peak": 74692
+     "idle": 54604,
+     "peak": 73456
     },
     {
-     "idle": 52564,
-     "peak": 74004
+     "idle": 54504,
+     "peak": 76752
     },
     {
-     "idle": 52980,
-     "peak": 73100
+     "idle": 54516,
+     "peak": 78712
     }
    ],
-   "low": 19108,
-   "median": 21272,
-   "high": 21440
+   "low": 18852,
+   "median": 20968,
+   "high": 24196
   },
   {
    "row": "load records-1m",
@@ -60,37 +60,37 @@
    "library": "js-yaml 4",
    "samples": [
     {
-     "idle": 53136,
-     "peak": 76676
+     "idle": 54800,
+     "peak": 76864
     },
     {
-     "idle": 52944,
-     "peak": 74920
+     "idle": 54984,
+     "peak": 77772
     },
     {
-     "idle": 52368,
-     "peak": 75468
+     "idle": 54828,
+     "peak": 76696
     },
     {
-     "idle": 52556,
-     "peak": 77056
+     "idle": 54472,
+     "peak": 77472
     },
     {
-     "idle": 53892,
-     "peak": 75312
+     "idle": 54768,
+     "peak": 77072
     },
     {
-     "idle": 53356,
-     "peak": 73936
+     "idle": 54388,
+     "peak": 76896
     },
     {
-     "idle": 52952,
-     "peak": 74308
+     "idle": 54892,
+     "peak": 77280
     }
    ],
-   "low": 20580,
-   "median": 21976,
-   "high": 24500
+   "low": 21868,
+   "median": 22388,
+   "high": 23000
   },
   {
    "row": "load records-1m",
@@ -98,37 +98,37 @@
    "library": "js-yaml 5",
    "samples": [
     {
-     "idle": 52960,
-     "peak": 104180
+     "idle": 55520,
+     "peak": 102940
     },
     {
-     "idle": 52624,
-     "peak": 102160
+     "idle": 54560,
+     "peak": 102184
     },
     {
-     "idle": 52752,
-     "peak": 101140
+     "idle": 55008,
+     "peak": 106004
     },
     {
-     "idle": 53608,
-     "peak": 103804
+     "idle": 55064,
+     "peak": 105264
     },
     {
-     "idle": 52908,
-     "peak": 100052
+     "idle": 54828,
+     "peak": 102776
     },
     {
-     "idle": 52656,
-     "peak": 102208
+     "idle": 54600,
+     "peak": 106504
     },
     {
-     "idle": 52860,
-     "peak": 102328
+     "idle": 51796,
+     "peak": 107772
     }
    ],
-   "low": 47144,
-   "median": 49536,
-   "high": 51220
+   "low": 47420,
+   "median": 50200,
+   "high": 55976
   },
   {
    "row": "load records-1m",
@@ -136,37 +136,37 @@
    "library": "yaml 2",
    "samples": [
     {
-     "idle": 55968,
-     "peak": 198152
+     "idle": 60476,
+     "peak": 196368
     },
     {
-     "idle": 59984,
-     "peak": 196892
+     "idle": 63432,
+     "peak": 201972
     },
     {
-     "idle": 55660,
-     "peak": 194492
+     "idle": 63500,
+     "peak": 197948
     },
     {
-     "idle": 56220,
-     "peak": 192292
+     "idle": 57712,
+     "peak": 199780
     },
     {
-     "idle": 55712,
-     "peak": 196348
+     "idle": 58440,
+     "peak": 200512
     },
     {
-     "idle": 56012,
-     "peak": 195932
+     "idle": 58212,
+     "peak": 208104
     },
     {
-     "idle": 62572,
-     "peak": 194968
+     "idle": 58532,
+     "peak": 198736
     }
    ],
-   "low": 132396,
-   "median": 138832,
-   "high": 142184
+   "low": 134448,
+   "median": 140204,
+   "high": 149892
   },
   {
    "row": "dump records-1m",
@@ -174,151 +174,151 @@
    "library": "oneyaml",
    "samples": [
     {
-     "idle": 54352,
-     "peak": 76544
+     "idle": 56956,
+     "peak": 78200
     },
     {
-     "idle": 54572,
-     "peak": 77224
+     "idle": 57176,
+     "peak": 78440
     },
     {
-     "idle": 55320,
-     "peak": 77668
+     "idle": 56948,
+     "peak": 77892
     },
     {
-     "idle": 54552,
-     "peak": 76596
+     "idle": 56804,
+     "peak": 78948
     },
     {
-     "idle": 55096,
-     "peak": 77224
-    },
-    {
-     "idle": 54900,
-     "peak": 76536
-    },
-    {
-     "idle": 54796,
-     "peak": 74880
-    }
-   ],
-   "low": 20084,
-   "median": 22128,
-   "high": 22652
-  },
-  {
-   "row": "dump records-1m",
-   "task": "dump",
-   "library": "js-yaml 4",
-   "samples": [
-    {
-     "idle": 54484,
-     "peak": 74932
-    },
-    {
-     "idle": 55068,
-     "peak": 74924
-    },
-    {
-     "idle": 55188,
-     "peak": 75864
-    },
-    {
-     "idle": 54672,
-     "peak": 74264
-    },
-    {
-     "idle": 54552,
-     "peak": 74624
-    },
-    {
-     "idle": 54280,
-     "peak": 74024
-    },
-    {
-     "idle": 54816,
-     "peak": 74924
-    }
-   ],
-   "low": 19592,
-   "median": 20072,
-   "high": 20676
-  },
-  {
-   "row": "dump records-1m",
-   "task": "dump",
-   "library": "js-yaml 5",
-   "samples": [
-    {
-     "idle": 54884,
-     "peak": 111736
-    },
-    {
-     "idle": 54964,
-     "peak": 110152
-    },
-    {
-     "idle": 54428,
-     "peak": 108504
-    },
-    {
-     "idle": 54908,
-     "peak": 110964
-    },
-    {
-     "idle": 54360,
-     "peak": 112052
-    },
-    {
-     "idle": 55236,
-     "peak": 103224
-    },
-    {
-     "idle": 54320,
-     "peak": 112284
-    }
-   ],
-   "low": 47988,
-   "median": 56056,
-   "high": 57964
-  },
-  {
-   "row": "dump records-1m",
-   "task": "dump",
-   "library": "yaml 2",
-   "samples": [
-    {
-     "idle": 56904,
-     "peak": 116920
-    },
-    {
-     "idle": 56596,
-     "peak": 116724
-    },
-    {
-     "idle": 62652,
-     "peak": 116404
-    },
-    {
-     "idle": 56844,
-     "peak": 115548
-    },
-    {
-     "idle": 56916,
-     "peak": 117064
+     "idle": 56732,
+     "peak": 79112
     },
     {
      "idle": 57056,
-     "peak": 116732
+     "peak": 78504
     },
     {
-     "idle": 62872,
-     "peak": 117344
+     "idle": 56692,
+     "peak": 78620
     }
    ],
-   "low": 53752,
-   "median": 59676,
-   "high": 60148
+   "low": 20944,
+   "median": 21448,
+   "high": 22380
+  },
+  {
+   "row": "dump records-1m",
+   "task": "dump",
+   "library": "js-yaml 4",
+   "samples": [
+    {
+     "idle": 56428,
+     "peak": 75844
+    },
+    {
+     "idle": 56960,
+     "peak": 77868
+    },
+    {
+     "idle": 56472,
+     "peak": 77212
+    },
+    {
+     "idle": 56920,
+     "peak": 77496
+    },
+    {
+     "idle": 56364,
+     "peak": 77188
+    },
+    {
+     "idle": 56848,
+     "peak": 79444
+    },
+    {
+     "idle": 56872,
+     "peak": 76904
+    }
+   ],
+   "low": 19416,
+   "median": 20740,
+   "high": 22596
+  },
+  {
+   "row": "dump records-1m",
+   "task": "dump",
+   "library": "js-yaml 5",
+   "samples": [
+    {
+     "idle": 57160,
+     "peak": 114560
+    },
+    {
+     "idle": 56828,
+     "peak": 112480
+    },
+    {
+     "idle": 56676,
+     "peak": 115004
+    },
+    {
+     "idle": 56604,
+     "peak": 112144
+    },
+    {
+     "idle": 56480,
+     "peak": 111600
+    },
+    {
+     "idle": 56860,
+     "peak": 113956
+    },
+    {
+     "idle": 56624,
+     "peak": 114232
+    }
+   ],
+   "low": 55120,
+   "median": 57096,
+   "high": 58328
+  },
+  {
+   "row": "dump records-1m",
+   "task": "dump",
+   "library": "yaml 2",
+   "samples": [
+    {
+     "idle": 58796,
+     "peak": 119524
+    },
+    {
+     "idle": 63936,
+     "peak": 133116
+    },
+    {
+     "idle": 58460,
+     "peak": 119956
+    },
+    {
+     "idle": 63920,
+     "peak": 119212
+    },
+    {
+     "idle": 58028,
+     "peak": 115832
+    },
+    {
+     "idle": 64296,
+     "peak": 118248
+    },
+    {
+     "idle": 63548,
+     "peak": 118504
+    }
+   ],
+   "low": 53952,
+   "median": 57804,
+   "high": 69180
   },
   {
    "row": "edit records-1m",
@@ -326,37 +326,37 @@
    "library": "oneyaml",
    "samples": [
     {
-     "idle": 52456,
-     "peak": 73916
+     "idle": 55284,
+     "peak": 76024
     },
     {
-     "idle": 53080,
-     "peak": 74364
+     "idle": 55052,
+     "peak": 77648
     },
     {
-     "idle": 52272,
-     "peak": 73280
+     "idle": 54528,
+     "peak": 74636
     },
     {
-     "idle": 53108,
-     "peak": 74304
+     "idle": 55364,
+     "peak": 77944
     },
     {
-     "idle": 52392,
-     "peak": 73648
+     "idle": 54772,
+     "peak": 78492
     },
     {
-     "idle": 52944,
-     "peak": 73548
+     "idle": 54724,
+     "peak": 76148
     },
     {
-     "idle": 52868,
-     "peak": 73900
+     "idle": 55008,
+     "peak": 74764
     }
    ],
-   "low": 20604,
-   "median": 21196,
-   "high": 21460
+   "low": 19756,
+   "median": 21424,
+   "high": 23720
   },
   {
    "row": "edit records-1m",
@@ -364,37 +364,37 @@
    "library": "yaml 2",
    "samples": [
     {
-     "idle": 56996,
-     "peak": 205052
+     "idle": 64436,
+     "peak": 210632
     },
     {
-     "idle": 55660,
-     "peak": 205868
+     "idle": 62864,
+     "peak": 210556
     },
     {
-     "idle": 55956,
-     "peak": 207068
+     "idle": 64736,
+     "peak": 214796
     },
     {
-     "idle": 55912,
-     "peak": 209564
+     "idle": 57948,
+     "peak": 210260
     },
     {
-     "idle": 55704,
-     "peak": 205820
+     "idle": 58272,
+     "peak": 220172
     },
     {
-     "idle": 55652,
-     "peak": 208392
+     "idle": 58528,
+     "peak": 211992
     },
     {
-     "idle": 58508,
-     "peak": 211920
+     "idle": 61988,
+     "peak": 215024
     }
    ],
-   "low": 148056,
-   "median": 151112,
-   "high": 153652
+   "low": 146196,
+   "median": 152312,
+   "high": 161900
   }
  ]
 }

@@ -348,7 +348,7 @@ function memoryRuns(files) {
       return [
         `[memory-${name}.json](../bench/results/memory-${name}.json)`,
         `${label} ${runtime.version}`,
-        `[${code(revision.slice(0, 7))}](${REPOSITORY}/tree/${revision})`,
+        `revision [${code(revision.slice(0, 7))}](${REPOSITORY}/tree/${revision})`,
         machine.cpu,
         machine.cores,
         started.slice(0, 10),
