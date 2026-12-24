@@ -1,78 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="559" viewBox="0 0 840 559" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="388" viewBox="0 0 840 388" role="img" aria-labelledby="title desc">
 <title id="title">How many times as long the fastest other library takes as oneyaml</title>
-<desc id="desc">Log scale. 1× is level with oneyaml; a bar to the right of it means that oneyaml is faster. Left out: 5 of 22 rows, which gave no steady figure. Interim figures: 2 of 3 runs on Node, 2 of 3 runs on Bun. Node 26.15.1, load compose-wordpress: 1.80× js-yaml 5; Node 26.15.1, load gha-workflow: 1.75× js-yaml 5; Node 26.15.1, load helm-ingress-nginx: 1.43× js-yaml 5; Node 26.15.1, dump compose-wordpress: 4.17× js-yaml 4; Node 26.15.1, dump gha-workflow: 4.77× js-yaml 4; Node 26.15.1, dump helm-ingress-nginx: 5.79× js-yaml 4; Node 26.15.1, edit records-4k: 26.8× yaml 2; Node 26.15.1, edit records-1m: 48.0× yaml 2; Bun 1.5.0, load compose-wordpress: 1.02× Bun.YAML, level; Bun 1.5.0, load gha-workflow: 1.22× Bun.YAML; Bun 1.5.0, load helm-ingress-nginx: 1.16× Bun.YAML; Bun 1.5.0, load records-1m: 1.40× Bun.YAML; Bun 1.5.0, dump compose-wordpress: 2.48× Bun.YAML; Bun 1.5.0, dump gha-workflow: 3.22× Bun.YAML; Bun 1.5.0, dump helm-ingress-nginx: 2.70× Bun.YAML; Bun 1.5.0, edit records-4k: 23.4× yaml 2; Bun 1.5.0, edit records-1m: 48.6× yaml 2.</desc>
-<rect width="840" height="559" fill="#0d1117"/>
+<desc id="desc">Log scale. 1× is level with oneyaml; a bar to the right of it means that oneyaml is faster. Left out: 12 of 22 rows, which gave no steady figure. Node 26.15.1, load helm-ingress-nginx: 1.37× js-yaml 5; Node 26.15.1, dump compose-wordpress: 4.21× js-yaml 4; Node 26.15.1, dump gha-workflow: 4.81× js-yaml 4; Bun 1.5.0, load compose-wordpress: 1.04× Bun.YAML, level; Bun 1.5.0, load gha-workflow: 1.23× Bun.YAML; Bun 1.5.0, load helm-ingress-nginx: 1.15× Bun.YAML; Bun 1.5.0, dump compose-wordpress: 2.42× Bun.YAML; Bun 1.5.0, dump gha-workflow: 3.18× Bun.YAML; Bun 1.5.0, dump helm-ingress-nginx: 2.66× Bun.YAML; Bun 1.5.0, edit records-4k: 23.2× yaml 2.</desc>
+<rect width="840" height="388" fill="#0d1117"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#e6edf3">
 <text x="16" y="26" font-size="15" font-weight="600">How many times as long the fastest other library takes as oneyaml</text>
 <text x="16" y="46" font-size="12" fill="#9198a1">Log scale. 1× is level with oneyaml; a bar to the right of it means that oneyaml is faster.</text>
-<text x="16" y="63" font-size="12" fill="#9198a1">Left out: 5 of 22 rows, which gave no steady figure.</text>
-<text x="16" y="80" font-size="12" fill="#9198a1">Interim figures: 2 of 3 runs on Node, 2 of 3 runs on Bun.</text>
-<line x1="200.0" y1="89" x2="200.0" y2="531" stroke="#3d444d" stroke-width="2"/>
-<text x="200.0" y="547" font-size="11" text-anchor="middle" fill="#9198a1">1×</text>
-<line x1="273.3" y1="89" x2="273.3" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="273.3" y="547" font-size="11" text-anchor="middle" fill="#9198a1">2×</text>
-<line x1="346.7" y1="89" x2="346.7" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="346.7" y="547" font-size="11" text-anchor="middle" fill="#9198a1">4×</text>
-<line x1="420.0" y1="89" x2="420.0" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="420.0" y="547" font-size="11" text-anchor="middle" fill="#9198a1">8×</text>
-<line x1="493.3" y1="89" x2="493.3" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="493.3" y="547" font-size="11" text-anchor="middle" fill="#9198a1">16×</text>
-<line x1="566.7" y1="89" x2="566.7" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="566.7" y="547" font-size="11" text-anchor="middle" fill="#9198a1">32×</text>
-<line x1="640.0" y1="89" x2="640.0" y2="531" stroke="#3d444d" stroke-width="1"/>
-<text x="640.0" y="547" font-size="11" text-anchor="middle" fill="#9198a1">64×</text>
-<text x="16" y="105" font-size="13" font-weight="600">Node 26.15.1</text>
-<text x="190" y="129" font-size="12" text-anchor="end">load compose-wordpress</text>
-<rect x="200.0" y="117" width="62.1" height="16" fill="#3fb950"/>
-<text x="652" y="129" font-size="12">1.80× js-yaml 5</text>
-<text x="190" y="151" font-size="12" text-anchor="end">load gha-workflow</text>
-<rect x="200.0" y="139" width="59.4" height="16" fill="#3fb950"/>
-<text x="652" y="151" font-size="12">1.75× js-yaml 5</text>
-<text x="190" y="173" font-size="12" text-anchor="end">load helm-ingress-nginx</text>
-<rect x="200.0" y="161" width="37.9" height="16" fill="#3fb950"/>
-<text x="652" y="173" font-size="12">1.43× js-yaml 5</text>
-<text x="190" y="195" font-size="12" text-anchor="end">dump compose-wordpress</text>
-<rect x="200.0" y="183" width="151.2" height="16" fill="#3fb950"/>
-<text x="652" y="195" font-size="12">4.17× js-yaml 4</text>
-<text x="190" y="217" font-size="12" text-anchor="end">dump gha-workflow</text>
-<rect x="200.0" y="205" width="165.2" height="16" fill="#3fb950"/>
-<text x="652" y="217" font-size="12">4.77× js-yaml 4</text>
-<text x="190" y="239" font-size="12" text-anchor="end">dump helm-ingress-nginx</text>
-<rect x="200.0" y="227" width="185.7" height="16" fill="#3fb950"/>
-<text x="652" y="239" font-size="12">5.79× js-yaml 4</text>
-<text x="190" y="261" font-size="12" text-anchor="end">edit records-4k</text>
-<rect x="200.0" y="249" width="347.8" height="16" fill="#3fb950"/>
-<text x="652" y="261" font-size="12">26.8× yaml 2</text>
-<text x="190" y="283" font-size="12" text-anchor="end">edit records-1m</text>
-<rect x="200.0" y="271" width="409.6" height="16" fill="#3fb950"/>
-<text x="652" y="283" font-size="12">48.0× yaml 2</text>
-<text x="16" y="315" font-size="13" font-weight="600">Bun 1.5.0</text>
-<text x="190" y="339" font-size="12" text-anchor="end">load compose-wordpress</text>
-<rect x="200.0" y="327" width="2.1" height="16" fill="#9198a1"/>
-<text x="652" y="339" font-size="12">1.02× Bun.YAML, level</text>
-<text x="190" y="361" font-size="12" text-anchor="end">load gha-workflow</text>
-<rect x="200.0" y="349" width="21.3" height="16" fill="#3fb950"/>
-<text x="652" y="361" font-size="12">1.22× Bun.YAML</text>
-<text x="190" y="383" font-size="12" text-anchor="end">load helm-ingress-nginx</text>
-<rect x="200.0" y="371" width="15.7" height="16" fill="#3fb950"/>
-<text x="652" y="383" font-size="12">1.16× Bun.YAML</text>
-<text x="190" y="405" font-size="12" text-anchor="end">load records-1m</text>
-<rect x="200.0" y="393" width="35.7" height="16" fill="#3fb950"/>
-<text x="652" y="405" font-size="12">1.40× Bun.YAML</text>
-<text x="190" y="427" font-size="12" text-anchor="end">dump compose-wordpress</text>
-<rect x="200.0" y="415" width="96.0" height="16" fill="#3fb950"/>
-<text x="652" y="427" font-size="12">2.48× Bun.YAML</text>
-<text x="190" y="449" font-size="12" text-anchor="end">dump gha-workflow</text>
-<rect x="200.0" y="437" width="123.7" height="16" fill="#3fb950"/>
-<text x="652" y="449" font-size="12">3.22× Bun.YAML</text>
-<text x="190" y="471" font-size="12" text-anchor="end">dump helm-ingress-nginx</text>
-<rect x="200.0" y="459" width="105.1" height="16" fill="#3fb950"/>
-<text x="652" y="471" font-size="12">2.70× Bun.YAML</text>
-<text x="190" y="493" font-size="12" text-anchor="end">edit records-4k</text>
-<rect x="200.0" y="481" width="333.7" height="16" fill="#3fb950"/>
-<text x="652" y="493" font-size="12">23.4× yaml 2</text>
-<text x="190" y="515" font-size="12" text-anchor="end">edit records-1m</text>
-<rect x="200.0" y="503" width="410.8" height="16" fill="#3fb950"/>
-<text x="652" y="515" font-size="12">48.6× yaml 2</text>
+<text x="16" y="63" font-size="12" fill="#9198a1">Left out: 12 of 22 rows, which gave no steady figure.</text>
+<line x1="200.0" y1="72" x2="200.0" y2="360" stroke="#3d444d" stroke-width="2"/>
+<text x="200.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">1×</text>
+<line x1="288.0" y1="72" x2="288.0" y2="360" stroke="#3d444d" stroke-width="1"/>
+<text x="288.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">2×</text>
+<line x1="376.0" y1="72" x2="376.0" y2="360" stroke="#3d444d" stroke-width="1"/>
+<text x="376.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">4×</text>
+<line x1="464.0" y1="72" x2="464.0" y2="360" stroke="#3d444d" stroke-width="1"/>
+<text x="464.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">8×</text>
+<line x1="552.0" y1="72" x2="552.0" y2="360" stroke="#3d444d" stroke-width="1"/>
+<text x="552.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">16×</text>
+<line x1="640.0" y1="72" x2="640.0" y2="360" stroke="#3d444d" stroke-width="1"/>
+<text x="640.0" y="376" font-size="11" text-anchor="middle" fill="#9198a1">32×</text>
+<text x="16" y="88" font-size="13" font-weight="600">Node 26.15.1</text>
+<text x="190" y="112" font-size="12" text-anchor="end">load helm-ingress-nginx</text>
+<rect x="200.0" y="100" width="40.0" height="16" fill="#3fb950"/>
+<text x="652" y="112" font-size="12">1.37× js-yaml 5</text>
+<text x="190" y="134" font-size="12" text-anchor="end">dump compose-wordpress</text>
+<rect x="200.0" y="122" width="182.5" height="16" fill="#3fb950"/>
+<text x="652" y="134" font-size="12">4.21× js-yaml 4</text>
+<text x="190" y="156" font-size="12" text-anchor="end">dump gha-workflow</text>
+<rect x="200.0" y="144" width="199.3" height="16" fill="#3fb950"/>
+<text x="652" y="156" font-size="12">4.81× js-yaml 4</text>
+<text x="16" y="188" font-size="13" font-weight="600">Bun 1.5.0</text>
+<text x="190" y="212" font-size="12" text-anchor="end">load compose-wordpress</text>
+<rect x="200.0" y="200" width="5.4" height="16" fill="#9198a1"/>
+<text x="652" y="212" font-size="12">1.04× Bun.YAML, level</text>
+<text x="190" y="234" font-size="12" text-anchor="end">load gha-workflow</text>
+<rect x="200.0" y="222" width="26.1" height="16" fill="#3fb950"/>
+<text x="652" y="234" font-size="12">1.23× Bun.YAML</text>
+<text x="190" y="256" font-size="12" text-anchor="end">load helm-ingress-nginx</text>
+<rect x="200.0" y="244" width="17.7" height="16" fill="#3fb950"/>
+<text x="652" y="256" font-size="12">1.15× Bun.YAML</text>
+<text x="190" y="278" font-size="12" text-anchor="end">dump compose-wordpress</text>
+<rect x="200.0" y="266" width="112.1" height="16" fill="#3fb950"/>
+<text x="652" y="278" font-size="12">2.42× Bun.YAML</text>
+<text x="190" y="300" font-size="12" text-anchor="end">dump gha-workflow</text>
+<rect x="200.0" y="288" width="146.8" height="16" fill="#3fb950"/>
+<text x="652" y="300" font-size="12">3.18× Bun.YAML</text>
+<text x="190" y="322" font-size="12" text-anchor="end">dump helm-ingress-nginx</text>
+<rect x="200.0" y="310" width="124.2" height="16" fill="#3fb950"/>
+<text x="652" y="322" font-size="12">2.66× Bun.YAML</text>
+<text x="190" y="344" font-size="12" text-anchor="end">edit records-4k</text>
+<rect x="200.0" y="332" width="399.2" height="16" fill="#3fb950"/>
+<text x="652" y="344" font-size="12">23.2× yaml 2</text>
 </g>
 </svg>

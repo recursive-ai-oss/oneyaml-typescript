@@ -1,0 +1,4479 @@
+{
+ "mode": "timed",
+ "finished": true,
+ "revision": "11a69aecc89acdfeea4cd8d48bb758158b16f04c",
+ "workflowRun": "51563097384",
+ "runtime": {
+  "name": "node",
+  "version": "26.15.1"
+ },
+ "libraries": {
+  "oneyaml": "0.0.0",
+  "js-yaml 4": "4.3.2",
+  "js-yaml 5": "5.6.1",
+  "yaml 2": "2.9.1"
+ },
+ "machine": {
+  "runnerImage": "ubuntu26 20261214.36.1",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cores": 4,
+  "pinnedCore": 3
+ },
+ "load": {
+  "before": [
+   1.22,
+   0.32,
+   0.11
+  ],
+  "after": [
+   1.36,
+   1.43,
+   1.23
+  ]
+ },
+ "started": "2026-12-24T10:13:00.948Z",
+ "ended": "2026-12-24T10:38:43.154Z",
+ "checks": [
+  {
+   "row": "load compose-wordpress",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "load compose-wordpress",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "load compose-wordpress",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "load compose-wordpress",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "load gha-workflow",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "load gha-workflow",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "load gha-workflow",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "load gha-workflow",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "load records-1m",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "load records-1m",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "load records-1m",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "load records-1m",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "dump compose-wordpress",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "dump compose-wordpress",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "dump compose-wordpress",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "dump compose-wordpress",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "dump gha-workflow",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "dump gha-workflow",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "dump gha-workflow",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "dump gha-workflow",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "dump records-1m",
+   "library": "oneyaml",
+   "how": "value"
+  },
+  {
+   "row": "dump records-1m",
+   "library": "js-yaml 4",
+   "how": "value"
+  },
+  {
+   "row": "dump records-1m",
+   "library": "js-yaml 5",
+   "how": "value"
+  },
+  {
+   "row": "dump records-1m",
+   "library": "yaml 2",
+   "how": "value"
+  },
+  {
+   "row": "edit records-4k",
+   "library": "oneyaml",
+   "how": "bytes"
+  },
+  {
+   "row": "edit records-4k",
+   "library": "yaml 2",
+   "how": "bytes"
+  },
+  {
+   "row": "edit records-64k",
+   "library": "oneyaml",
+   "how": "bytes"
+  },
+  {
+   "row": "edit records-64k",
+   "library": "yaml 2",
+   "how": "bytes"
+  },
+  {
+   "row": "edit records-1m",
+   "library": "oneyaml",
+   "how": "bytes"
+  },
+  {
+   "row": "edit records-1m",
+   "library": "yaml 2",
+   "how": "bytes"
+  }
+ ],
+ "rounds": [
+  {
+   "row": "load compose-wordpress",
+   "round": 1,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 156077,
+     "runs": 2804
+    },
+    "js-yaml 5": {
+     "ns": 15499,
+     "runs": 29327
+    },
+    "oneyaml": {
+     "ns": 10365,
+     "runs": 42670
+    },
+    "js-yaml 4": {
+     "ns": 17146,
+     "runs": 27143
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 1,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 215679,
+     "runs": 2198
+    },
+    "js-yaml 4": {
+     "ns": 252281,
+     "runs": 1916
+    },
+    "oneyaml": {
+     "ns": 134508,
+     "runs": 3555
+    },
+    "yaml 2": {
+     "ns": 2233973,
+     "runs": 218
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 1,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 433900,
+     "runs": 1124
+    },
+    "yaml 2": {
+     "ns": 5432031,
+     "runs": 89
+    },
+    "oneyaml": {
+     "ns": 321747,
+     "runs": 1510
+    },
+    "js-yaml 4": {
+     "ns": 461202,
+     "runs": 1049
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 1,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 552348488,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 43145247,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 40251456,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 23807861,
+     "runs": 21
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 1,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 27160,
+     "runs": 17083
+    },
+    "js-yaml 4": {
+     "ns": 18642,
+     "runs": 24845
+    },
+    "yaml 2": {
+     "ns": 65848,
+     "runs": 7067
+    },
+    "oneyaml": {
+     "ns": 4361,
+     "runs": 103136
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 1,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 57212,
+     "runs": 8098
+    },
+    "js-yaml 4": {
+     "ns": 297907,
+     "runs": 1626
+    },
+    "js-yaml 5": {
+     "ns": 364955,
+     "runs": 1314
+    },
+    "yaml 2": {
+     "ns": 976538,
+     "runs": 490
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 1,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 333269,
+     "runs": 1450
+    },
+    "oneyaml": {
+     "ns": 67080,
+     "runs": 7006
+    },
+    "yaml 2": {
+     "ns": 1342976,
+     "runs": 365
+    },
+    "js-yaml 5": {
+     "ns": 481198,
+     "runs": 1015
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 1,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 200182944,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 67592289,
+     "runs": 8
+    },
+    "js-yaml 5": {
+     "ns": 72178495,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 17884125,
+     "runs": 39
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 1,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1991226,
+     "runs": 239
+    },
+    "oneyaml": {
+     "ns": 96066,
+     "runs": 4835
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 1,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 42149375,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 1290714,
+     "runs": 378
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 1,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 22071628,
+     "runs": 22
+    },
+    "yaml 2": {
+     "ns": 738732232,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 2,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 10385,
+     "runs": 44616
+    },
+    "js-yaml 4": {
+     "ns": 17434,
+     "runs": 26803
+    },
+    "yaml 2": {
+     "ns": 154655,
+     "runs": 2907
+    },
+    "js-yaml 5": {
+     "ns": 15665,
+     "runs": 29403
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 2,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 208806,
+     "runs": 2266
+    },
+    "oneyaml": {
+     "ns": 133854,
+     "runs": 3500
+    },
+    "js-yaml 4": {
+     "ns": 238442,
+     "runs": 2014
+    },
+    "yaml 2": {
+     "ns": 2230863,
+     "runs": 218
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 2,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 5531254,
+     "runs": 73
+    },
+    "oneyaml": {
+     "ns": 321625,
+     "runs": 1508
+    },
+    "js-yaml 4": {
+     "ns": 459337,
+     "runs": 1054
+    },
+    "js-yaml 5": {
+     "ns": 440156,
+     "runs": 1104
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 2,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 42209888,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 24007426,
+     "runs": 19
+    },
+    "js-yaml 4": {
+     "ns": 43973017,
+     "runs": 11
+    },
+    "yaml 2": {
+     "ns": 541647025,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 2,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 18410,
+     "runs": 25130
+    },
+    "oneyaml": {
+     "ns": 4456,
+     "runs": 101057
+    },
+    "yaml 2": {
+     "ns": 66331,
+     "runs": 7066
+    },
+    "js-yaml 5": {
+     "ns": 27201,
+     "runs": 17100
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 2,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 364571,
+     "runs": 1322
+    },
+    "oneyaml": {
+     "ns": 56790,
+     "runs": 8223
+    },
+    "js-yaml 4": {
+     "ns": 298098,
+     "runs": 1615
+    },
+    "yaml 2": {
+     "ns": 977878,
+     "runs": 495
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 2,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1332490,
+     "runs": 368
+    },
+    "oneyaml": {
+     "ns": 65479,
+     "runs": 7206
+    },
+    "js-yaml 5": {
+     "ns": 503270,
+     "runs": 960
+    },
+    "js-yaml 4": {
+     "ns": 336311,
+     "runs": 1438
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 2,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 67408199,
+     "runs": 8
+    },
+    "js-yaml 5": {
+     "ns": 72046777,
+     "runs": 7
+    },
+    "yaml 2": {
+     "ns": 202716890,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 12698758,
+     "runs": 40
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 2,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 95849,
+     "runs": 4861
+    },
+    "yaml 2": {
+     "ns": 2016483,
+     "runs": 235
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 2,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1320169,
+     "runs": 369
+    },
+    "yaml 2": {
+     "ns": 43891008,
+     "runs": 12
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 2,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 708493285,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 23675031,
+     "runs": 20
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 156432,
+     "runs": 2922
+    },
+    "js-yaml 4": {
+     "ns": 17628,
+     "runs": 26429
+    },
+    "js-yaml 5": {
+     "ns": 15740,
+     "runs": 29172
+    },
+    "oneyaml": {
+     "ns": 10160,
+     "runs": 45619
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2228736,
+     "runs": 218
+    },
+    "js-yaml 4": {
+     "ns": 240579,
+     "runs": 2007
+    },
+    "oneyaml": {
+     "ns": 137701,
+     "runs": 3499
+    },
+    "js-yaml 5": {
+     "ns": 216934,
+     "runs": 2198
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 3,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 456672,
+     "runs": 1059
+    },
+    "js-yaml 5": {
+     "ns": 438784,
+     "runs": 1115
+    },
+    "oneyaml": {
+     "ns": 351014,
+     "runs": 1405
+    },
+    "yaml 2": {
+     "ns": 5525510,
+     "runs": 87
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 3,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 23736808,
+     "runs": 21
+    },
+    "js-yaml 5": {
+     "ns": 46190686,
+     "runs": 10
+    },
+    "js-yaml 4": {
+     "ns": 43751908,
+     "runs": 12
+    },
+    "yaml 2": {
+     "ns": 515774921,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 3,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 4360,
+     "runs": 102028
+    },
+    "js-yaml 4": {
+     "ns": 19309,
+     "runs": 24318
+    },
+    "yaml 2": {
+     "ns": 65456,
+     "runs": 7111
+    },
+    "js-yaml 5": {
+     "ns": 27059,
+     "runs": 17171
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 980842,
+     "runs": 491
+    },
+    "oneyaml": {
+     "ns": 56300,
+     "runs": 8280
+    },
+    "js-yaml 4": {
+     "ns": 299130,
+     "runs": 1614
+    },
+    "js-yaml 5": {
+     "ns": 370185,
+     "runs": 1287
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1366653,
+     "runs": 358
+    },
+    "js-yaml 4": {
+     "ns": 337773,
+     "runs": 1429
+    },
+    "oneyaml": {
+     "ns": 66603,
+     "runs": 7068
+    },
+    "js-yaml 5": {
+     "ns": 492823,
+     "runs": 980
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 3,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 67940662,
+     "runs": 8
+    },
+    "yaml 2": {
+     "ns": 200903229,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 71951021,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 13098253,
+     "runs": 40
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1990157,
+     "runs": 238
+    },
+    "oneyaml": {
+     "ns": 93738,
+     "runs": 4956
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 3,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 43219771,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 1283422,
+     "runs": 380
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 3,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 24574878,
+     "runs": 17
+    },
+    "yaml 2": {
+     "ns": 724468817,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 4,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 15550,
+     "runs": 29689
+    },
+    "oneyaml": {
+     "ns": 10019,
+     "runs": 46185
+    },
+    "yaml 2": {
+     "ns": 165325,
+     "runs": 2796
+    },
+    "js-yaml 4": {
+     "ns": 17254,
+     "runs": 27028
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 4,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 235940,
+     "runs": 2055
+    },
+    "oneyaml": {
+     "ns": 135511,
+     "runs": 3501
+    },
+    "js-yaml 5": {
+     "ns": 216200,
+     "runs": 2206
+    },
+    "yaml 2": {
+     "ns": 2254680,
+     "runs": 217
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 4,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 317407,
+     "runs": 1530
+    },
+    "js-yaml 4": {
+     "ns": 465609,
+     "runs": 1043
+    },
+    "js-yaml 5": {
+     "ns": 434191,
+     "runs": 1126
+    },
+    "yaml 2": {
+     "ns": 5302218,
+     "runs": 77
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 4,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 43740890,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 47698762,
+     "runs": 10
+    },
+    "yaml 2": {
+     "ns": 526832854,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 24071977,
+     "runs": 20
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 4,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 18637,
+     "runs": 24713
+    },
+    "yaml 2": {
+     "ns": 65689,
+     "runs": 7121
+    },
+    "oneyaml": {
+     "ns": 4412,
+     "runs": 102215
+    },
+    "js-yaml 5": {
+     "ns": 27242,
+     "runs": 17057
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 4,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 982201,
+     "runs": 495
+    },
+    "js-yaml 5": {
+     "ns": 363297,
+     "runs": 1323
+    },
+    "oneyaml": {
+     "ns": 57777,
+     "runs": 8108
+    },
+    "js-yaml 4": {
+     "ns": 296861,
+     "runs": 1628
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 4,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 350670,
+     "runs": 1381
+    },
+    "yaml 2": {
+     "ns": 1346131,
+     "runs": 365
+    },
+    "oneyaml": {
+     "ns": 65848,
+     "runs": 7179
+    },
+    "js-yaml 5": {
+     "ns": 488168,
+     "runs": 1000
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 4,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 196427664,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 69021485,
+     "runs": 8
+    },
+    "js-yaml 5": {
+     "ns": 72347921,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 12829907,
+     "runs": 40
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 4,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 93674,
+     "runs": 4977
+    },
+    "yaml 2": {
+     "ns": 1973947,
+     "runs": 241
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 4,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1280963,
+     "runs": 381
+    },
+    "yaml 2": {
+     "ns": 39125080,
+     "runs": 13
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 4,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 702624072,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 21793700,
+     "runs": 23
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 5,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 10332,
+     "runs": 44877
+    },
+    "js-yaml 5": {
+     "ns": 15583,
+     "runs": 29672
+    },
+    "yaml 2": {
+     "ns": 152573,
+     "runs": 2897
+    },
+    "js-yaml 4": {
+     "ns": 17040,
+     "runs": 27391
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 5,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 237342,
+     "runs": 2033
+    },
+    "js-yaml 5": {
+     "ns": 215798,
+     "runs": 2202
+    },
+    "oneyaml": {
+     "ns": 137890,
+     "runs": 3513
+    },
+    "yaml 2": {
+     "ns": 2238164,
+     "runs": 218
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 5,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 5371926,
+     "runs": 90
+    },
+    "js-yaml 4": {
+     "ns": 456923,
+     "runs": 1060
+    },
+    "js-yaml 5": {
+     "ns": 431771,
+     "runs": 1132
+    },
+    "oneyaml": {
+     "ns": 349134,
+     "runs": 1413
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 5,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 43744976,
+     "runs": 12
+    },
+    "yaml 2": {
+     "ns": 454087713,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 23684700,
+     "runs": 21
+    },
+    "js-yaml 5": {
+     "ns": 38076000,
+     "runs": 13
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 5,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 18447,
+     "runs": 25139
+    },
+    "oneyaml": {
+     "ns": 4426,
+     "runs": 102045
+    },
+    "js-yaml 5": {
+     "ns": 26880,
+     "runs": 17217
+    },
+    "yaml 2": {
+     "ns": 66045,
+     "runs": 7080
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 5,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 58490,
+     "runs": 8031
+    },
+    "js-yaml 5": {
+     "ns": 366080,
+     "runs": 1316
+    },
+    "js-yaml 4": {
+     "ns": 299128,
+     "runs": 1619
+    },
+    "yaml 2": {
+     "ns": 977148,
+     "runs": 497
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 5,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 341926,
+     "runs": 1415
+    },
+    "js-yaml 5": {
+     "ns": 486734,
+     "runs": 1000
+    },
+    "yaml 2": {
+     "ns": 1352913,
+     "runs": 364
+    },
+    "oneyaml": {
+     "ns": 66460,
+     "runs": 7113
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 5,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 71826131,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 13011966,
+     "runs": 38
+    },
+    "yaml 2": {
+     "ns": 192714390,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 68280958,
+     "runs": 8
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 5,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2000215,
+     "runs": 238
+    },
+    "oneyaml": {
+     "ns": 94026,
+     "runs": 3764
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 5,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 38206452,
+     "runs": 13
+    },
+    "oneyaml": {
+     "ns": 1267213,
+     "runs": 386
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 5,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 22193327,
+     "runs": 22
+    },
+    "yaml 2": {
+     "ns": 710866934,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 6,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 17346,
+     "runs": 26846
+    },
+    "oneyaml": {
+     "ns": 10337,
+     "runs": 44916
+    },
+    "yaml 2": {
+     "ns": 157859,
+     "runs": 2825
+    },
+    "js-yaml 5": {
+     "ns": 15925,
+     "runs": 28966
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 6,
+   "order": [
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 140727,
+     "runs": 3430
+    },
+    "yaml 2": {
+     "ns": 2252633,
+     "runs": 216
+    },
+    "js-yaml 5": {
+     "ns": 215237,
+     "runs": 2207
+    },
+    "js-yaml 4": {
+     "ns": 242027,
+     "runs": 1990
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 6,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 5569202,
+     "runs": 86
+    },
+    "oneyaml": {
+     "ns": 347276,
+     "runs": 1408
+    },
+    "js-yaml 5": {
+     "ns": 430226,
+     "runs": 1139
+    },
+    "js-yaml 4": {
+     "ns": 458025,
+     "runs": 1057
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 6,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 37376040,
+     "runs": 11
+    },
+    "yaml 2": {
+     "ns": 548215109,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 23675151,
+     "runs": 21
+    },
+    "js-yaml 4": {
+     "ns": 43750164,
+     "runs": 12
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 6,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 4446,
+     "runs": 101907
+    },
+    "js-yaml 5": {
+     "ns": 27087,
+     "runs": 17157
+    },
+    "yaml 2": {
+     "ns": 66314,
+     "runs": 7101
+    },
+    "js-yaml 4": {
+     "ns": 19094,
+     "runs": 24364
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 6,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 365836,
+     "runs": 1309
+    },
+    "oneyaml": {
+     "ns": 57728,
+     "runs": 8116
+    },
+    "js-yaml 4": {
+     "ns": 296367,
+     "runs": 1621
+    },
+    "yaml 2": {
+     "ns": 956703,
+     "runs": 508
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 6,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 333053,
+     "runs": 1453
+    },
+    "oneyaml": {
+     "ns": 63566,
+     "runs": 7485
+    },
+    "js-yaml 5": {
+     "ns": 472949,
+     "runs": 1028
+    },
+    "yaml 2": {
+     "ns": 1321222,
+     "runs": 372
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 6,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 197796064,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 68642828,
+     "runs": 8
+    },
+    "oneyaml": {
+     "ns": 17658924,
+     "runs": 39
+    },
+    "js-yaml 5": {
+     "ns": 69644079,
+     "runs": 7
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 6,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 94157,
+     "runs": 4968
+    },
+    "yaml 2": {
+     "ns": 1984868,
+     "runs": 238
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 6,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1289407,
+     "runs": 379
+    },
+    "yaml 2": {
+     "ns": 38621641,
+     "runs": 13
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 6,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 728332468,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 24100543,
+     "runs": 20
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 7,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 17118,
+     "runs": 27181
+    },
+    "yaml 2": {
+     "ns": 151476,
+     "runs": 3039
+    },
+    "oneyaml": {
+     "ns": 10335,
+     "runs": 44830
+    },
+    "js-yaml 5": {
+     "ns": 15432,
+     "runs": 29997
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 7,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 211054,
+     "runs": 2262
+    },
+    "js-yaml 4": {
+     "ns": 233599,
+     "runs": 2061
+    },
+    "oneyaml": {
+     "ns": 136023,
+     "runs": 3467
+    },
+    "yaml 2": {
+     "ns": 2129329,
+     "runs": 230
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 7,
+   "order": [
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 317092,
+     "runs": 1539
+    },
+    "yaml 2": {
+     "ns": 5290402,
+     "runs": 83
+    },
+    "js-yaml 5": {
+     "ns": 428506,
+     "runs": 1146
+    },
+    "js-yaml 4": {
+     "ns": 452004,
+     "runs": 1072
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 7,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 28306559,
+     "runs": 16
+    },
+    "js-yaml 4": {
+     "ns": 43983208,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 45892908,
+     "runs": 11
+    },
+    "yaml 2": {
+     "ns": 545389347,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 7,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 65912,
+     "runs": 7075
+    },
+    "js-yaml 5": {
+     "ns": 27095,
+     "runs": 17166
+    },
+    "js-yaml 4": {
+     "ns": 18540,
+     "runs": 24819
+    },
+    "oneyaml": {
+     "ns": 4370,
+     "runs": 103466
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 7,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 359226,
+     "runs": 1345
+    },
+    "yaml 2": {
+     "ns": 955549,
+     "runs": 508
+    },
+    "js-yaml 4": {
+     "ns": 293877,
+     "runs": 1645
+    },
+    "oneyaml": {
+     "ns": 58364,
+     "runs": 8010
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 7,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1321973,
+     "runs": 369
+    },
+    "oneyaml": {
+     "ns": 66111,
+     "runs": 7208
+    },
+    "js-yaml 4": {
+     "ns": 337870,
+     "runs": 1438
+    },
+    "js-yaml 5": {
+     "ns": 463748,
+     "runs": 1054
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 7,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 7961679,
+     "runs": 41
+    },
+    "js-yaml 4": {
+     "ns": 67760732,
+     "runs": 8
+    },
+    "js-yaml 5": {
+     "ns": 69262081,
+     "runs": 7
+    },
+    "yaml 2": {
+     "ns": 190188482,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 7,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1961023,
+     "runs": 242
+    },
+    "oneyaml": {
+     "ns": 93546,
+     "runs": 4923
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 7,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 37921193,
+     "runs": 13
+    },
+    "oneyaml": {
+     "ns": 1262258,
+     "runs": 387
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 7,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 22280158,
+     "runs": 22
+    },
+    "yaml 2": {
+     "ns": 606307855,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 8,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 15435,
+     "runs": 29826
+    },
+    "js-yaml 4": {
+     "ns": 17100,
+     "runs": 27291
+    },
+    "oneyaml": {
+     "ns": 10364,
+     "runs": 44707
+    },
+    "yaml 2": {
+     "ns": 157854,
+     "runs": 2808
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 8,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 142419,
+     "runs": 3369
+    },
+    "js-yaml 4": {
+     "ns": 236454,
+     "runs": 2049
+    },
+    "yaml 2": {
+     "ns": 2244928,
+     "runs": 217
+    },
+    "js-yaml 5": {
+     "ns": 212080,
+     "runs": 2239
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 8,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 455490,
+     "runs": 1064
+    },
+    "js-yaml 5": {
+     "ns": 429519,
+     "runs": 1141
+    },
+    "yaml 2": {
+     "ns": 5266909,
+     "runs": 91
+    },
+    "oneyaml": {
+     "ns": 321431,
+     "runs": 1514
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 8,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 539856165,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 43355484,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 38162465,
+     "runs": 13
+    },
+    "oneyaml": {
+     "ns": 24214646,
+     "runs": 20
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 8,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 26862,
+     "runs": 17283
+    },
+    "oneyaml": {
+     "ns": 4373,
+     "runs": 103366
+    },
+    "js-yaml 4": {
+     "ns": 19182,
+     "runs": 24268
+    },
+    "yaml 2": {
+     "ns": 66211,
+     "runs": 7108
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 8,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 56701,
+     "runs": 8230
+    },
+    "js-yaml 5": {
+     "ns": 360063,
+     "runs": 1346
+    },
+    "js-yaml 4": {
+     "ns": 289159,
+     "runs": 1669
+    },
+    "yaml 2": {
+     "ns": 964323,
+     "runs": 506
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 8,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 334685,
+     "runs": 1446
+    },
+    "oneyaml": {
+     "ns": 66352,
+     "runs": 7171
+    },
+    "js-yaml 5": {
+     "ns": 466213,
+     "runs": 1047
+    },
+    "yaml 2": {
+     "ns": 1311333,
+     "runs": 375
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 8,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 17177995,
+     "runs": 39
+    },
+    "js-yaml 5": {
+     "ns": 69236983,
+     "runs": 7
+    },
+    "js-yaml 4": {
+     "ns": 67589188,
+     "runs": 8
+    },
+    "yaml 2": {
+     "ns": 191614541,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 8,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 92210,
+     "runs": 5069
+    },
+    "yaml 2": {
+     "ns": 1990799,
+     "runs": 237
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 8,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1320271,
+     "runs": 370
+    },
+    "yaml 2": {
+     "ns": 37626205,
+     "runs": 13
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 8,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 691279694,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 22237658,
+     "runs": 22
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 9,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 10024,
+     "runs": 46338
+    },
+    "js-yaml 5": {
+     "ns": 15531,
+     "runs": 29727
+    },
+    "js-yaml 4": {
+     "ns": 17090,
+     "runs": 27171
+    },
+    "yaml 2": {
+     "ns": 154767,
+     "runs": 2891
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 9,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2203799,
+     "runs": 221
+    },
+    "oneyaml": {
+     "ns": 135534,
+     "runs": 3550
+    },
+    "js-yaml 4": {
+     "ns": 237770,
+     "runs": 2048
+    },
+    "js-yaml 5": {
+     "ns": 213940,
+     "runs": 2238
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 9,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 325862,
+     "runs": 1489
+    },
+    "js-yaml 4": {
+     "ns": 456078,
+     "runs": 1065
+    },
+    "yaml 2": {
+     "ns": 5343051,
+     "runs": 83
+    },
+    "js-yaml 5": {
+     "ns": 428491,
+     "runs": 1142
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 9,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 44517179,
+     "runs": 12
+    },
+    "yaml 2": {
+     "ns": 535939954,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 40264507,
+     "runs": 11
+    },
+    "oneyaml": {
+     "ns": 23521072,
+     "runs": 21
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 9,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 26903,
+     "runs": 17303
+    },
+    "oneyaml": {
+     "ns": 4394,
+     "runs": 102877
+    },
+    "yaml 2": {
+     "ns": 65096,
+     "runs": 7174
+    },
+    "js-yaml 4": {
+     "ns": 18849,
+     "runs": 24708
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 9,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 56937,
+     "runs": 8175
+    },
+    "js-yaml 5": {
+     "ns": 366205,
+     "runs": 1315
+    },
+    "yaml 2": {
+     "ns": 965446,
+     "runs": 501
+    },
+    "js-yaml 4": {
+     "ns": 299840,
+     "runs": 1619
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 9,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1317440,
+     "runs": 372
+    },
+    "js-yaml 5": {
+     "ns": 487082,
+     "runs": 997
+    },
+    "oneyaml": {
+     "ns": 66129,
+     "runs": 7178
+    },
+    "js-yaml 4": {
+     "ns": 336250,
+     "runs": 1459
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 9,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 70289970,
+     "runs": 7
+    },
+    "yaml 2": {
+     "ns": 201745615,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 68448561,
+     "runs": 8
+    },
+    "oneyaml": {
+     "ns": 12807300,
+     "runs": 40
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 9,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2002525,
+     "runs": 236
+    },
+    "oneyaml": {
+     "ns": 92335,
+     "runs": 5044
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 9,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 43772428,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 1318281,
+     "runs": 369
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 9,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 23051033,
+     "runs": 18
+    },
+    "yaml 2": {
+     "ns": 640558585,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 10,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 17235,
+     "runs": 27055
+    },
+    "js-yaml 5": {
+     "ns": 16069,
+     "runs": 28858
+    },
+    "oneyaml": {
+     "ns": 10476,
+     "runs": 44403
+    },
+    "yaml 2": {
+     "ns": 156453,
+     "runs": 2837
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 10,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 135168,
+     "runs": 3506
+    },
+    "js-yaml 4": {
+     "ns": 238575,
+     "runs": 2031
+    },
+    "yaml 2": {
+     "ns": 2243611,
+     "runs": 203
+    },
+    "js-yaml 5": {
+     "ns": 209374,
+     "runs": 2257
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 10,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 318228,
+     "runs": 1531
+    },
+    "js-yaml 4": {
+     "ns": 453030,
+     "runs": 1067
+    },
+    "js-yaml 5": {
+     "ns": 435365,
+     "runs": 1121
+    },
+    "yaml 2": {
+     "ns": 5465921,
+     "runs": 82
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 10,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 24540478,
+     "runs": 20
+    },
+    "js-yaml 4": {
+     "ns": 43566990,
+     "runs": 12
+    },
+    "yaml 2": {
+     "ns": 565643732,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 36956492,
+     "runs": 12
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 10,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 18684,
+     "runs": 24898
+    },
+    "js-yaml 5": {
+     "ns": 26865,
+     "runs": 17280
+    },
+    "yaml 2": {
+     "ns": 65429,
+     "runs": 7113
+    },
+    "oneyaml": {
+     "ns": 4431,
+     "runs": 102019
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 10,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 293846,
+     "runs": 1649
+    },
+    "oneyaml": {
+     "ns": 57532,
+     "runs": 8106
+    },
+    "yaml 2": {
+     "ns": 964198,
+     "runs": 502
+    },
+    "js-yaml 5": {
+     "ns": 365553,
+     "runs": 1319
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 10,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1313363,
+     "runs": 374
+    },
+    "oneyaml": {
+     "ns": 64451,
+     "runs": 7356
+    },
+    "js-yaml 5": {
+     "ns": 471310,
+     "runs": 1037
+    },
+    "js-yaml 4": {
+     "ns": 339018,
+     "runs": 1428
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 10,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 69742089,
+     "runs": 7
+    },
+    "js-yaml 4": {
+     "ns": 67967605,
+     "runs": 8
+    },
+    "yaml 2": {
+     "ns": 201501306,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 17842358,
+     "runs": 39
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 10,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 91158,
+     "runs": 5021
+    },
+    "yaml 2": {
+     "ns": 2004112,
+     "runs": 238
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 10,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1293486,
+     "runs": 376
+    },
+    "yaml 2": {
+     "ns": 43549213,
+     "runs": 11
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 10,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 657582653,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 21905005,
+     "runs": 23
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 151813,
+     "runs": 3008
+    },
+    "js-yaml 4": {
+     "ns": 17252,
+     "runs": 27101
+    },
+    "oneyaml": {
+     "ns": 10172,
+     "runs": 45696
+    },
+    "js-yaml 5": {
+     "ns": 16018,
+     "runs": 29102
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2195864,
+     "runs": 222
+    },
+    "js-yaml 5": {
+     "ns": 211436,
+     "runs": 2252
+    },
+    "oneyaml": {
+     "ns": 137969,
+     "runs": 3456
+    },
+    "js-yaml 4": {
+     "ns": 243621,
+     "runs": 1986
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 11,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 330307,
+     "runs": 1474
+    },
+    "js-yaml 5": {
+     "ns": 435418,
+     "runs": 1119
+    },
+    "yaml 2": {
+     "ns": 5418615,
+     "runs": 90
+    },
+    "js-yaml 4": {
+     "ns": 463511,
+     "runs": 1047
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 540736245,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 41307459,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 23944429,
+     "runs": 21
+    },
+    "js-yaml 4": {
+     "ns": 44141154,
+     "runs": 12
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 11,
+   "order": [
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 4382,
+     "runs": 102893
+    },
+    "js-yaml 5": {
+     "ns": 26690,
+     "runs": 17437
+    },
+    "js-yaml 4": {
+     "ns": 18911,
+     "runs": 24537
+    },
+    "yaml 2": {
+     "ns": 65531,
+     "runs": 7088
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 972624,
+     "runs": 498
+    },
+    "oneyaml": {
+     "ns": 57424,
+     "runs": 8058
+    },
+    "js-yaml 5": {
+     "ns": 366156,
+     "runs": 1312
+    },
+    "js-yaml 4": {
+     "ns": 299403,
+     "runs": 1612
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1326750,
+     "runs": 371
+    },
+    "js-yaml 5": {
+     "ns": 484903,
+     "runs": 1004
+    },
+    "js-yaml 4": {
+     "ns": 337328,
+     "runs": 1429
+    },
+    "oneyaml": {
+     "ns": 65469,
+     "runs": 7170
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 11,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 68601395,
+     "runs": 8
+    },
+    "oneyaml": {
+     "ns": 12575610,
+     "runs": 40
+    },
+    "yaml 2": {
+     "ns": 195891546,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 72341835,
+     "runs": 7
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1970761,
+     "runs": 240
+    },
+    "oneyaml": {
+     "ns": 94206,
+     "runs": 3788
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 11,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 42371518,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 1266564,
+     "runs": 385
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 11,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 22092870,
+     "runs": 22
+    },
+    "yaml 2": {
+     "ns": 708389982,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 12,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 10373,
+     "runs": 44772
+    },
+    "js-yaml 4": {
+     "ns": 17168,
+     "runs": 27226
+    },
+    "js-yaml 5": {
+     "ns": 15648,
+     "runs": 29389
+    },
+    "yaml 2": {
+     "ns": 150647,
+     "runs": 2922
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 12,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2190592,
+     "runs": 222
+    },
+    "oneyaml": {
+     "ns": 137877,
+     "runs": 3470
+    },
+    "js-yaml 4": {
+     "ns": 232098,
+     "runs": 2083
+    },
+    "js-yaml 5": {
+     "ns": 212315,
+     "runs": 2242
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 12,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 452154,
+     "runs": 1071
+    },
+    "oneyaml": {
+     "ns": 345262,
+     "runs": 1412
+    },
+    "js-yaml 5": {
+     "ns": 428542,
+     "runs": 1142
+    },
+    "yaml 2": {
+     "ns": 5313520,
+     "runs": 91
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 12,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 43518540,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 38406614,
+     "runs": 13
+    },
+    "oneyaml": {
+     "ns": 23782076,
+     "runs": 21
+    },
+    "yaml 2": {
+     "ns": 534166555,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 12,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 18963,
+     "runs": 24564
+    },
+    "js-yaml 5": {
+     "ns": 26891,
+     "runs": 17292
+    },
+    "oneyaml": {
+     "ns": 4361,
+     "runs": 103339
+    },
+    "yaml 2": {
+     "ns": 65134,
+     "runs": 7164
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 12,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 295003,
+     "runs": 1636
+    },
+    "yaml 2": {
+     "ns": 959443,
+     "runs": 506
+    },
+    "js-yaml 5": {
+     "ns": 358157,
+     "runs": 1343
+    },
+    "oneyaml": {
+     "ns": 55317,
+     "runs": 8403
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 12,
+   "order": [
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 65095,
+     "runs": 7218
+    },
+    "yaml 2": {
+     "ns": 1312218,
+     "runs": 373
+    },
+    "js-yaml 5": {
+     "ns": 467832,
+     "runs": 1044
+    },
+    "js-yaml 4": {
+     "ns": 336502,
+     "runs": 1431
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 12,
+   "order": [
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 68770631,
+     "runs": 8
+    },
+    "yaml 2": {
+     "ns": 193385962,
+     "runs": 5
+    },
+    "js-yaml 5": {
+     "ns": 70323625,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 7968423,
+     "runs": 39
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 12,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 91433,
+     "runs": 5112
+    },
+    "yaml 2": {
+     "ns": 1960051,
+     "runs": 241
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 12,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1291118,
+     "runs": 378
+    },
+    "yaml 2": {
+     "ns": 40123340,
+     "runs": 11
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 12,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 742907799,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 22006577,
+     "runs": 22
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 13,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 157404,
+     "runs": 2889
+    },
+    "js-yaml 4": {
+     "ns": 17124,
+     "runs": 27126
+    },
+    "js-yaml 5": {
+     "ns": 15700,
+     "runs": 29328
+    },
+    "oneyaml": {
+     "ns": 10031,
+     "runs": 46195
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 13,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2221881,
+     "runs": 219
+    },
+    "js-yaml 5": {
+     "ns": 215475,
+     "runs": 2202
+    },
+    "js-yaml 4": {
+     "ns": 236013,
+     "runs": 2053
+    },
+    "oneyaml": {
+     "ns": 138103,
+     "runs": 3478
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 13,
+   "order": [
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 454624,
+     "runs": 1065
+    },
+    "js-yaml 5": {
+     "ns": 431742,
+     "runs": 1128
+    },
+    "oneyaml": {
+     "ns": 348749,
+     "runs": 1397
+    },
+    "yaml 2": {
+     "ns": 5385854,
+     "runs": 90
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 13,
+   "order": [
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "js-yaml 4": {
+     "ns": 43777744,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 23936167,
+     "runs": 20
+    },
+    "js-yaml 5": {
+     "ns": 48616165,
+     "runs": 10
+    },
+    "yaml 2": {
+     "ns": 524623656,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 13,
+   "order": [
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 4432,
+     "runs": 102282
+    },
+    "yaml 2": {
+     "ns": 64941,
+     "runs": 7183
+    },
+    "js-yaml 5": {
+     "ns": 26554,
+     "runs": 17460
+    },
+    "js-yaml 4": {
+     "ns": 18838,
+     "runs": 24747
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 13,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 57493,
+     "runs": 8097
+    },
+    "js-yaml 4": {
+     "ns": 293564,
+     "runs": 1647
+    },
+    "js-yaml 5": {
+     "ns": 365649,
+     "runs": 1316
+    },
+    "yaml 2": {
+     "ns": 1051054,
+     "runs": 460
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 13,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 482523,
+     "runs": 1015
+    },
+    "oneyaml": {
+     "ns": 65313,
+     "runs": 7269
+    },
+    "yaml 2": {
+     "ns": 1338808,
+     "runs": 366
+    },
+    "js-yaml 4": {
+     "ns": 337441,
+     "runs": 1432
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 13,
+   "order": [
+    "js-yaml 5",
+    "js-yaml 4",
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 78663842,
+     "runs": 6
+    },
+    "js-yaml 4": {
+     "ns": 68168737,
+     "runs": 8
+    },
+    "yaml 2": {
+     "ns": 199660453,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 12741420,
+     "runs": 40
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 13,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2003881,
+     "runs": 237
+    },
+    "oneyaml": {
+     "ns": 91407,
+     "runs": 5073
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 13,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 46585131,
+     "runs": 11
+    },
+    "oneyaml": {
+     "ns": 1294041,
+     "runs": 376
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 13,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 23625627,
+     "runs": 20
+    },
+    "yaml 2": {
+     "ns": 729006055,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 14,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 15545,
+     "runs": 29539
+    },
+    "yaml 2": {
+     "ns": 154053,
+     "runs": 2872
+    },
+    "js-yaml 4": {
+     "ns": 17106,
+     "runs": 27261
+    },
+    "oneyaml": {
+     "ns": 9998,
+     "runs": 46275
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 14,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "yaml 2",
+    "js-yaml 5"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 140097,
+     "runs": 3430
+    },
+    "js-yaml 4": {
+     "ns": 234752,
+     "runs": 2049
+    },
+    "yaml 2": {
+     "ns": 2234852,
+     "runs": 218
+    },
+    "js-yaml 5": {
+     "ns": 211225,
+     "runs": 2263
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 14,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 5375128,
+     "runs": 90
+    },
+    "oneyaml": {
+     "ns": 327263,
+     "runs": 1488
+    },
+    "js-yaml 4": {
+     "ns": 454827,
+     "runs": 1063
+    },
+    "js-yaml 5": {
+     "ns": 435922,
+     "runs": 1017
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 14,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 45408751,
+     "runs": 11
+    },
+    "yaml 2": {
+     "ns": 536993487,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 43237491,
+     "runs": 12
+    },
+    "oneyaml": {
+     "ns": 24082909,
+     "runs": 21
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 14,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "js-yaml 5",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 67740,
+     "runs": 6923
+    },
+    "js-yaml 4": {
+     "ns": 18909,
+     "runs": 24543
+    },
+    "js-yaml 5": {
+     "ns": 26723,
+     "runs": 17382
+    },
+    "oneyaml": {
+     "ns": 4421,
+     "runs": 102082
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 14,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 370378,
+     "runs": 1290
+    },
+    "oneyaml": {
+     "ns": 57062,
+     "runs": 8196
+    },
+    "yaml 2": {
+     "ns": 972400,
+     "runs": 496
+    },
+    "js-yaml 4": {
+     "ns": 295906,
+     "runs": 1621
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 14,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 1341528,
+     "runs": 364
+    },
+    "js-yaml 5": {
+     "ns": 480392,
+     "runs": 1017
+    },
+    "js-yaml 4": {
+     "ns": 331475,
+     "runs": 1464
+    },
+    "oneyaml": {
+     "ns": 65842,
+     "runs": 7219
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump records-1m",
+   "round": 14,
+   "order": [
+    "js-yaml 5",
+    "oneyaml",
+    "yaml 2",
+    "js-yaml 4"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 71859661,
+     "runs": 7
+    },
+    "oneyaml": {
+     "ns": 12828521,
+     "runs": 40
+    },
+    "yaml 2": {
+     "ns": 190006096,
+     "runs": 5
+    },
+    "js-yaml 4": {
+     "ns": 66907702,
+     "runs": 8
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-4k",
+   "round": 14,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 90412,
+     "runs": 5106
+    },
+    "yaml 2": {
+     "ns": 1979791,
+     "runs": 229
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-64k",
+   "round": 14,
+   "order": [
+    "oneyaml",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 1335632,
+     "runs": 367
+    },
+    "yaml 2": {
+     "ns": 39659285,
+     "runs": 12
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "edit records-1m",
+   "round": 14,
+   "order": [
+    "yaml 2",
+    "oneyaml"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 728692372,
+     "runs": 5
+    },
+    "oneyaml": {
+     "ns": 21773334,
+     "runs": 23
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load compose-wordpress",
+   "round": 15,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 10373,
+     "runs": 44750
+    },
+    "js-yaml 4": {
+     "ns": 17051,
+     "runs": 27376
+    },
+    "js-yaml 5": {
+     "ns": 15588,
+     "runs": 29615
+    },
+    "yaml 2": {
+     "ns": 154281,
+     "runs": 2839
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load gha-workflow",
+   "round": 15,
+   "order": [
+    "yaml 2",
+    "js-yaml 5",
+    "oneyaml",
+    "js-yaml 4"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 2230849,
+     "runs": 218
+    },
+    "js-yaml 5": {
+     "ns": 216432,
+     "runs": 2207
+    },
+    "oneyaml": {
+     "ns": 135061,
+     "runs": 3499
+    },
+    "js-yaml 4": {
+     "ns": 237752,
+     "runs": 2046
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load helm-ingress-nginx",
+   "round": 15,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 349555,
+     "runs": 1407
+    },
+    "js-yaml 4": {
+     "ns": 454409,
+     "runs": 1068
+    },
+    "js-yaml 5": {
+     "ns": 426575,
+     "runs": 1147
+    },
+    "yaml 2": {
+     "ns": 5405319,
+     "runs": 83
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "load records-1m",
+   "round": 15,
+   "order": [
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5",
+    "yaml 2"
+   ],
+   "times": {
+    "oneyaml": {
+     "ns": 24039159,
+     "runs": 19
+    },
+    "js-yaml 4": {
+     "ns": 43466409,
+     "runs": 12
+    },
+    "js-yaml 5": {
+     "ns": 37376443,
+     "runs": 11
+    },
+    "yaml 2": {
+     "ns": 533737018,
+     "runs": 5
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump compose-wordpress",
+   "round": 15,
+   "order": [
+    "yaml 2",
+    "oneyaml",
+    "js-yaml 4",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 65250,
+     "runs": 7135
+    },
+    "oneyaml": {
+     "ns": 4355,
+     "runs": 103737
+    },
+    "js-yaml 4": {
+     "ns": 18694,
+     "runs": 24942
+    },
+    "js-yaml 5": {
+     "ns": 26917,
+     "runs": 17309
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump gha-workflow",
+   "round": 15,
+   "order": [
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml",
+    "js-yaml 5"
+   ],
+   "times": {
+    "yaml 2": {
+     "ns": 983209,
+     "runs": 490
+    },
+    "js-yaml 4": {
+     "ns": 298324,
+     "runs": 1618
+    },
+    "oneyaml": {
+     "ns": 57652,
+     "runs": 8179
+    },
+    "js-yaml 5": {
+     "ns": 362014,
+     "runs": 1333
+    }
+   },
+   "errors": {}
+  },
+  {
+   "row": "dump helm-ingress-nginx",
+   "round": 15,
+   "order": [
+    "js-yaml 5",
+    "yaml 2",
+    "js-yaml 4",
+    "oneyaml"
+   ],
+   "times": {
+    "js-yaml 5": {
+     "ns": 494648,
+     "runs": 968
+    },
+    "yaml 2": {
+     "ns": 1349601,
+     "runs": 364
+    },
+    "js-yaml 4": {
+     "ns": 340109,
+     "runs": 1420
+    },
+    "oneyaml": {
+     "ns": 66334,
+     "runs": 7101
+    }
+   },
+   "errors": {}
+  }
+ ]
+}

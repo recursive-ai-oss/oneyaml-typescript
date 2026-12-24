@@ -5,8 +5,6 @@ how much [memory](#memory) it takes to do so, and where it is weakest. We wrote
 oneyaml, and we chose the files and the tasks.
 
 <!-- generated:speed-status -->
-**Interim figures:** 2 of 3 runs on Node, 2 of 3 runs on Bun. They will change.
-
 Measured on 2026-12-24, with oneyaml at revision [`11a69ae`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/11a69aecc89acdfeea4cd8d48bb758158b16f04c).
 <!-- end generated -->
 
@@ -24,8 +22,8 @@ there, above 1.00 oneyaml uses more.
 ## Where oneyaml is weakest
 
 <!-- generated:speed-weakest -->
-- **Node:** the weakest steady row is `load helm-ingress-nginx`. There js-yaml 5 takes 1.43 (1.38–1.47) times as long as oneyaml. oneyaml was faster in 30 of 30 rounds. In no row, steady or not, is oneyaml the slower one by the median.
-- **Bun:** the weakest steady row is `load compose-wordpress`. There Bun.YAML takes 1.02 (1.00–1.05) times as long as oneyaml, which is level in practice. oneyaml was faster in 20 of 26 rounds. In no row, steady or not, is oneyaml the slower one by the median.
+- **Node:** the weakest steady row is `load helm-ingress-nginx`. There js-yaml 5 takes 1.37 (1.34–1.44) times as long as oneyaml. oneyaml was faster in 45 of 45 rounds. In no row, steady or not, is oneyaml the slower one by the median.
+- **Bun:** the weakest steady row is `load compose-wordpress`. There Bun.YAML takes 1.04 (1.01–1.06) times as long as oneyaml, which is level in practice. oneyaml was faster in 33 of 39 rounds. In no row, steady or not, is oneyaml the slower one by the median.
 <!-- end generated -->
 
 ## Where oneyaml uses more memory
@@ -62,16 +60,11 @@ than the fastest other library of the row.
 <!-- generated:speed-node -->
 | Row                       | js-yaml 4        | js-yaml 5        | yaml 2              | Rounds won |
 | ------------------------- | ---------------- | ---------------- | ------------------- | ---------- |
-| `load compose-wordpress`  | 2.17 (2.13–2.23) | 1.80 (1.77–1.86) | 20.23 (19.70–20.56) | 32 of 32   |
-| `load gha-workflow`       | 2.30 (2.26–2.37) | 1.75 (1.72–1.80) | 20.94 (20.03–21.66) | 30 of 30   |
-| `load helm-ingress-nginx` | 1.76 (1.73–1.79) | 1.43 (1.38–1.47) | 22.36 (21.39–23.10) | 30 of 30   |
-| `dump compose-wordpress`  | 4.17 (4.06–4.23) | 6.01 (5.97–6.08) | 16.21 (15.96–16.44) | 30 of 30   |
-| `dump gha-workflow`       | 4.77 (4.65–4.81) | 6.12 (5.95–6.25) | 17.59 (17.14–17.85) | 30 of 30   |
-| `dump helm-ingress-nginx` | 5.79 (5.62–5.99) | 7.97 (7.76–8.13) | 24.27 (23.85–24.90) | 30 of 30   |
-| `edit records-4k`         | –                | –                | 26.78 (26.21–27.85) | 30 of 30   |
-| `edit records-1m`         | –                | –                | 48.00 (45.75–49.02) | 30 of 30   |
+| `load helm-ingress-nginx` | 1.73 (1.43–1.77) | 1.37 (1.34–1.44) | 21.34 (16.70–22.70) | 45 of 45   |
+| `dump compose-wordpress`  | 4.21 (4.10–4.27) | 6.06 (5.99–6.17) | 15.96 (15.08–16.36) | 45 of 45   |
+| `dump gha-workflow`       | 4.81 (4.73–5.11) | 6.24 (6.03–6.36) | 17.38 (17.00–17.70) | 45 of 45   |
 
-Rounds won over all rows, those left out below included: 242 of 242 against js-yaml 4, 242 of 242 against js-yaml 5, 332 of 332 against yaml 2.
+Rounds won over all rows, those left out below included: 361 of 361 against js-yaml 4, 361 of 361 against js-yaml 5, 493 of 493 against yaml 2.
 <!-- end generated -->
 
 ### Bun
@@ -79,17 +72,15 @@ Rounds won over all rows, those left out below included: 242 of 242 against js-y
 <!-- generated:speed-bun -->
 | Row                       | js-yaml 4        | js-yaml 5           | yaml 2              | Bun.YAML         | Rounds won |
 | ------------------------- | ---------------- | ------------------- | ------------------- | ---------------- | ---------- |
-| `load compose-wordpress`  | 1.76 (1.62–1.86) | 1.84 (1.78–1.86)    | 13.89 (11.87–15.43) | 1.02 (1.00–1.05) | 20 of 26   |
-| `load gha-workflow`       | 2.16 (2.07–2.24) | 2.20 (2.18–2.23)    | 19.28 (18.79–19.77) | 1.22 (1.19–1.25) | 26 of 26   |
-| `load helm-ingress-nginx` | 1.98 (1.92–2.04) | 1.96 (1.90–2.05)    | 22.74 (22.28–23.74) | 1.16 (1.13–1.20) | 26 of 26   |
-| `load records-1m`         | 2.78 (2.74–2.87) | 3.04 (2.93–3.09)    | 32.35 (28.60–35.31) | 1.40 (1.37–1.44) | 26 of 26   |
-| `dump compose-wordpress`  | 4.22 (4.16–4.51) | 9.31 (9.05–9.77)    | 19.98 (18.66–21.12) | 2.48 (2.42–2.58) | 25 of 25   |
-| `dump gha-workflow`       | 5.64 (5.58–5.73) | 11.22 (11.09–11.28) | 27.19 (26.39–27.57) | 3.22 (3.18–3.27) | 25 of 25   |
-| `dump helm-ingress-nginx` | 5.17 (4.87–5.31) | 10.70 (10.23–10.87) | 28.15 (26.53–29.19) | 2.70 (2.66–2.73) | 25 of 25   |
-| `edit records-4k`         | –                | –                   | 23.43 (22.60–23.86) | –                | 24 of 24   |
-| `edit records-1m`         | –                | –                   | 48.58 (47.17–49.96) | –                | 24 of 24   |
+| `load compose-wordpress`  | 1.82 (1.69–1.86) | 1.86 (1.81–1.97)    | 15.04 (12.26–15.62) | 1.04 (1.01–1.06) | 33 of 39   |
+| `load gha-workflow`       | 2.14 (2.07–2.19) | 2.22 (2.20–2.27)    | 19.42 (18.81–19.87) | 1.23 (1.20–1.25) | 39 of 39   |
+| `load helm-ingress-nginx` | 2.01 (1.96–2.10) | 2.04 (1.92–2.16)    | 23.06 (22.41–23.82) | 1.15 (1.12–1.18) | 39 of 39   |
+| `dump compose-wordpress`  | 4.22 (4.10–4.46) | 9.15 (8.77–9.55)    | 19.09 (18.36–20.42) | 2.42 (2.29–2.52) | 38 of 38   |
+| `dump gha-workflow`       | 5.65 (5.58–5.74) | 11.09 (10.79–11.25) | 27.07 (26.20–27.47) | 3.18 (2.97–3.24) | 37 of 37   |
+| `dump helm-ingress-nginx` | 5.18 (4.99–5.24) | 10.36 (10.20–10.77) | 27.10 (26.53–29.15) | 2.66 (2.58–2.71) | 37 of 37   |
+| `edit records-4k`         | –                | –                   | 23.20 (22.49–23.86) | –                | 36 of 36   |
 
-Rounds won over all rows, those left out below included: 203 of 203 against js-yaml 4, 203 of 203 against js-yaml 5, 275 of 275 against yaml 2, 197 of 203 against Bun.YAML.
+Rounds won over all rows, those left out below included: 304 of 304 against js-yaml 4, 304 of 304 against js-yaml 5, 412 of 412 against yaml 2, 297 of 304 against Bun.YAML.
 <!-- end generated -->
 
 Of the other libraries, only yaml can edit a file by path and keep its comments, so
@@ -103,13 +94,20 @@ them is wider than 10% of the median, against the fastest other library. For tho
 rows there is only the number of rounds in which oneyaml was faster:
 
 <!-- generated:speed-left-out -->
-| Runtime | Row                | Why                                        | js-yaml 4 | js-yaml 5 | yaml 2   | Bun.YAML |
-| ------- | ------------------ | ------------------------------------------ | --------- | --------- | -------- | -------- |
-| Node    | `load records-1m`  | spread 16.3% against js-yaml 5, over 10.0% | 30 of 30  | 30 of 30  | 30 of 30 | –        |
-| Node    | `dump records-1m`  | spread 25.3% against js-yaml 4, over 10.0% | 30 of 30  | 30 of 30  | 30 of 30 | –        |
-| Node    | `edit records-64k` | spread 12.3% against yaml 2, over 10.0%    | –         | –         | 30 of 30 | –        |
-| Bun     | `dump records-1m`  | spread 13.0% against Bun.YAML, over 10.0%  | 24 of 24  | 24 of 24  | 24 of 24 | 24 of 24 |
-| Bun     | `edit records-64k` | spread 13.6% against yaml 2, over 10.0%    | –         | –         | 24 of 24 | –        |
+| Runtime | Row                       | Why                                        | js-yaml 4 | js-yaml 5 | yaml 2   | Bun.YAML |
+| ------- | ------------------------- | ------------------------------------------ | --------- | --------- | -------- | -------- |
+| Node    | `load compose-wordpress`  | spread 16.1% against js-yaml 5, over 10.0% | 47 of 47  | 47 of 47  | 47 of 47 | –        |
+| Node    | `load gha-workflow`       | spread 11.9% against js-yaml 5, over 10.0% | 45 of 45  | 45 of 45  | 45 of 45 | –        |
+| Node    | `load records-1m`         | spread 31.2% against js-yaml 5, over 10.0% | 45 of 45  | 45 of 45  | 45 of 45 | –        |
+| Node    | `dump helm-ingress-nginx` | spread 13.3% against js-yaml 4, over 10.0% | 45 of 45  | 45 of 45  | 45 of 45 | –        |
+| Node    | `dump records-1m`         | spread 28.2% against js-yaml 4, over 10.0% | 44 of 44  | 44 of 44  | 44 of 44 | –        |
+| Node    | `edit records-4k`         | spread 21.5% against yaml 2, over 10.0%    | –         | –         | 44 of 44 | –        |
+| Node    | `edit records-64k`        | spread 25.9% against yaml 2, over 10.0%    | –         | –         | 44 of 44 | –        |
+| Node    | `edit records-1m`         | spread 33.1% against yaml 2, over 10.0%    | –         | –         | 44 of 44 | –        |
+| Bun     | `load records-1m`         | spread 13.2% against Bun.YAML, over 10.0%  | 39 of 39  | 39 of 39  | 39 of 39 | 38 of 39 |
+| Bun     | `dump records-1m`         | spread 24.6% against Bun.YAML, over 10.0%  | 36 of 36  | 36 of 36  | 36 of 36 | 36 of 36 |
+| Bun     | `edit records-64k`        | spread 10.7% against yaml 2, over 10.0%    | –         | –         | 36 of 36 | –        |
+| Bun     | `edit records-1m`         | spread 16.9% against yaml 2, over 10.0%    | –         | –         | 36 of 36 | –        |
 <!-- end generated -->
 
 ### Failures
@@ -195,12 +193,14 @@ it says.
 <!-- generated:speed-machines -->
 Libraries: js-yaml 4.3.2, js-yaml 5.6.1, yaml 2.9.1, and the `Bun.YAML` of the Bun version below.
 
-| Results                                                         | Runtime      | CPU                             | Runner image           | Started (UTC)    | Rounds |
-| --------------------------------------------------------------- | ------------ | ------------------------------- | ---------------------- | ---------------- | ------ |
-| [bun-51530534702.json](../bench/results/bun-51530534702.json)   | Bun 1.5.0    | AMD EPYC 7763 64-Core Processor | ubuntu26 20261214.36.1 | 2026-12-24 06:52 | 136    |
-| [bun-51549341028.json](../bench/results/bun-51549341028.json)   | Bun 1.5.0    | AMD EPYC 9V74 80-Core Processor | ubuntu26 20261214.36.1 | 2026-12-24 08:50 | 139    |
-| [node-51530534702.json](../bench/results/node-51530534702.json) | Node 26.15.1 | AMD EPYC 9V45 96-Core Processor | ubuntu26 20261214.36.1 | 2026-12-24 06:52 | 166    |
-| [node-51549341028.json](../bench/results/node-51549341028.json) | Node 26.15.1 | AMD EPYC 9V45 96-Core Processor | ubuntu26 20261214.36.1 | 2026-12-24 08:50 | 166    |
+| Results                                                         | Runtime      | CPU                                           | Runner image           | Started (UTC)    | Rounds |
+| --------------------------------------------------------------- | ------------ | --------------------------------------------- | ---------------------- | ---------------- | ------ |
+| [bun-51530534702.json](../bench/results/bun-51530534702.json)   | Bun 1.5.0    | AMD EPYC 7763 64-Core Processor               | ubuntu26 20261214.36.1 | 2026-12-24 06:52 | 136    |
+| [bun-51549341028.json](../bench/results/bun-51549341028.json)   | Bun 1.5.0    | AMD EPYC 9V74 80-Core Processor               | ubuntu26 20261214.36.1 | 2026-12-24 08:50 | 139    |
+| [bun-51563097384.json](../bench/results/bun-51563097384.json)   | Bun 1.5.0    | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | ubuntu26 20261214.36.1 | 2026-12-24 10:13 | 137    |
+| [node-51530534702.json](../bench/results/node-51530534702.json) | Node 26.15.1 | AMD EPYC 9V45 96-Core Processor               | ubuntu26 20261214.36.1 | 2026-12-24 06:52 | 166    |
+| [node-51549341028.json](../bench/results/node-51549341028.json) | Node 26.15.1 | AMD EPYC 9V45 96-Core Processor               | ubuntu26 20261214.36.1 | 2026-12-24 08:50 | 166    |
+| [node-51563097384.json](../bench/results/node-51563097384.json) | Node 26.15.1 | INTEL(R) XEON(R) PLATINUM 8573C               | ubuntu26 20261214.36.1 | 2026-12-24 10:13 | 161    |
 <!-- end generated -->
 
 ## Run it yourself
