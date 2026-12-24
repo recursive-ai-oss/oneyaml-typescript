@@ -9,6 +9,7 @@
 // around it, however large the document is.
 import { type YAMLErrorCode, yamlError } from "../errors.ts";
 import type { ResolvedLimits } from "../limits.ts";
+import { leadOf, type Source, tailOf } from "./carry.ts";
 import { BOM } from "./chars.ts";
 import { resolvePlain } from "./core-schema.ts";
 import { shortened } from "./errors.ts";
@@ -103,11 +104,13 @@ import {
   blockScalar,
   blockText,
   canBePlain,
+  carriedFlow,
   flowText,
   type Hint,
   inlineScalar,
   isMisread,
   type Layout,
+  tagPrefix,
 } from "./write.ts";
 export function refuse(code: YAMLErrorCode, message: string): never {
   throw yamlError(code, message);
@@ -202,6 +205,40 @@ export class Editor {
       ext: ps + text.length,
       before,
       behind,
+    };
+  }
+
+  /**
+   * The node `chain` leads to, to be copied or moved: its text parsed by
+   * itself, and the comments around it that are its own.
+   */
+  excerpt(chain: Chain): Source {
+    const win = this.window(chain);
+    const node = targetOf(chain);
+    const { text, st, en, ps } = win;
+    // The column of the block collection that holds it.
+    let holder = -1;
+    for (let level = chain.length - 1; level >= 1; level--) {
+      const outer = (chain[level] as Step).holder;
+      if (!isFlow(outer)) {
+        holder = this.column(outer);
+        break;
+      }
+    }
+    const block = (node.kind === MAPPING || node.kind === SEQUENCE) && !isFlow(node);
+    const pad = block ? " ".repeat(columnAt(text, ps)) : "";
+    let body = textOf(node);
+    // As it stands, a last block scalar has the break that follows it.
+    if (unterminated(body) && /^[^\r\n]*[\r\n]/.test(text.slice(en)))
+      body += this.breakNear(text, en);
+    // The break is added above only where the text has one.
+    const { root } = this.parse("", pad + body, "", 1, true);
+    return {
+      syn: root.syn,
+      rec: 1,
+      holder,
+      lead: block ? leadOf(text, st) : [],
+      tail: block ? tailOf(text, en, holder) : "",
     };
   }
 
@@ -444,15 +481,13 @@ export class Editor {
 
   /**
    * The block scalar `chain` leads to as it is written, for a move to keep, or
-   * `undefined` for any other node. A scalar with a tag or an anchor is written
-   * anew where it goes, as any value is.
+   * `undefined` for any other node. Its tag goes with it, its anchor does not.
    */
   blockSource(chain: Chain): BlockSource | undefined {
     const { holder: parent } = chain[chain.length - 1] as Step;
     const node = targetOf(chain);
     if (parent.kind === STREAM || isFlow(parent) || !isBlockScalar(node)) return undefined;
     const { syn, rec } = node;
-    if (field(syn, rec, S.ANCHOR) >= 0 || field(syn, rec, S.TAG) >= 0) return undefined;
     const start = field(syn, rec, S.START);
     // Lines and the breaks between them, in turn.
     const lines = syn.text.slice(start, field(syn, rec, S.END)).split(/(\r\n|\r|\n)/);
@@ -478,7 +513,9 @@ export class Editor {
     const { holder: parent } = chain[chain.length - 1] as Step;
     const node = targetOf(chain);
     if (parent.kind === STREAM || isFlow(parent) || node.kind !== SCALAR) return;
-    if (propsOf(node) !== "") return;
+    // Only a tag can be there, the one that was carried.
+    const props = propsOf(node);
+    if (props !== "" && !props.startsWith("!")) return;
     this.document = (chain[0] as Step).i;
     const win = this.window(chain);
     const { text, ps: a, en } = win;
@@ -498,7 +535,7 @@ export class Editor {
     const open = kept.value !== "" && !kept.value.endsWith("\n") && !/^[|>][1-9]?-/.test(header);
     const atEnd = open && !followed && !consumed && !/[\r\n]/.test(text.slice(b));
 
-    let body = open && !atEnd ? strippedHeader(header) : header;
+    let body = props + (open && !atEnd ? strippedHeader(header) : header);
     for (let i = 0; i < rest.length; i += 2) {
       const line = rest[i + 1] as string;
       body += (rest[i] as string) + reindented(line, kept.from, column + kept.indent);
@@ -524,20 +561,28 @@ export class Editor {
   // ---- replace ------------------------------------------------------------------
 
   /** Makes the node `chain` leads to hold `item`, changing only its text. */
-  replace(chain: Chain, item: Item, emptied = false): void {
+  replace(chain: Chain, value: Item, emptied = false): void {
     const { holder: parent } = chain[chain.length - 1] as Step;
     const node = targetOf(chain);
     const inFlow = parent.kind !== STREAM && isFlow(parent);
     this.anchorsFree(chain, [node], false);
-    const newTag = item.tag;
+    let item = value;
+    // A node that keeps its anchor cannot become an alias.
+    if (item.raw?.startsWith("*") && anchorOfNode(node) !== null) {
+      item = { ...item, raw: undefined };
+    }
+    const alias = item.raw?.startsWith("*") === true;
+    const newTag = alias ? null : item.tag;
     const oldTag = tagOfNode(node);
     // Emptying a collection by removing its entries never drops its tag.
-    const keepOld = newTag === null && (emptied || tagSurvives(oldTag, item));
+    const written = item.rawTag !== undefined || item.kept?.tag || "";
+    const keepOld = !alias && !written && newTag === null && (emptied || tagSurvives(oldTag, item));
     const tag = keepOld ? oldTag : newTag;
     // An existing null keeps its spelling.
-    if (newTag === null && isNullItem(item) && isNullNode(node)) return;
+    if (newTag === null && item.raw === undefined && isNullItem(item) && isNullNode(node)) return;
     let props: string;
-    if (newTag === null) {
+    // A tag that the value brings is written with it, or before its entries.
+    if (newTag === null || written) {
       props = this.keptProps(node, keepOld);
     } else {
       const anchor = anchorOfNode(node);
@@ -545,7 +590,11 @@ export class Editor {
     }
     const win = this.window(chain);
     const slot = this.slot(chain, win);
-    if (item.kind !== SCALAR_ITEM && item.items.length > 0) {
+    const entries = item.kind !== SCALAR_ITEM && item.items.length > 0;
+    if (item.kept?.block || (entries && item.raw === undefined && item.kept === undefined)) {
+      // The entries follow their tag, as written.
+      if (item.kept?.tag) props += `${item.kept.tag} `;
+      else if (item.rawTag !== undefined) props += `${item.rawTag} `;
       this.putCollection(chain, win, item, props, slot, inFlow, emptied);
     } else {
       this.putInline(chain, win, item, tag, props, slot, inFlow, emptied);
@@ -681,15 +730,24 @@ export class Editor {
     let content: string;
     // The comment on a block scalar's header line stays with the entry.
     const note = oldBlock ? headerComment(text, st) : "";
-    if (item.kind !== SCALAR_ITEM) {
-      content = item.kind === SEQUENCE_ITEM ? "[]" : "{}";
+    const column = parent.kind === STREAM ? -1 : this.column(parent);
+    if (item.kept !== undefined && !inFlow) {
+      content = tagPrefix(item) + carriedFlow(item.kept, column, lineBreak);
+    } else if (item.kind !== SCALAR_ITEM) {
+      content =
+        inFlow && (item.raw !== undefined || item.kept !== undefined || item.lost)
+          ? flowText(item, null, this.limits.maxInputBytes, this.yaml11)
+          : ((item.raw !== undefined ? tagPrefix(item) + item.raw : undefined) ??
+            (item.kind === SEQUENCE_ITEM ? "[]" : "{}"));
     } else {
+      if (item.lost) refuse("patch-invalid", "a comment inside the value would be lost");
       const string = !item.plain && item.tag !== BINARY;
-      if (string && oldBlock && !inFlow) {
+      if (string && oldBlock && !inFlow && item.raw === undefined) {
         const laid = this.blockFor(chain, win, item.text, lineBreak);
         if (laid !== null) ({ text: block, open } = laid);
       } else if (
         string &&
+        item.raw === undefined &&
         item.text.includes("\n") &&
         (node.kind === MAPPING || node.kind === SEQUENCE) &&
         !isFlow(node)
@@ -709,9 +767,9 @@ export class Editor {
           oldTag === null &&
           isMisread(S.scalarValue(node.syn, node.rec)));
       content =
-        block ?? inlineScalar({ ...item, tag, asWritten }, hint, inFlow, false, this.yaml11).text;
+        (item.rawTag === undefined ? "" : tagPrefix(item)) +
+        (block ?? inlineScalar({ ...item, tag, asWritten }, hint, inFlow, false, this.yaml11).text);
     }
-    const column = parent.kind === STREAM ? -1 : this.column(parent);
     const wrap = inFlow ? "[" : column < 0 ? "" : `${" ".repeat(column)}k: `;
     const rec = inFlow ? 2 : column < 0 ? 1 : 3;
     const written = props + content;
@@ -866,11 +924,19 @@ export class Editor {
     emptied: boolean,
   ): void {
     const node = targetOf(chain);
+    const { holder: parent } = chain[chain.length - 1] as Step;
     const { text, ps, st, en } = win;
     const collection = node.kind === MAPPING || node.kind === SEQUENCE;
-    if (inFlow || (collection && isFlow(node))) {
+    // A carried block collection keeps its form where a flow one was.
+    if (inFlow || (collection && isFlow(node) && !item.kept?.block)) {
       const body =
-        props + flowText({ ...item, tag: null }, null, this.limits.maxInputBytes, this.yaml11);
+        props +
+        flowText(
+          { ...item, tag: null, rawTag: undefined },
+          null,
+          this.limits.maxInputBytes,
+          this.yaml11,
+        );
       const { a, b, prefix, suffix } = this.inlineTarget(chain, win, slot, emptied);
       const full = prefix + body + suffix;
       this.commit(chain, win, a, b, full, prefix.length, prefix.length + body.length, "[", 2);
@@ -893,6 +959,7 @@ export class Editor {
         false,
         followingBreaks(text, a),
         commentAfter(text, a),
+        column,
       );
       const full = head + layout.lineBreak + body;
       const from = anchored === "" ? head.length + layout.lineBreak.length : lead.length + 1;
@@ -906,7 +973,10 @@ export class Editor {
     let layout: Layout;
     if (slot.kind === "root") {
       layout = this.layout(null, lineBreak);
-      indent = onlyBlanksBefore(text, st) ? columnAt(text, st) : 0;
+      // A tab cannot indent a block collection, so one before the node goes.
+      const blank = onlyBlanksBefore(text, st);
+      indent =
+        blank && !text.slice(lineStart(text, st), st).includes("\t") ? columnAt(text, st) : 0;
     } else {
       layout = this.layout(chain.slice(0, -1), lineBreak);
       indent =
@@ -923,6 +993,7 @@ export class Editor {
         compact,
         extra + followingBreaks(text, pos),
         commentAfter(text, pos),
+        slot.kind === "root" ? -1 : slot.kind === "map" ? this.column(parent) : indent - 2,
       );
     // A collection written after `head`: the properties lead the new text.
     const below = (a: number, b: number, head: string): void => {
@@ -951,8 +1022,7 @@ export class Editor {
         return;
       }
       // The new text brings its own indentation.
-      const a =
-        indent > 0 && anchored === "" && onlyBlanksBefore(text, ps) ? lineStart(text, ps) : ps;
+      const a = anchored === "" && onlyBlanksBefore(text, ps) ? lineStart(text, ps) : ps;
       let b = this.extent(node, win, -1);
       if (b === en) b = flowsOn(b);
       const consumed = b > a && isBreakAt(text, b - 1);
@@ -987,7 +1057,8 @@ export class Editor {
       tail = lineComment(text, end);
       b = end + tail.length;
     }
-    if (slot.kind === "seq" && anchored === "" && tail.trim() === "") {
+    // A comment above the first entry would become that of the dash's line.
+    if (slot.kind === "seq" && anchored === "" && tail.trim() === "" && !item.kept?.lead) {
       const consumed = b > a && isBreakAt(text, b - 1);
       const body = write(true, b, consumed ? 1 : 0);
       const full = ` ${body}${consumed ? lineBreak : ""}`;

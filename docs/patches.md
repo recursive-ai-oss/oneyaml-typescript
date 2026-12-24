@@ -58,8 +58,8 @@ The message starts with the index of the operation that failed, counted from 0.
 | `add`     | adds a key or replaces its value; in a sequence, inserts before the index, or at the end for `-` |
 | `replace` | replaces a value that is there                                                                   |
 | `remove`  | removes an entry, with its comments                                                              |
-| `move`    | removes the value at `from` and adds it at `path`, without its comments                          |
-| `copy`    | adds the value at `from` at `path`, without its comments                                         |
+| `move`    | removes the value at `from` and adds it at `path`, as it is written                              |
+| `copy`    | adds the value at `from` at `path`, as it is written                                             |
 | `test`    | fails the patch unless the value at `path` equals `value`                                        |
 
 Paths are JSON Pointers ([RFC 6901](https://www.rfc-editor.org/rfc/rfc6901)):
@@ -69,11 +69,41 @@ root.
 
 Unlike `set`, `add` doesn't create missing parents: RFC 6902 makes that an error.
 
-`move` can rename a key, so it leaves a `|` or `>` block that it moves as it was
-written, header and lines alike, indented for its new place. The value is
-written anew, as `add` would write it, where the block would not read the same
-there, as in `[a, b]`, and where it has a tag or an anchor. Blocks inside a
-mapping or a list that is moved are written anew too.
+### What `move` and `copy` carry
+
+The value keeps its text: numbers such as `0x1F`, quotes, tags, `|` and `>`
+blocks, and flow collections such as `[a, b]`. Comments inside a mapping or a
+list come with it, indented for the new place. The comments of its entry, those
+above it, at the end of its line and after it, don't.
+
+- Anchors are left behind. An alias stays an alias where its anchor is the only
+  one of that name and comes before the new place. Otherwise what it stands for
+  is written out.
+- A value that can't keep its text is written another way that reads the same:
+  a block mapping becomes `{}` style inside `[a, b]`, for example.
+- A patch that would lose a comment, such as one that puts a commented mapping
+  inside `[a, b]`, is refused as `patch-invalid`. So is the rare one whose value
+  can't be written at the new place as it reads.
+
+```ts
+import { parseDocument } from "oneyaml";
+
+const doc = parseDocument(`base:
+  mode: 0x1F # octal is 037
+  tags: ['a', "b"]
+`);
+doc.patch([{ op: "copy", from: "/base", path: "/next" }]);
+console.log(doc.toString());
+```
+
+```text
+base:
+  mode: 0x1F # octal is 037
+  tags: ['a', "b"]
+next:
+  mode: 0x1F # octal is 037
+  tags: ['a', "b"]
+```
 
 ## Merge patches
 
@@ -119,9 +149,8 @@ or a JSON Patch for that.
   compares numbers numerically. A `bigint` matches only an integer of its value,
   `-0` matches `0`, and `NaN` matches `.nan`. Other types stay apart, so `"1"` is
   not `1`. Mappings may hold their keys in any order.
-- **Aliases** are followed by `test` and by the `from` of a `copy`, which writes
-  the value out in full. Writing below an alias, or merging an object into one,
-  is refused as `refused-alias`.
+- **Aliases** are followed by `test` and by the `from` of a `copy`. Writing
+  below an alias, or merging an object into one, is refused as `refused-alias`.
 - **The keys of a merge patch are strings.** A `Map` with other keys is refused.
 
 ## Which document
@@ -137,6 +166,7 @@ merge patch writes the first document by itself.
 ## Limits on a patch
 
 A few `copy` operations can double a document again and again, so what they bring
-in counts against `maxAliasNodes` and `maxAliasBytes`, and the result may not
-exceed `maxInputBytes`. A patch past a limit is a `YAMLLimitError` and changes
+in, comments included, counts against `maxAliasNodes` and `maxAliasBytes`, and
+the result may not exceed
+`maxInputBytes`. A patch past a limit is a `YAMLLimitError` and changes
 nothing. See [Limits](limits.md).

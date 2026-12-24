@@ -319,7 +319,8 @@ type PatchOperation =
 ```
 
 One operation of a JSON Patch. `path` and `from` are JSON Pointers, such as
-`/tags/0`. [JSON Patch](patches.md#json-patch) says what each operation does.
+`/tags/0`. [JSON Patch](patches.md#json-patch) says what each operation does;
+`move` and `copy` take a value [as it is written](patches.md#what-move-and-copy-carry).
 
 ## Limits and presets
 

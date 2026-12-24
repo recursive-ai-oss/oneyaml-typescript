@@ -1,9 +1,10 @@
 // The operations on a document: `set`, `delete`, RFC 6902 patches and RFC 7396
 // merge patches, over the edits of `edit.ts`.
 import { reasonOf, YAMLError, yamlError } from "../errors.ts";
+import { carry, type KeepsAlias, leadOf, type Source, tagWritten, tailOf } from "./carry.ts";
 import { isIntegerText, resolvePlain } from "./core-schema.ts";
 import { nodeCost } from "./cost.ts";
-import { type Chain, down, Editor, refuse, type Step, targetOf } from "./edit.ts";
+import { type BlockSource, type Chain, down, Editor, refuse, type Step, targetOf } from "./edit.ts";
 import { quoted, shortened } from "./errors.ts";
 import { parseSyntax } from "./parser.ts";
 import {
@@ -15,15 +16,29 @@ import {
   SEQUENCE_ITEM,
   scalarItem,
 } from "./prepare.ts";
-import { type Charge, copyBudget, find, isIndexText, itemAt, keysOf, keyText } from "./read.ts";
+import {
+  aliasTarget,
+  type Charge,
+  copyBudget,
+  find,
+  isIndexText,
+  itemAt,
+  keysOf,
+  keyText,
+} from "./read.ts";
 import * as S from "./syntax.ts";
 import {
   ALIAS,
   after,
+  beginOf,
   childrenOf,
+  columnAt,
+  entriesOf,
   field,
+  isBlockScalar,
   MAPPING,
   type Node,
+  nodeAt,
   peek,
   SCALAR,
   SEQUENCE,
@@ -536,7 +551,9 @@ function apply(
     }
   } else {
     if (name === "copy") {
-      add(editor, document, path, read(editor, document, from, charge));
+      const source = locate(editor, document, nearest(editor, document, from));
+      const copied = carried(editor, document, from, path, false, charge);
+      addCarried(editor, document, path, copied, source);
       return;
     }
     if (from.length === path.length && isPrefix(from, path)) {
@@ -546,8 +563,7 @@ function apply(
     }
     const source = locate(editor, document, from);
     if (isPrefix(from, path)) refuse("patch-invalid", "a value cannot be moved into itself");
-    const moving = read(editor, document, from, charge);
-    const block = editor.blockSource(source);
+    const moving = carried(editor, document, from, path, true, charge);
     // Between two mappings the new member is written first, so that a mapping
     // never goes through being empty.
     const bothMappings =
@@ -557,16 +573,252 @@ function apply(
       !isPrefix(path, from) &&
       targetOf(locate(editor, document, path.slice(0, -1))).kind === MAPPING;
     if (bothMappings) {
-      add(editor, document, path, moving);
+      addCarried(editor, document, path, moving, source);
       removeAt(editor, document, from);
     } else {
       removeAt(editor, document, from);
-      add(editor, document, path, moving);
-    }
-    if (block !== undefined && path.length > 0) {
-      editor.keepBlock(placed(editor, document, path), block);
+      addCarried(editor, document, path, moving, source);
     }
   }
+}
+
+/** What a `copy` or `move` takes to its new place. */
+interface Value {
+  readonly item: Item;
+  /** The lines of a block scalar, which keep its header. */
+  readonly block: BlockSource | undefined;
+}
+
+/** The steps of `path` up to the first alias on the way, if there is one. */
+function nearest(editor: Editor, document: number, path: readonly string[]): string[] {
+  const chain = rootChain(editor, document);
+  let steps = 0;
+  for (const token of path) {
+    if (targetOf(chain).kind === ALIAS) break;
+    step(chain, token);
+    steps++;
+  }
+  return path.slice(0, steps);
+}
+
+/** A fresh parse of the text as it is now. */
+function parsedNow(editor: Editor): S.Syntax {
+  const syn = parseSyntax(editor.text(), editor.limits);
+  if (syn.error) throw syn.error;
+  return syn;
+}
+
+/** The record of each node on the way to `path`, aliases followed but the last. */
+function trail(syn: S.Syntax, document: number, path: readonly string[]): number[] {
+  const recs: number[] = [];
+  for (let i = 0; i <= path.length; i++) {
+    const to = path.slice(0, i);
+    const parent = recs[i - 1];
+    if (parent === undefined) recs.push(entriesOf(syn, -1)[document] ?? -1);
+    else {
+      const holder = (field(syn, parent, S.INFO) & 15) === S.ALIAS;
+      const at = holder ? aliasTarget(syn, parent) : parent;
+      const kind = field(syn, at, S.INFO) & 15;
+      const token = to[i - 1] as string;
+      let child = -1;
+      if (kind === S.MAPPING_START) child = keysOf(syn, at).get(token) ?? -1;
+      else if (kind === S.SEQUENCE_START && isIndexText(token)) child = Number(token);
+      const rec = child < 0 ? undefined : entriesOf(syn, at)[child];
+      if (rec === undefined) return recs;
+      recs.push(rec);
+    }
+  }
+  return recs;
+}
+
+/** The column of the block collection that holds the last node of `recs`. */
+function holderOf(syn: S.Syntax, recs: readonly number[]): number {
+  for (let i = recs.length - 2; i >= 0; i--) {
+    const rec = recs[i] as number;
+    if (((field(syn, rec, S.INFO) >> 4) & 15) !== S.BLOCK) continue;
+    return columnAt(syn.text, Math.min(field(syn, rec, S.START), beginOf(syn, rec + 1)));
+  }
+  return -1;
+}
+
+/**
+ * Which aliases of the value may stay aliases at `path`: those whose anchor is
+ * the only one of its name in the document, stands before the new place and not
+ * around it, and does not move with the value.
+ */
+function aliasKeeper(
+  syn: S.Syntax,
+  document: number,
+  from: readonly string[],
+  path: readonly string[],
+  moving: boolean,
+): KeepsAlias {
+  const source = trail(syn, document, from);
+  const moved = moving ? (source[from.length] as number) : -1;
+  // The new place in the text as it is, where a moved item is still in it.
+  const to = [...path];
+  const depth = from.length - 1;
+  const index = to[depth];
+  if (moving && index !== undefined && from.slice(0, depth).every((token, i) => token === to[i])) {
+    const parent = source[depth] as number;
+    if (
+      (field(syn, parent, S.INFO) & 15) === S.SEQUENCE_START &&
+      isIndexText(index) &&
+      Number(index) >= Number(from[depth])
+    ) {
+      to[depth] = String(Number(index) + 1);
+    }
+  }
+  const way = trail(syn, document, to);
+  const around = new Set(way.slice(0, path.length));
+  const at =
+    way.length > path.length
+      ? beginOf(syn, way[path.length] as number)
+      : nodeAt(syn, way[way.length - 1] as number).end;
+  // The record of the anchor of each name, or -1 where there is more than one.
+  const anchors = new Map<string, number>();
+  const root = entriesOf(syn, -1)[document] as number;
+  const stop = after(syn, root);
+  for (let rec = root; rec < stop; rec++) {
+    const anchor = field(syn, rec, S.ANCHOR);
+    if (anchor < 0) continue;
+    const name = S.anchorName(syn.text, anchor);
+    anchors.set(name, anchors.has(name) ? -1 : rec);
+  }
+  return (alias) => {
+    const rec = anchors.get(S.anchorName(syn.text, field(syn, alias, S.START))) ?? -1;
+    if (rec < 0 || around.has(rec)) return false;
+    if (moved >= 0 && rec >= moved && rec < after(syn, moved)) return false;
+    return nodeAt(syn, rec).end <= at && beginOf(syn, rec) < at;
+  };
+}
+
+/** Whether a block scalar has no final break for want of one in the input. */
+function isOpen({ lines, value }: BlockSource): boolean {
+  return value !== "" && !value.endsWith("\n") && !/^[|>][1-9]?-/.test(lines[0] as string);
+}
+
+/** Reads the value at `from`, with how it is written, for its place at `path`. */
+function carried(
+  editor: Editor,
+  document: number,
+  from: readonly string[],
+  path: readonly string[],
+  moving: boolean,
+  charge: Charge,
+): Value {
+  const known = nearest(editor, document, from);
+  const chain = locate(editor, document, known);
+  const node = targetOf(chain);
+  const through = known.length < from.length;
+  let source: Source;
+  let keeps: KeepsAlias = () => false;
+  let item: Item;
+  // A block scalar keeps its own lines, and an empty node has no text.
+  if (!through && node.kind === SCALAR && (isBlockScalar(node) || node.start === node.end)) {
+    item = itemOfNode(node, charge);
+    let block = editor.blockSource(chain);
+    // One that stays where the end of input leaves it open is copied anew: only
+    // one of the two can stand last.
+    if (!moving && block !== undefined && isOpen(block)) block = undefined;
+    if (field(node.syn, node.rec, S.TAG) >= 0) item.rawTag = tagWritten(node.syn, node.rec);
+    return { item, block };
+  }
+  if (through || hasAlias(node)) {
+    // What an alias stands for is read from the text as it is now.
+    const syn = parsedNow(editor);
+    const recs = trail(syn, document, from);
+    const rec = recs[from.length];
+    if (rec === undefined) refuse("patch-path", `nothing at /${from.map(shortened).join("/")}`);
+    item = itemAt(syn, rec, charge);
+    keeps = aliasKeeper(syn, document, from, path, moving);
+    const block =
+      (field(syn, rec, S.INFO) & 15) !== S.ALIAS && ((field(syn, rec, S.INFO) >> 4) & 15) === 0;
+    const collection = (field(syn, rec, S.INFO) & 15) !== S.SCALAR;
+    const holder = holderOf(syn, recs);
+    const start =
+      block && collection ? Math.min(field(syn, rec, S.START), beginOf(syn, rec + 1)) : 0;
+    source = {
+      syn,
+      rec,
+      holder,
+      lead: block && collection ? leadOf(syn.text, start) : [],
+      tail: block && collection ? tailOf(syn.text, nodeAt(syn, rec).end, holder) : "",
+    };
+  } else {
+    source = editor.excerpt(chain);
+    item = itemAt(source.syn, source.rec, charge);
+  }
+  // Comments are copied too, and count.
+  const comments = carry(source, item, keeps, editor.limits.maxInputBytes);
+  if (comments > 0) charge(comments);
+  return { item, block: undefined };
+}
+
+/** Adds what was carried, and sees that it reads as it did. */
+function addCarried(
+  editor: Editor,
+  document: number,
+  path: readonly string[],
+  { item, block }: Value,
+  source: Chain,
+): void {
+  // A tag that stays on a node that is replaced is no part of the value.
+  const tagged = hasTag(editor, document, path);
+  add(editor, document, path, item);
+  if (block !== undefined && path.length > 0) {
+    editor.keepBlock(placed(editor, document, path), block);
+  }
+  if (tagged || source.length === 0) return;
+  const at = placed(editor, document, path);
+  const node = targetOf(at);
+  let found: Item;
+  if (node.kind === ALIAS || hasAlias(node)) {
+    const syn = parsedNow(editor);
+    const names = at.slice(1).map(({ holder, i }) => {
+      if (holder.kind !== MAPPING) return String(i);
+      const key = peek(holder, i - 1);
+      return keyText(key.syn, key.rec) as string;
+    });
+    found = itemAt(syn, find(syn, document, names), uncharged);
+  } else {
+    found = itemOfNode(node, uncharged);
+  }
+  if (!unchanged(found, item)) {
+    refuse("patch-invalid", "the value cannot be written there as it reads");
+  }
+}
+
+/** Whether a copy reads as what it was made from, entries in the same order. */
+function unchanged(found: Item, expected: Item): boolean {
+  const pending: [Item, Item][] = [[found, expected]];
+  for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+    const [a, b] = next;
+    if (a.kind !== b.kind || a.items.length !== b.items.length) return false;
+    if (a.kind === SCALAR_ITEM) {
+      if (scalarIdentity(a) !== scalarIdentity(b)) return false;
+    } else if (a.tag !== b.tag) return false;
+    for (let i = 0; i < a.items.length; i++) pending.push([a.items[i] as Item, b.items[i] as Item]);
+  }
+  return true;
+}
+
+/** Whether there is a node at `path` that has a tag. */
+function hasTag(editor: Editor, document: number, path: readonly string[]): boolean {
+  const chain = rootChain(editor, document);
+  for (const token of path) {
+    const node = targetOf(chain);
+    if (node.kind === MAPPING) {
+      const i = member(node, token);
+      if (i < 0) return false;
+      chain.push({ holder: node, i });
+    } else if (node.kind === SEQUENCE && isIndexText(token) && Number(token) < sizeOf(node)) {
+      chain.push({ holder: node, i: Number(token) });
+    } else {
+      return false;
+    }
+  }
+  return tagOfNode(targetOf(chain)) !== null;
 }
 
 /** The chain to what has just been added at `path`. */

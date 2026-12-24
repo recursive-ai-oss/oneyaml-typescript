@@ -73,10 +73,10 @@ const cases: Case[] = [
     'a: 0x1F  # c\nb: "s"\nc: {x: 1,  y: [ 2 ]}\nd: ~\n',
   ],
   [
-    "a copy writes a number in its usual form",
+    "a copy keeps a number as written",
     "a: 0x1F\n",
     (doc) => doc.patch([{ op: "copy", from: "/a", path: "/b" }]),
-    "a: 0x1F\nb: 31\n",
+    "a: 0x1F\nb: 0x1F\n",
   ],
   [
     "an object merged into an alias of a scalar",

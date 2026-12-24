@@ -11,7 +11,7 @@ comments of the entry you change depend on the edit:
 | ---------------------------------- | ---------------------------------------------------------------- | ------------------------------------------- |
 | replace its value                  | stay                                                             | go, unless the new value equals the old one |
 | delete it                          | go                                                               | go                                          |
-| move it with a [patch](patches.md) | go                                                               | go                                          |
+| move it with a [patch](patches.md) | go                                                               | come with it                                |
 
 The [API reference](api.md#yamldocument) lists every method.
 
@@ -229,8 +229,8 @@ A string that an edit writes, whether a value, a key or a list item, also inside
 a new collection, is quoted where a YAML 1.1 reader would read it as something
 else: the test that `stringify` uses. There is one exception. A value that
 replaces a plain string which is itself misread stays plain, because the file
-already holds such text there. `copy` and `move` keep the text of a plain string
-too. What an edit doesn't write stays as it is.
+already holds such text there. `copy` and `move` keep the text of the value they
+carry too. What an edit doesn't write stays as it is.
 
 ```ts
 import { parseDocument } from "oneyaml";
@@ -349,4 +349,4 @@ through a key that two keys match is refused as an edit is. An edit past a
 - **Changing comments.** A document keeps them but can't add or change one. The
   [drop-in for yaml 2](migrate-yaml.md) can, through its nodes.
 - **Renaming a key in place.** The `move` operation of a patch renames it, but
-  puts it last in its mapping, without its comments.
+  puts it last in its mapping, without the comments of its entry.

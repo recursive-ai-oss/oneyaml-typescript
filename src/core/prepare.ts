@@ -84,12 +84,61 @@ export interface Item {
   asWritten: boolean;
   /** A sequence's items; a mapping's keys and values in turn. */
   items: Item[];
+  /** The text to write in place of this item, on one line, without its tag. */
+  raw: string | undefined;
+  /** The tag as the value that is copied or moved had it written. */
+  rawTag: string | undefined;
+  /** The lines of a value that is carried with a layout of its own. */
+  kept: Kept | undefined;
+  /** Comments of the value have no other form to go in. */
+  lost: boolean;
+}
+
+/**
+ * A value as it was written, as lines that hold the indentation they had. The
+ * first line of a flow collection or a scalar starts at its content.
+ */
+export interface Kept {
+  readonly lines: readonly string[];
+  /** A block collection, whose lines take the place of its entries. */
+  readonly block: boolean;
+  /** The column of its entries, or of the collection around any other value. */
+  readonly column: number;
+  /** The tag of a block collection as written, or nothing. */
+  readonly tag: string;
+  /** How many of the lines are comments before the first entry, and after the last. */
+  readonly lead: number;
+  readonly tail: number;
+  readonly commented: boolean;
+  /** The block scalar that is the last node of the value, if one is. */
+  readonly scalar:
+    | {
+        /** The indentation of its content past `column`. */
+        readonly indent: number;
+        /** The line breaks its value ends with. */
+        readonly breaks: number;
+        /** The line that holds its header. */
+        readonly header: number;
+      }
+    | undefined;
 }
 
 const none: Item[] = [];
 
 export function scalarItem(text: string, plain: boolean, tag: string | null = null): Item {
-  return { kind: SCALAR_ITEM, tag, text, plain, bigint: false, asWritten: false, items: none };
+  return {
+    kind: SCALAR_ITEM,
+    tag,
+    text,
+    plain,
+    bigint: false,
+    asWritten: false,
+    items: none,
+    raw: undefined,
+    rawTag: undefined,
+    kept: undefined,
+    lost: false,
+  };
 }
 
 export function collectionItem(mapping: boolean, tag: string | null = null): Item {
@@ -101,6 +150,10 @@ export function collectionItem(mapping: boolean, tag: string | null = null): Ite
     bigint: false,
     asWritten: false,
     items: [],
+    raw: undefined,
+    rawTag: undefined,
+    kept: undefined,
+    lost: false,
   };
 }
 

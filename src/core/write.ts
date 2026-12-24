@@ -4,9 +4,17 @@
 // same string under the core schema. Nothing here recurses.
 import { yamlError } from "../errors.ts";
 import { resolvePlain } from "./core-schema.ts";
-import { BINARY, type Item, MAPPING_ITEM, SCALAR_ITEM, SEQUENCE_ITEM } from "./prepare.ts";
+import {
+  BINARY,
+  type Item,
+  type Kept,
+  MAPPING_ITEM,
+  SCALAR_ITEM,
+  SEQUENCE_ITEM,
+} from "./prepare.ts";
 import { inlineString, readsTyped, tagText } from "./scalar-writer.ts";
 import * as S from "./syntax.ts";
+import { strippedHeader } from "./unterminated.ts";
 
 /** A quoting style new strings copy, or none. */
 export type Hint = typeof S.SINGLE_QUOTED | typeof S.DOUBLE_QUOTED | null;
@@ -106,7 +114,8 @@ export function inlineScalar(
   key: boolean,
   yaml11: boolean,
 ): Written {
-  const { text } = item;
+  const { text, raw } = item;
+  if (raw !== undefined && standsAs(raw, flow, key)) return { text: raw, style: S.PLAIN };
   if (item.plain) return { text, style: S.PLAIN };
   if (item.tag === BINARY) return { text: text === "" ? "''" : text, style: S.PLAIN };
   if (hint === S.DOUBLE_QUOTED) return doubleQuoted(text);
@@ -117,8 +126,106 @@ export function inlineScalar(
   return { text: `'${text.replaceAll("'", "''")}'`, style: S.SINGLE_QUOTED };
 }
 
-function tagPrefix(item: Item): string {
-  return item.tag === null ? "" : `${tagText(item.tag)} `;
+/** Whether text as it was written can stand in this place too. */
+function standsAs(raw: string, flow: boolean, key: boolean): boolean {
+  if (key && raw.length > 1024) return false;
+  // A plain scalar of a block collection may hold what ends a flow one.
+  return !flow || /^["'*[{]/.test(raw) || !/[,[\]{}]|: |:$/.test(raw);
+}
+
+/** The tag to write before the item, ending in a space, or nothing. */
+export function tagPrefix(item: Item): string {
+  // An alias has no properties: the tag is that of its anchor.
+  if (item.raw?.startsWith("*")) return "";
+  const tag = item.rawTag ?? (item.tag === null ? "" : tagText(item.tag));
+  return tag === "" ? "" : `${tag} `;
+}
+
+function lost(): never {
+  throw yamlError("patch-invalid", "a comment inside the value would be lost");
+}
+
+/** A scalar, its tag included, ready to take a `:` if it is a key. */
+function scalarText(item: Item, hint: Hint, flow: boolean, key: boolean, yaml11: boolean): string {
+  const text = tagPrefix(item) + inlineScalar(item, hint, flow, key, yaml11).text;
+  // A `:` directly after an alias would be part of its name.
+  return key && text.startsWith("*") ? `${text} ` : text;
+}
+
+/** An alias or a flow collection that stays as written. */
+function collectionRaw(item: Item, key: boolean): string | undefined {
+  const { raw } = item;
+  if (raw === undefined || (key && raw.length > 1024)) return undefined;
+  return raw.startsWith("*") ? (key ? `${raw} ` : raw) : tagPrefix(item) + raw;
+}
+
+/**
+ * The lines of a carried value with its entries at column `indent`, under a
+ * collection at column `holder`. `last`, `following` and `comment` are as for
+ * `blockText`. `null` where the lines would not read as the value.
+ */
+function placed(
+  kept: Kept,
+  indent: number,
+  holder: number,
+  last: boolean,
+  following: number,
+  comment: number,
+): string[] | null {
+  const { lines, column, lead, tail, scalar } = kept;
+  const delta = indent - column;
+  const end = lines.length - tail;
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] as string;
+    let spaces = 0;
+    while (line.charCodeAt(spaces) === 0x20) spaces++;
+    const around = i < lead || i >= end;
+    if (spaces === line.length && spaces <= Math.max(column, 0)) out.push("");
+    else if (around) {
+      // A comment after the last entry is inside only when indented deeper.
+      const least = i < lead ? 0 : holder + 1;
+      out.push(" ".repeat(Math.max(spaces + delta, least, 0)) + line.slice(spaces));
+    } else if (spaces + delta < 0) return null;
+    else out.push(" ".repeat(spaces + delta) + line.slice(spaces));
+  }
+  if (scalar === undefined) return out;
+  const { breaks, header } = scalar;
+  if (last && comment >= indent + scalar.indent) return null;
+  const at = out[header] as string;
+  if (breaks === 0) {
+    const mark = /(^|[ \t])([|>][1-9]?)(\+?)(?=[1-9]?(?:[ \t]+#|$))/.exec(at);
+    if (mark !== null) {
+      const start = mark.index + (mark[1] as string).length;
+      out[header] = `${at.slice(0, start)}${strippedHeader(at.slice(start))}`;
+    }
+  }
+  // The last of its breaks is that of the line after it.
+  const extra = breaks < 2 ? 0 : last ? breaks - following : breaks - 1;
+  if (extra < 0) return null;
+  if (breaks === 1 && last && following > 1 && /[|>][1-9]?\+/.test(at)) return null;
+  const trailing = out.splice(end);
+  for (let i = 0; i < extra; i++) out.push("");
+  for (const line of trailing) out.push(line);
+  return out;
+}
+
+/**
+ * A carried flow collection or multi-line scalar after a key or dash at column
+ * `holder`: the first line goes there, the others are indented from it.
+ */
+export function carriedFlow(kept: Kept, holder: number, lineBreak: string): string {
+  const least = holder + 1;
+  return kept.lines
+    .map((line, i) => {
+      if (i === 0) return line;
+      let spaces = 0;
+      while (line.charCodeAt(spaces) === 0x20) spaces++;
+      if (spaces === line.length) return "";
+      const column = Math.max(spaces + holder - kept.column, least, 0);
+      return " ".repeat(column) + line.slice(spaces);
+    })
+    .join(lineBreak);
 }
 
 function tooLong(): never {
@@ -186,14 +293,16 @@ export function flowText(item: Item, hint: Hint, maxLength: number, yaml11: bool
   let out = "";
   // Text to write as it is, and items still to write, the next one on top.
   const pending: (string | Item)[] = [item];
+  if (item.lost || item.kept?.commented) lost();
   for (;;) {
     const next = pending.pop();
     if (next === undefined) return out;
     if (typeof next === "string") {
       out += next;
     } else if (next.kind === SCALAR_ITEM) {
-      out +=
-        tagPrefix(next) + inlineScalar(next, next === item ? hint : null, true, false, yaml11).text;
+      out += scalarText(next, next === item ? hint : null, true, false, yaml11);
+    } else if (next.raw !== undefined) {
+      out += collectionRaw(next, false) as string;
     } else {
       const mapping = next.kind === MAPPING_ITEM;
       const { items } = next;
@@ -203,10 +312,11 @@ export function flowText(item: Item, hint: Hint, maxLength: number, yaml11: bool
         const child = items[i] as Item;
         if (mapping && i % 2 === 0) {
           // A key: written when it is its turn, before its value.
+          const raw = child.kind === SCALAR_ITEM ? undefined : collectionRaw(child, true);
           if (child.kind === SCALAR_ITEM) {
-            pending.push(
-              `${tagPrefix(child)}${inlineScalar(child, null, true, true, yaml11).text}: `,
-            );
+            pending.push(`${scalarText(child, null, true, true, yaml11)}: `);
+          } else if (raw !== undefined) {
+            pending.push(`${raw}: `);
           } else {
             pending.push(": ", child, "? ");
           }
@@ -264,6 +374,7 @@ export function blockText(
   compact: boolean,
   following: number,
   comment: number,
+  holder = indent - 1,
 ): string {
   const { lineBreak, step, seqStep, maxLength, yaml11 } = layout;
   const lines: string[] = [];
@@ -273,6 +384,16 @@ export function blockText(
     if (length > maxLength + lineBreak.length) tooLong();
     lines.push(line);
   };
+  if (item.lost) lost();
+  if (item.kept?.block) {
+    const own = placed(item.kept, indent, holder, true, following, comment);
+    if (own !== null) {
+      if (compact) own[0] = (own[0] as string).slice(indent);
+      for (const line of own) write(line);
+      return lines.join(lineBreak);
+    }
+    if (item.kept.commented) lost();
+  }
   const open: Open[] = [{ item, index: 0, indent, last: true }];
   // Text the next entry's line starts with, instead of its indentation.
   let lead: string | undefined = compact ? "" : undefined;
@@ -296,13 +417,17 @@ export function blockText(
       const key = items[frame.index++] as Item;
       child = items[frame.index++] as Item;
       let text: string;
-      let explicit = key.kind !== SCALAR_ITEM;
-      if (explicit) {
-        text = flowText(key, null, maxLength, yaml11);
+      let explicit = key.kind !== SCALAR_ITEM && collectionRaw(key, true) === undefined;
+      if (key.kind !== SCALAR_ITEM) {
+        text = collectionRaw(key, true) ?? flowText(key, null, maxLength, yaml11);
       } else {
-        explicit = !key.plain && key.text.length > 1024;
         const hint = outer ? layout.keyHint : null;
-        text = tagPrefix(key) + inlineScalar(key, hint, false, !explicit, yaml11).text;
+        text = scalarText(key, hint, false, true, yaml11);
+        // Too long for an implicit key, quotes and escapes counted.
+        if (text.length > 1024) {
+          explicit = true;
+          text = scalarText(key, hint, false, false, yaml11);
+        }
       }
       if (explicit) {
         write(`${line}? ${text}`);
@@ -315,6 +440,32 @@ export function blockText(
       line += "-";
     }
     const last = frame.last && frame.index >= items.length;
+    if (child.lost) lost();
+    const { kept } = child;
+    if (kept?.block) {
+      const sequence = child.kind === SEQUENCE_ITEM;
+      const inner = mapping ? column + (sequence ? seqStep : step) : column + 2;
+      const own = placed(kept, inner, column, last, following, comment);
+      if (own !== null) {
+        const head = kept.tag === "" ? line : `${line} ${kept.tag}`;
+        // After a dash, the first entry shares its line.
+        if (!mapping && kept.tag === "" && kept.lead === 0) {
+          write(`${line} ${(own.shift() as string).slice(inner)}`);
+        } else {
+          write(head);
+        }
+        for (const each of own) write(each);
+        continue;
+      }
+      if (kept.commented) lost();
+    } else if (kept !== undefined) {
+      write(`${line} ${tagPrefix(child)}${carriedFlow(kept, column, lineBreak)}`);
+      continue;
+    }
+    if (child.kind !== SCALAR_ITEM && child.raw !== undefined) {
+      write(`${line} ${collectionRaw(child, false)}`);
+      continue;
+    }
     if (child.kind !== SCALAR_ITEM && child.items.length > 0) {
       if (mapping || child.tag !== null) {
         write(child.tag === null ? line : `${line} ${tagText(child.tag)}`);
@@ -330,15 +481,19 @@ export function blockText(
       write(`${line} ${tagPrefix(child)}${child.kind === MAPPING_ITEM ? "{}" : "[]"}`);
       continue;
     }
-    if (!child.plain && child.tag === null && child.text.includes("\n")) {
+    if (
+      child.raw === undefined &&
+      !child.plain &&
+      child.tag === null &&
+      child.text.includes("\n")
+    ) {
       const inner = column + (mapping ? step : 2);
       const block = memberBlock(child.text, inner, column, last, layout, following, comment);
       if (block !== null) {
-        write(`${line} ${block}`);
+        write(`${line} ${tagPrefix(child)}${block}`);
         continue;
       }
     }
-    const written = inlineScalar(child, outer ? layout.hint : null, false, false, yaml11);
-    write(`${line} ${tagPrefix(child)}${written.text}`);
+    write(`${line} ${scalarText(child, outer ? layout.hint : null, false, false, yaml11)}`);
   }
 }

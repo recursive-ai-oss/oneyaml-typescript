@@ -35,6 +35,7 @@ const kept: Case[] = [
     "b: 1\nc: |-\n  x\nd: 2",
   ],
   ["a: |\n  x\nb: 1", [move("/a", "/c")], "b: 1\nc: |\n  x\n"],
+  ["a: !t >\n  x\nb: 1\n", [move("/a", "/c")], "b: 1\nc: !t >\n  x\n"],
 ];
 
 // Where the text can't be kept, the value is written as a new one.
@@ -44,7 +45,6 @@ const rewritten: Case[] = [
   ["a: |\n  x\nc: q # note\n", [move("/a", "/c")], 'c: "x\\n" # note\n'],
   ["- |+\n  x\n- 1\n\n", [move("/0", "/-")], "- 1\n- |\n  x\n\n"],
   ["a: &n |\n  x\nb: 1\n", [move("/a", "/c")], "b: 1\nc: |\n  x\n"],
-  ["a: !t >\n  x\nb: 1\n", [move("/a", "/c")], 'b: 1\nc: !t "x\\n"\n'],
 ];
 
 function check(cases: Case[]): void {

@@ -49,7 +49,7 @@ const cases: Case[] = [
   ["a: no\n", op("copy", "/a", "/b"), "a: no\nb: no\n"],
   ["a: no\n", op("move", "/a", "/b"), "b: no\n"],
   ["a: no\n", op("move", "/a", "/on"), "'on': no\n"],
-  ["a: [no, 'yes']\n", op("copy", "/a", "/b"), "a: [no, 'yes']\nb:\n  - no\n  - 'yes'\n"],
+  ["a: [no, 'yes']\n", op("copy", "/a", "/b"), "a: [no, 'yes']\nb: [no, 'yes']\n"],
   ["a:\n  - !t no\n", op("copy", "/a", "/b"), "a:\n  - !t no\nb:\n  - !t no\n"],
   ["a: 'no'\n", op("copy", "/a", "/b"), "a: 'no'\nb: 'no'\n"],
   ["%YAML 1.1\n---\na: x\n", set(["a"], "no"), "%YAML 1.1\n---\na: 'no'\n"],
@@ -101,7 +101,7 @@ test("`quoteYaml11: false` judges by YAML 1.2 alone", () => {
     [
       ["country: se\n", set(["country"], "no"), "country: no\n"],
       ["a: 1\n", set(["on"], "12:30"), "a: 1\non: 12:30\n"],
-      ["a: 'no'\nc: 1\n", op("copy", "/a", "/c"), "a: 'no'\nc: no\n"],
+      ["a: 'no'\nc: 1\n", op("copy", "/a", "/c"), "a: 'no'\nc: 'no'\n"],
       ["a: x\n", add("/b", "no"), "a: x\nb: no\n"],
       ["%YAML 1.1\n---\na: x\n", set(["a"], "no"), "%YAML 1.1\n---\na: no\n"],
     ],
