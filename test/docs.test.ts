@@ -115,12 +115,20 @@ function anchorsOf(path: string): Set<string> {
   );
 }
 
-const own = "https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/";
+const repository = "https://github.com/recursive-ai-oss/oneyaml-typescript/blob/";
+// npm keeps showing a version's README, so its links lead to that version's tag.
+// The other pages are read in the repository, where main is current.
+const { version } = JSON.parse(read("package.json")) as { version: string };
+const refOf = (page: string): string => (page === "README.md" ? `v${version}` : "main");
 
 for (const page of pages) {
   test(`the links of ${page} lead somewhere`, () => {
+    const own = `${repository}${refOf(page)}/`;
     const prose = read(page).replace(/^```.*?^```$/gms, "");
     for (const [, target = ""] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (target.startsWith(repository)) {
+        assert.ok(target.startsWith(own), `${target}: not at ${refOf(page)}`);
+      }
       const local = target.startsWith(own);
       if (!local && /^[a-z]+:/.test(target)) continue;
       const [file = "", anchor] = (local ? target.slice(own.length) : target).split("#");

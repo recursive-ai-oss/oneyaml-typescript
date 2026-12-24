@@ -1,63 +1,60 @@
 # oneyaml
 
-**Under development.** Nothing is published yet, and the API can still change.
-
 **`JSON`-style YAML 1.2 and comment-preserving editing for TypeScript and
 JavaScript, in one package.** Edit a file or apply a JSON Patch to it and only
 what you touch changes.
 
-[![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933)](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/stability.md#runtimes)
+[![npm](https://img.shields.io/npm/v/oneyaml.svg)](https://www.npmjs.com/package/oneyaml)
+[![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933)](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/stability.md#runtimes)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 
 On every file and task of our benchmark, on Node and on Bun, oneyaml is as fast as
 the fastest of js-yaml, yaml and `Bun.YAML`, or faster.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/docs/img/speed-dark.svg">
-  <img alt="Bar chart: how many times as long the fastest other library takes as oneyaml to load, dump and edit YAML files, on Node and on Bun." src="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/docs/img/speed-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/v0.1.0/docs/img/speed-dark.svg">
+  <img alt="Bar chart: how many times as long the fastest other library takes as oneyaml to load, dump and edit YAML files, on Node and on Bun." src="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/v0.1.0/docs/img/speed-light.svg">
 </picture>
 
-[Full results, and how they were measured →](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/performance.md)
+[Full results, and how they were measured →](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/performance.md)
 
 ## Why oneyaml
 
 - **Edits that keep your file.** An unedited document writes back byte for byte.
   An edit changes only what you touch, and comments elsewhere stay where they
   were
-  ([editing](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/editing.md)).
+  ([editing](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/editing.md)).
 - **JSON Patch and merge patch on YAML.** RFC 6902 and RFC 7396 patches apply to
   a YAML file all or nothing, and keep its layout
-  ([patches](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/patches.md)).
+  ([patches](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/patches.md)).
 - **Values you can predict.** `no` is a string, large integers keep every
   digit, and a repeated key is an error
-  ([values](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/values.md)).
+  ([values](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/values.md)).
   So a value can hold a `bigint`, which `JSON.stringify` refuses, or a `Map`,
   which it writes as `{}`:
-  [how to write JSON](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/values.md#writing-values-as-json).
+  [how to write JSON](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/values.md#writing-values-as-json).
 - **Limits on by default.** Nesting, size and alias expansion are capped, and
   `limits: "untrusted"` tightens the caps for files from strangers
-  ([limits](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/limits.md)).
+  ([limits](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/limits.md)).
 - **Drop-in modules for js-yaml 4 and yaml 2.** Try them by changing one import.
   They don't follow
-  [js-yaml 5](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-js-yaml.md#version-5),
+  [js-yaml 5](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/migrate-js-yaml.md#version-5),
   whose API differs. Common calls work as they are. Large integers, unknown tags
   and limits can behave differently, and some parts of the API throw. Read what
   differs from
-  [js-yaml 4](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-js-yaml.md#differences-of-the-drop-in-module)
+  [js-yaml 4](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/migrate-js-yaml.md#differences-of-the-drop-in-module)
   or
-  [yaml 2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-yaml.md#differences-of-the-drop-in-module),
+  [yaml 2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/migrate-yaml.md#differences-of-the-drop-in-module),
   and compare the results on your own files before you switch.
 - **Plain TypeScript, no dependencies.** The same code runs on Node 22.13 or
   later, Bun, Deno, browsers and edge runtimes. To read files from strangers, use
-  [a patched release of Node](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/limits.md#files-from-strangers).
+  [a patched release of Node](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/limits.md#files-from-strangers).
 
 ## Install
 
 ```sh
 npm install oneyaml
 ```
-
-This works from the first release on. Until then `oneyaml` is not on npm.
 
 ## Quick start
 
@@ -108,27 +105,27 @@ object on the first line in a slightly different layout.
 ## Where to go
 
 - **Tasks:**
-  [editing a file](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/editing.md),
-  [patches](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/patches.md),
-  [limits and files from strangers](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/limits.md).
+  [editing a file](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/editing.md),
+  [patches](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/patches.md),
+  [limits and files from strangers](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/limits.md).
 - **Reference:**
-  [every function, option and error](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/api.md),
-  [how YAML becomes JavaScript values, and back](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/values.md).
+  [every function, option and error](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/api.md),
+  [how YAML becomes JavaScript values, and back](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/values.md).
 - **Moving from another library:**
-  [js-yaml 4](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-js-yaml.md),
-  [yaml 2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-yaml.md).
+  [js-yaml 4](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/migrate-js-yaml.md),
+  [yaml 2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/migrate-yaml.md).
 - **Choosing a library:**
-  [how oneyaml compares](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/comparison.md),
+  [how oneyaml compares](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/comparison.md),
   including where the others are the better choice,
-  [performance](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/performance.md),
-  [conformance to YAML 1.2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/conformance.md).
+  [performance](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/performance.md),
+  [conformance to YAML 1.2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/conformance.md).
 - **Releases:**
-  [changelog](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/CHANGELOG.md),
-  [stability and runtimes](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/stability.md).
+  [changelog](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/CHANGELOG.md),
+  [stability and runtimes](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/docs/stability.md).
 - **Contributing and security:**
-  [CONTRIBUTING.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/CONTRIBUTING.md),
-  [SECURITY.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/SECURITY.md),
-  [CODE_OF_CONDUCT.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/CODE_OF_CONDUCT.md).
+  [CONTRIBUTING.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/CONTRIBUTING.md),
+  [SECURITY.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/SECURITY.md),
+  [CODE_OF_CONDUCT.md](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/CODE_OF_CONDUCT.md).
 - **The oneyaml family:** oneyaml for
   [Rust](https://github.com/recursive-ai-oss/oneyaml-rust),
   [Go](https://github.com/recursive-ai-oss/oneyaml-go),
@@ -138,7 +135,7 @@ object on the first line in a slightly different layout.
 ## License
 
 Licensed under either of
-[Apache License, Version 2.0](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/LICENSE-APACHE)
+[Apache License, Version 2.0](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/LICENSE-APACHE)
 or
-[MIT license](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/LICENSE-MIT)
+[MIT license](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/v0.1.0/LICENSE-MIT)
 at your option.

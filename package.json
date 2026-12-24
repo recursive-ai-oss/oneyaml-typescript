@@ -1,7 +1,6 @@
 {
   "name": "oneyaml",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "JSON-style YAML 1.2 and comment-preserving editing for TypeScript and JavaScript, with JSON Patch and drop-in modules for js-yaml 4 and yaml 2",
   "keywords": [
     "yaml",

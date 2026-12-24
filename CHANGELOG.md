@@ -7,7 +7,11 @@ what that covers.
 
 ## [Unreleased]
 
-The first release.
+## [0.1.0] - 2026-12-24
+
+The first release: YAML 1.2 for TypeScript and JavaScript, written in plain
+TypeScript with no dependencies, for Node 22.13 or later, Bun, Deno, browsers
+and edge runtimes.
 
 ### Added
 
@@ -27,4 +31,5 @@ The first release.
   `oneyaml/compat/yaml`, one for yaml 2
   ([differences](docs/migrate-yaml.md#differences-of-the-drop-in-module)).
 
-[Unreleased]: https://github.com/recursive-ai-oss/oneyaml-typescript/commits/main
+[Unreleased]: https://github.com/recursive-ai-oss/oneyaml-typescript/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/recursive-ai-oss/oneyaml-typescript/releases/tag/v0.1.0

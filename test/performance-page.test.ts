@@ -92,7 +92,8 @@ test("oneyaml takes more memory than Bun.YAML to load and dump", { skip }, () =>
 });
 
 test("the pages show charts that exist", () => {
-  const raw = "https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/";
+  const { version } = JSON.parse(read("package.json")) as { version: string };
+  const raw = `https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/v${version}/`;
   for (const [page, base] of [
     ["README.md", raw],
     ["docs/performance.md", ""],
