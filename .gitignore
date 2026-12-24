@@ -20,9 +20,11 @@
 !/src/
 !/test/
 !/tools/
+!/bench/
 
 # Never commit these anywhere in the tree.
 node_modules/
+.cache/
 dist/
 *.wasm
 *.tgz
