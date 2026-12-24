@@ -15,10 +15,12 @@ interface Row {
 interface Chart {
   LEVEL: number;
   measured(files: unknown[]): { label: string; rows: Row[] }[];
+  memoryRows(file: unknown): { name: string; ratio: number }[];
   outputs(directory: string, page: string): Record<string, string>;
 }
 interface Figures {
-  readResults(directory: string): { files: unknown[] };
+  readMemory(directory: string, runtime: string): unknown;
+  readResults(directory: string): { files: { name: string }[] };
 }
 
 const root = join(import.meta.dirname, "..");
@@ -26,8 +28,8 @@ const read = (path: string): string =>
   readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
 // Paths the compiler does not follow: the benchmark is plain JavaScript.
 const load = (name: string) => import(pathToFileURL(join(root, "bench", name)).href);
-const { LEVEL, measured, outputs } = (await load("chart.mjs")) as Chart;
-const { readResults } = (await load("figures.mjs")) as Figures;
+const { LEVEL, measured, memoryRows, outputs } = (await load("chart.mjs")) as Chart;
+const { readMemory, readResults } = (await load("figures.mjs")) as Figures;
 
 const results = join(root, "bench/results");
 const some = existsSync(results) && readdirSync(results).some((name) => name.endsWith(".json"));
@@ -54,6 +56,38 @@ test("the README's claim about speed holds for every row", { skip }, () => {
         assert.ok(holds, `${label}, ${name}: ${library} is faster`);
       }
     }
+  }
+});
+
+test("the memory files are not read as timing runs", { skip }, () => {
+  const names = readResults(results).files.map((file) => file.name);
+  assert.deepEqual(
+    names.filter((name) => name.startsWith("memory-")),
+    [],
+  );
+});
+
+test("the page names every row where oneyaml uses more memory", { skip }, () => {
+  const page = read("docs/performance.md");
+  const named = page.split("<!-- generated:memory-more -->")[1]?.split("<!-- end")[0] ?? "";
+  for (const [runtime, label] of [
+    ["node", "Node"],
+    ["bun", "Bun"],
+  ] as const) {
+    const file = readMemory(results, runtime);
+    assert.ok(file, `no memory file for ${label}`);
+    const list = named.split(`**${label}:**`)[1]?.split("\n- ")[0] ?? "";
+    for (const { name, ratio } of memoryRows(file)) {
+      assert.equal(list.includes(`\`${name}\``), ratio > 1, `${label}, ${name}: ${ratio}`);
+    }
+  }
+});
+
+// The comparison page says so in words.
+test("oneyaml takes more memory than Bun.YAML to load and dump", { skip }, () => {
+  const rows = memoryRows(readMemory(results, "bun"));
+  for (const name of ["load records-1m", "dump records-1m"]) {
+    assert.ok((rows.find((row) => row.name === name)?.ratio ?? 0) > 1, name);
   }
 });
 

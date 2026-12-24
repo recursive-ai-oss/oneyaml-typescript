@@ -1,5 +1,6 @@
 // Reads the result files and forms the figures, for summary.mjs and chart.mjs.
-import { readdirSync, readFileSync } from "node:fs";
+// The memory files are read here too, apart from the timing runs.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { libraries, OURS, ROWS } from "./rows.mjs";
 
@@ -9,7 +10,8 @@ const LIMIT = 0.1;
 /** Every result file of a directory, checked to be of the same measurement. */
 export function readResults(directory) {
   const files = readdirSync(directory)
-    .filter((name) => name.endsWith(".json"))
+    // The memory files are not timing runs.
+    .filter((name) => name.endsWith(".json") && !name.startsWith("memory-"))
     .sort()
     .map((name) => {
       try {
@@ -35,6 +37,12 @@ export function readResults(directory) {
     }
   }
   return { files, finished };
+}
+
+/** The memory file of a runtime in a directory, or null. */
+export function readMemory(directory, runtime) {
+  const path = join(directory, `memory-${runtime}.json`);
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
 }
 
 /** The finished and the broken runs of a runtime. */

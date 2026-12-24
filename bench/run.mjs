@@ -6,7 +6,16 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, loadavg } from "node:os";
 import { join, resolve } from "node:path";
-import { libraries, OURS, REAL_FILES, RECORD_FILES, ROWS, records } from "./rows.mjs";
+import {
+  libraries,
+  OURS,
+  REAL_FILES,
+  RECORD_FILES,
+  ROWS,
+  records,
+  shuffled,
+  versions,
+} from "./rows.mjs";
 
 const here = import.meta.dirname;
 const root = resolve(here, "..");
@@ -26,22 +35,6 @@ const deadline = since + minutes * 60_000;
 const out = resolve(option("--out", join(cache, `result-${runtime}.json`)));
 
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-
-function versions() {
-  const found = { [OURS]: json(join(root, "package.json")).version };
-  const pinned = json(join(here, "package.json")).dependencies;
-  const names = { "js-yaml-4": "js-yaml 4", "js-yaml-5": "js-yaml 5", yaml: "yaml 2" };
-  for (const [alias, name] of Object.entries(names)) {
-    const { version } = json(join(here, "node_modules", alias, "package.json"));
-    if (pinned[alias] !== version && !pinned[alias].endsWith(`@${version}`)) {
-      throw new Error(`${alias} ${version} is installed, ${pinned[alias]} is pinned`);
-    }
-    found[name] = version;
-  }
-  if (runtime === "bun") found["Bun.YAML"] = process.versions.bun;
-  return found;
-}
 
 /** Writes what cell.mjs reads: each file, what it reads as, and the edits. */
 async function prepare() {
@@ -100,17 +93,6 @@ function cell(mode, row, library) {
   }
 }
 
-function shuffled(list, previous) {
-  const order = [...list];
-  do {
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
-    }
-  } while (order.length > 1 && previous && order.join() === previous.join());
-  return order;
-}
-
 const git = () => execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
 const result = {
   mode: dry ? "dry" : "timed",
@@ -118,7 +100,7 @@ const result = {
   revision: (process.env.GITHUB_SHA ?? git()).trim(),
   workflowRun: process.env.GITHUB_RUN_ID ?? null,
   runtime: { name: runtime, version: process.versions.bun ?? process.versions.node },
-  libraries: versions(),
+  libraries: versions(runtime),
   machine: {
     runnerImage: process.env.ImageOS ? `${process.env.ImageOS} ${process.env.ImageVersion}` : null,
     cpu: cpus()[0]?.model ?? "unknown",

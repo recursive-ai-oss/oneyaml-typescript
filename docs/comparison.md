@@ -40,6 +40,8 @@ Checked on 2026-12-23 with js-yaml 5.6.1 and 4.3.2, yaml 2.9.1 and Bun 1.5.0.
   loading a small file takes about as long ([Performance](performance.md)).
 - You want to `import` a YAML file as a module, with hot reload, or have the
   bundler read it at build time.
+- Memory is tight: to load or to dump 1 MB, oneyaml takes more of it than
+  `Bun.YAML` ([Performance](performance.md#memory)).
 
 **All three**
 
@@ -55,7 +57,8 @@ Checked on 2026-12-23 with js-yaml 5.6.1 and 4.3.2, yaml 2.9.1 and Bun 1.5.0.
   ([Patches](patches.md)). None of the others has one built in.
 - **Speed matters to you.** In our benchmark, oneyaml loads and dumps faster than
   js-yaml and yaml, and edits faster than yaml. We chose its files and tasks, and it
-  doesn't cover memory or start-up time ([Performance](performance.md)).
+  doesn't cover start-up time ([Performance](performance.md)). Memory is measured
+  separately, and there oneyaml doesn't win every task.
 - **You read files from strangers** and want one setting that caps size, depth,
   aliases and numbers ([Limits](limits.md)).
 - **Silent changes to values would hurt you.** Large integers stay exact, unknown

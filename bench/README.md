@@ -48,6 +48,28 @@ fixed before the first run.
 8. **Paired counts.** For oneyaml against each other library, the number of
    rounds in which oneyaml was faster. Rows where it is slower are listed too.
 
+## Memory
+
+Peak memory is measured apart from the timing, by `memory.mjs`, on Linux. It does
+not need a quiet machine or a pinned core, and the rules above are not for it.
+
+- **Rows:** load, dump and edit of `records-1m`, with the libraries and runtimes
+  of the rules above.
+- **The figure** is `VmHWM` of a process that does the task once, less `VmHWM` of
+  a process of the same runtime that has loaded the library and the input but has
+  not done the task.
+- **7 repeats,** each library in changing order. The result file has every sample;
+  the figure is their median, and the range is from the lowest to the highest.
+- Before measuring, every library has to give the right result, as in rule 4.
+
+```sh
+npm ci && npm run build
+npm ci --prefix bench
+node bench/memory.mjs    # writes bench/results/memory-node.json
+bun bench/memory.mjs     # writes bench/results/memory-bun.json
+node bench/chart.mjs     # writes the tables of the performance page
+```
+
 ## Running it
 
 The workflow `benchmark` is started by hand. It runs one job for Node and one

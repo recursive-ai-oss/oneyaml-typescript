@@ -1,4 +1,6 @@
 // What is measured: the files, the rows, the libraries and the edits.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export const OURS = "oneyaml";
 
@@ -114,4 +116,34 @@ export function records(bytes) {
   }
   const editedText = `records:\n${edited.records.map(write).join("")}`;
   return { text, value, edited, editedText, changes: changes(list.length) };
+}
+
+/** The version of every library, checked against the pinned ones. */
+export function versions(runtime) {
+  const here = import.meta.dirname;
+  const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+  const found = { [OURS]: json(join(here, "..", "package.json")).version };
+  const pinned = json(join(here, "package.json")).dependencies;
+  const names = { "js-yaml-4": "js-yaml 4", "js-yaml-5": "js-yaml 5", yaml: "yaml 2" };
+  for (const [alias, name] of Object.entries(names)) {
+    const { version } = json(join(here, "node_modules", alias, "package.json"));
+    if (pinned[alias] !== version && !pinned[alias].endsWith(`@${version}`)) {
+      throw new Error(`${alias} ${version} is installed, ${pinned[alias]} is pinned`);
+    }
+    found[name] = version;
+  }
+  if (runtime === "bun") found["Bun.YAML"] = process.versions.bun;
+  return found;
+}
+
+/** `list` in a random order other than `previous`. */
+export function shuffled(list, previous) {
+  const order = [...list];
+  do {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  } while (order.length > 1 && previous && order.join() === previous.join());
+  return order;
 }

@@ -1,9 +1,18 @@
 // Writes the two charts of docs/img/ and the generated parts of
-// docs/performance.md from the result files in bench/results/, or in the
+// docs/performance.md, speed and memory, from the result files in bench/results/, or in the
 // directory named.   node bench/chart.mjs [directory]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { failuresOf, othersOf, RUNS, readResults, rowOf, runsOf, times } from "./figures.mjs";
+import {
+  failuresOf,
+  othersOf,
+  RUNS,
+  readMemory,
+  readResults,
+  rowOf,
+  runsOf,
+  times,
+} from "./figures.mjs";
 import { OURS, ROWS } from "./rows.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -278,11 +287,82 @@ function fill(page, parts) {
   return text;
 }
 
+// Memory. Each row of a memory file has the median, lowest and highest of what a
+// task added to the peak, in KiB.
+
+const RUNTIMES = [
+  ["node", "Node"],
+  ["bun", "Bun"],
+];
+const mb = (kb) => (kb / 1024).toFixed(1);
+
+/** The tasks of a memory file: ours, the other library that uses least, and the ratio. */
+export function memoryRows(file) {
+  return [...new Set(file.rows.map((row) => row.row))].map((name) => {
+    const all = file.rows.filter((row) => row.row === name);
+    const ours = all.find((row) => row.library === OURS);
+    const [least] = all.filter((row) => row !== ours).sort((a, b) => a.median - b.median);
+    return { name, all, ours, least, ratio: ours.median / least.median };
+  });
+}
+
+function memoryMore(files) {
+  return RUNTIMES.map(([name, label]) => {
+    if (!files[name]) return `- **${label}:** not measured yet.`;
+    const rows = memoryRows(files[name]);
+    const more = rows.filter((row) => row.ratio > 1);
+    if (more.length === 0) {
+      return `- **${label}:** in no row does ${OURS} use more than the lowest other library.`;
+    }
+    const lines = more.map(({ name, ours, least, ratio }) => {
+      const level = ratio <= 1 + LEVEL ? ", which is level in practice" : "";
+      const figures = `${mb(ours.median)} MB, ${ratio.toFixed(2)} times the ${mb(least.median)} MB`;
+      return `  - ${code(name)}: ${figures} of ${least.library}${level}`;
+    });
+    const count = `${OURS} uses more in ${more.length} of ${rows.length} rows`;
+    return `- **${label}:** ${count}:\n${lines.join("\n")}`;
+  }).join("\n");
+}
+
+function memoryTable(file, label) {
+  if (!file) return `Not measured on ${label} yet.`;
+  const others = [...new Set(file.rows.map((row) => row.library))].filter((one) => one !== OURS);
+  const body = memoryRows(file).map(({ name, all, ratio }) => [
+    code(name),
+    ...[OURS, ...others].map((library) => {
+      const found = all.find((row) => row.library === library);
+      return found ? `${mb(found.median)} (${mb(found.low)}–${mb(found.high)})` : "–";
+    }),
+    ratio.toFixed(2),
+  ]);
+  return table(["Row", OURS, ...others, `${OURS} / lowest other`], body);
+}
+
+function memoryRuns(files) {
+  const found = RUNTIMES.filter(([name]) => files[name]);
+  if (found.length === 0) return "No memory measurement yet.";
+  return table(
+    ["Results", "Runtime", `${OURS} revision`, "CPU", "Cores", "Date (UTC)"],
+    found.map(([name, label]) => {
+      const { revision, runtime, machine, started } = files[name];
+      return [
+        `[memory-${name}.json](../bench/results/memory-${name}.json)`,
+        `${label} ${runtime.version}`,
+        `[${code(revision.slice(0, 7))}](${REPOSITORY}/tree/${revision})`,
+        machine.cpu,
+        machine.cores,
+        started.slice(0, 10),
+      ];
+    }),
+  );
+}
+
 /** What each file has to hold for the results in `directory`, by its path. */
 export function outputs(directory, page) {
   const { files, finished } = readResults(directory);
   const runtimes = measured(files);
   const [node, bun] = runtimes;
+  const memory = Object.fromEntries(RUNTIMES.map(([name]) => [name, readMemory(directory, name)]));
   return {
     "docs/img/speed-light.svg": chart(runtimes, "light"),
     "docs/img/speed-dark.svg": chart(runtimes, "dark"),
@@ -294,6 +374,10 @@ export function outputs(directory, page) {
       "speed-left-out": leftOut(runtimes),
       "speed-failures": failures(runtimes),
       "speed-machines": machines(finished),
+      "memory-more": memoryMore(memory),
+      "memory-node": memoryTable(memory.node, "Node"),
+      "memory-bun": memoryTable(memory.bun, "Bun"),
+      "memory-runs": memoryRuns(memory),
     }),
   };
 }

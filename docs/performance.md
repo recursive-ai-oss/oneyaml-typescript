@@ -1,7 +1,8 @@
 # Performance
 
 How fast oneyaml loads, dumps and edits YAML next to js-yaml, yaml and `Bun.YAML`,
-and where it is weakest. We wrote oneyaml, and we chose the files and the tasks.
+how much [memory](#memory) it takes to do so, and where it is weakest. We wrote
+oneyaml, and we chose the files and the tasks.
 
 <!-- generated:speed-status -->
 **Interim figures:** 2 of 3 runs on Node, 2 of 3 runs on Bun. They will change.
@@ -14,16 +15,30 @@ Measured on 2026-12-24, with oneyaml at revision [`11a69ae`](https://github.com/
   <img alt="Bar chart: for each steady row of the tables below, how many times as long the fastest other library takes as oneyaml." src="img/speed-light.svg">
 </picture>
 
-Every figure is the other library's time divided by oneyaml's: 2.00 means that it
+Every speed figure is the other library's time divided by oneyaml's: 2.00 means that it
 takes twice as long, and below 1.00 oneyaml is the slower one. We call a row level
-when the figure is within 5% of 1.00. The page has ratios and no times, because
-times change with the machine.
+when the figure is within 5% of 1.00. For speed the page has ratios and no times,
+because times change with the machine. The memory figures point the other way:
+there, above 1.00 oneyaml uses more.
 
 ## Where oneyaml is weakest
 
 <!-- generated:speed-weakest -->
 - **Node:** the weakest steady row is `load helm-ingress-nginx`. There js-yaml 5 takes 1.43 (1.38–1.47) times as long as oneyaml. oneyaml was faster in 30 of 30 rounds. In no row, steady or not, is oneyaml the slower one by the median.
 - **Bun:** the weakest steady row is `load compose-wordpress`. There Bun.YAML takes 1.02 (1.00–1.05) times as long as oneyaml, which is level in practice. oneyaml was faster in 20 of 26 rounds. In no row, steady or not, is oneyaml the slower one by the median.
+<!-- end generated -->
+
+## Where oneyaml uses more memory
+
+These are the rows of the [memory tables](#memory) in which oneyaml takes more
+than the lowest of the other libraries, to do a task on a file of 1 MB:
+
+<!-- generated:memory-more -->
+- **Node:** oneyaml uses more in 1 of 3 rows:
+  - `dump records-1m`: 21.6 MB, 1.10 times the 19.6 MB of js-yaml 4
+- **Bun:** oneyaml uses more in 2 of 3 rows:
+  - `load records-1m`: 32.7 MB, 1.51 times the 21.6 MB of Bun.YAML
+  - `dump records-1m`: 27.2 MB, 6.45 times the 4.2 MB of Bun.YAML
 <!-- end generated -->
 
 ## Results
@@ -103,10 +118,62 @@ rows there is only the number of rounds in which oneyaml was faster:
 No library failed a check, no timing failed, and no run broke.
 <!-- end generated -->
 
+## Memory
+
+The figure is the peak resident memory of a process that does the task once
+(`VmHWM` in `/proc/self/status`, on Linux), less that of a process of the same
+runtime that has loaded the library and the input but has not done the task. So it
+is what the task adds: the result, whatever was allocated on the way, and the code
+that a library or its runtime only loads or compiles during the task. The input is
+the text for `load`, the value for `dump`, and the text with the changes for
+`edit`. The result is still held when the peak is read, and 1 MB is 1,048,576
+bytes.
+
+Only `records-1m` was measured. Each library did each task 7 times, each time in a
+new process, in changing order. A cell has the median in MB, and in brackets the
+lowest and the highest. The last column is oneyaml's median divided by the lowest
+median of another library: **above 1.00, oneyaml uses more**, the other way round
+from the speed tables.
+
+The runs of one library can differ by much more than 10%. On Bun this goes with
+its compiler, which works on other threads while the task runs: with
+`BUN_JSC_useConcurrentJIT=0` the runs of oneyaml to load and to dump are close
+together, and lower. The tables are of runs with the default settings.
+
+### Node
+
+<!-- generated:memory-node -->
+| Row               | oneyaml          | js-yaml 4        | js-yaml 5        | yaml 2              | oneyaml / lowest other |
+| ----------------- | ---------------- | ---------------- | ---------------- | ------------------- | ---------------------- |
+| `load records-1m` | 20.8 (18.7–20.9) | 21.5 (20.1–23.9) | 48.4 (46.0–50.0) | 135.6 (129.3–138.9) | 0.97                   |
+| `dump records-1m` | 21.6 (19.6–22.1) | 19.6 (19.1–20.2) | 54.7 (46.9–56.6) | 58.3 (52.5–58.7)    | 1.10                   |
+| `edit records-1m` | 20.7 (20.1–21.0) | –                | –                | 147.6 (144.6–150.1) | 0.14                   |
+<!-- end generated -->
+
+### Bun
+
+<!-- generated:memory-bun -->
+| Row               | oneyaml          | js-yaml 4        | js-yaml 5        | yaml 2              | Bun.YAML         | oneyaml / lowest other |
+| ----------------- | ---------------- | ---------------- | ---------------- | ------------------- | ---------------- | ---------------------- |
+| `load records-1m` | 32.7 (24.1–37.4) | 33.5 (24.5–35.3) | 45.5 (37.7–50.3) | 102.3 (95.4–110.2)  | 21.6 (21.3–22.4) | 1.51                   |
+| `dump records-1m` | 27.2 (23.8–28.6) | 36.5 (30.8–39.1) | 46.8 (41.3–50.0) | 66.7 (59.0–69.5)    | 4.2 (3.6–4.5)    | 6.45                   |
+| `edit records-1m` | 38.6 (37.0–39.6) | –                | –                | 131.2 (125.9–136.0) | –                | 0.29                   |
+<!-- end generated -->
+
+<!-- generated:memory-runs -->
+| Results                                               | Runtime      | oneyaml revision                                                                                                  | CPU                                   | Cores | Date (UTC) |
+| ----------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----- | ---------- |
+| [memory-node.json](../bench/results/memory-node.json) | Node 26.15.1 | [`ddaa60d`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/ddaa60de12f0489ce759041664a311e96262f88a) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
+| [memory-bun.json](../bench/results/memory-bun.json)   | Bun 1.5.0    | [`ddaa60d`](https://github.com/recursive-ai-oss/oneyaml-typescript/tree/ddaa60de12f0489ce759041664a311e96262f88a) | AMD Ryzen 9 7950X3D 16-Core Processor | 32    | 2026-12-24 |
+<!-- end generated -->
+
+These were not measured on GitHub's runners. The result files have every run.
+
 ## What this doesn't tell you
 
-- **Memory** was not measured.
-- **Start-up time** was not measured either. Every library runs for two seconds
+- **Memory of other files and tasks.** Only the three tasks above on one generated
+  file were measured, and not how much a program holds on to afterwards.
+- **Start-up time** was not measured. Every library runs for two seconds
   before its time counts, so a program that reads one small file and ends can see
   something else.
 - **Other files, options and machines** can give other results. Every library ran
@@ -115,7 +182,7 @@ No library failed a check, no timing failed, and no run broke.
 - **The drop-in modules** for js-yaml 4 and yaml 2 were not measured. These are the
   figures of the main API.
 
-## How it was measured
+## How speed was measured
 
 The runs are on GitHub's hosted `ubuntu-latest` runners. The rules ask for three on
 each runtime, at different times, and add up their rounds. In each round, every
@@ -150,3 +217,12 @@ node bench/summary.mjs bench/.cache/mine
 
 In a fork, you can start the workflow `benchmark` by hand instead, which is how our
 runs were made. [Running it](../bench/README.md#running-it) has the details.
+
+Memory takes a few minutes. These two commands write `bench/results/memory-node.json`
+and `memory-bun.json` and print the figures, and `node bench/chart.mjs` puts them
+on this page:
+
+```sh
+node bench/memory.mjs
+bun bench/memory.mjs
+```

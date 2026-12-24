@@ -1,6 +1,6 @@
 // One library on one row, in a process of its own:
-//   cell.mjs <check|dry|time> <task> <file> <library>
-// Reads what run.mjs prepared and prints one line of JSON.
+//   cell.mjs <check|dry|time|idle|peak> <task> <file> <library>
+// Reads what run.mjs or memory.mjs prepared and prints one line of JSON.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -60,7 +60,9 @@ if (task === "load") {
   run = () => api.dump(value);
 } else {
   const text = read(`${file}.yaml`);
-  const edit = JSON.parse(read(`${file}.edit.json`));
+  // For memory, only the changes: the expected text would sit on the heap too.
+  const inputs = mode === "idle" || mode === "peak" ? "changes" : "edit";
+  const edit = JSON.parse(read(`${file}.${inputs}.json`));
   expected = edit;
   // Timed from the file's text to the new text, the parse included.
   run = () => {
@@ -116,10 +118,22 @@ function measure() {
   return { ns: Math.round(median * 1e6), runs: times.length };
 }
 
+/** The most memory this process has had resident so far, in KiB. */
+function peakMemory() {
+  return Number(/^VmHWM:\s*(\d+) kB/m.exec(readFileSync("/proc/self/status", "utf8"))[1]);
+}
+
 let answer;
 if (mode === "check") answer = { how: await check() };
 else if (mode === "time") answer = measure();
-else {
+else if (mode === "idle") answer = { kb: peakMemory() };
+else if (mode === "peak") {
+  // The result is still held when the peak is read.
+  const result = run();
+  const kb = peakMemory();
+  if (result === undefined) throw new Error("no result");
+  answer = { kb };
+} else {
   if (run() === undefined) throw new Error("no result");
   answer = {};
 }
