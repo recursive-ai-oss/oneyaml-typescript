@@ -1,7 +1,7 @@
 // A YAML 1.2.2 parser: one pass over the decoded text into the record table of
 // `syntax.ts`. Open block and flow collections are kept on explicit stacks, so
 // no call depth follows the input.
-import { reasonOf, YAMLError, yamlError } from "../errors.ts";
+import { reasonOf, YAMLError, type YAMLErrorCode, yamlError } from "../errors.ts";
 import type { ResolvedLimits } from "../limits.ts";
 import type { Input } from "../types.ts";
 import {
@@ -95,11 +95,31 @@ class Parser extends Scanner {
   private upperAnchor = -1;
   private upperTag = -1;
   private upperTagId = -1;
+  /** Where the line of the latest implicit key of an open mapping begins. */
+  private keyFrom = 0;
 
   constructor(text: string, limits: ResolvedLimits, table?: Int32Array) {
     super(text, limits);
     // A guess at the number of records; the table doubles when it is short.
     this.records = table ?? new Int32Array(S.FIELDS * (16 + Math.min(text.length >> 3, 1 << 16)));
+  }
+
+  /**
+   * The next key of an open mapping is on one line, so whatever is found wrong
+   * further on, the line break before it already cannot belong.
+   */
+  protected override fail(message: string, offset = this.pos, code?: YAMLErrorCode): never {
+    if (this.exact && this.place === KEY && (code === undefined || code === "syntax")) {
+      const end = this.lineEnd(this.keyFrom);
+      if (offset > end) {
+        const fits = message.startsWith("expected") || message.startsWith(ONE_LINE);
+        // What was found further on does not fit the place, apart from its hint.
+        const open = message.includes("opened at");
+        const hint = open ? "; is a closing quote or bracket missing?" : "";
+        super.fail(fits ? message : ONE_LINE + hint, end);
+      }
+    }
+    super.fail(message, offset, code);
   }
 
   // ---- records -----------------------------------------------------------
@@ -432,14 +452,19 @@ class Parser extends Scanner {
    * What is wrong with a character that no node starts with; `wanted` says that
    * a flow collection needs a value here.
    */
-  private cannotStart(wanted: boolean): string {
+  private cannotStart(wanted: boolean): never {
     const code = this.text.codePointAt(this.pos) as number;
-    if (code === BOM || this.pos === this.bad) return notAllowed(this.text, this.pos);
+    if (code === BOM || this.pos === this.bad) this.fail(notAllowed(this.text, this.pos));
+    // `-`, `?` and `:` can begin a plain scalar, so it is what follows one that
+    // cannot belong.
+    const begins = code === 0x2d || code === 0x3f || code === 0x3a;
+    const at = begins && this.exact ? this.pos + 1 : this.pos;
+    if (at === this.bad) this.fail(notAllowed(this.text, at), at);
     const character = String.fromCodePoint(code);
     const reserved = character === "@" || character === "`" ? "is reserved and " : "";
     const what = `"${shortened(character)}" ${reserved}cannot start a value`;
     const advice = "put the value in quotes";
-    return wanted ? `expected a value: ${what}; ${advice}` : `${what}; ${advice}`;
+    this.fail(wanted ? `expected a value: ${what}; ${advice}` : `${what}; ${advice}`, at);
   }
 
   /** Reads one node inside a flow collection; a collection is left open. */
@@ -483,7 +508,10 @@ class Parser extends Scanner {
       const key = !frame.mapping && !frame.explicit;
       if (this.processed && (key || frame.state === AFTER_VALUE)) {
         this.flowSeparate(minIndent, frame);
-        if (text.charCodeAt(this.pos) === 0x3a) this.fail(ONE_LINE, start);
+        if (text.charCodeAt(this.pos) === 0x3a) {
+          if (!this.exact) this.fail(ONE_LINE, start);
+          this.fail(key ? ONE_LINE : 'a ":" cannot follow this value; is a "," missing?');
+        }
       }
       this.scalar(start, end, anchor, tag, tagId);
     } else if (
@@ -495,11 +523,15 @@ class Parser extends Scanner {
     } else if (code === 0x3f) {
       // Before `,[]{}` it starts no plain scalar either [126]: a `?` can go
       // on, so what follows is what cannot belong.
-      this.fail("white space must follow this ?", this.pos + 1);
+      const at = this.pos + 1;
+      let wrong = "white space must follow this ?";
+      if (at === this.bad) wrong = notAllowed(text, at);
+      else if (isBlank(text.charCodeAt(at))) wrong = 'a "?" cannot stand here';
+      this.fail(wrong, at);
     } else {
       // Past the end there is no character, and `code` is NaN.
       if (this.pos >= this.length) this.unclosed(this.bracket(frame));
-      this.fail(this.cannotStart(true));
+      this.cannotStart(true);
     }
   }
 
@@ -623,6 +655,12 @@ class Parser extends Scanner {
       }
     } else {
       if (!closesEntry(text.charCodeAt(this.pos))) {
+        // Only an alias leaves a `:` that white space has to follow.
+        const colon = text.charCodeAt(this.pos) === 0x3a;
+        if (this.exact && colon && this.records[(this.count - 1) * S.FIELDS] === S.ALIAS) {
+          const same = frame.mapping || this.lineStart === frame.keyLine;
+          if (same) this.fail('expected white space after ":"', this.pos + 1);
+        }
         this.fail(this.wantsComma(frame));
       }
       if (frame.mapping || frame.pair) this.emit(S.SCALAR, this.last, this.last);
@@ -658,6 +696,18 @@ class Parser extends Scanner {
     if (this.kinds.pop() === AWAITING_VALUE) this.empty(this.last, -1, -1, -1);
     this.indents.pop();
     this.close(this.opened.pop() as number, this.last);
+  }
+
+  /**
+   * Where a line that had to be `---` or `...` stops being one, for the `-` or
+   * `.` at `at`; `at` itself for anything else.
+   */
+  private pastMarker(at: number): number {
+    const code = this.text.charCodeAt(at);
+    if (!this.exact || at !== this.lineStart || (code !== 0x2d && code !== 0x2e)) return at;
+    let end = at + 1;
+    while (end < at + 3 && this.text.charCodeAt(end) === code) end++;
+    return end;
   }
 
   private blankAfter(at: number): boolean {
@@ -755,7 +805,9 @@ class Parser extends Scanner {
           this.empty(at, this.anchor, this.tag, this.tagId);
           this.tentative = -1;
         } else {
-          if (!collection) this.fail(this.noCollection(false, fresh, tabbed), start);
+          // `:x` would be a plain scalar, so what follows cannot belong.
+          if (!collection)
+            this.fail(this.noCollection(false, fresh, tabbed), this.exact ? at + 1 : start);
           this.tentative = -1;
           const record = this.open(
             S.MAPPING_START,
@@ -773,7 +825,7 @@ class Parser extends Scanner {
         this.place = VALUE;
       } else {
         if (!collection || properties || place === KEY) {
-          this.fail(this.noCollection(code === 0x2d, fresh, tabbed), start);
+          this.fail(this.noCollection(code === 0x2d, fresh, tabbed), this.exact ? at + 1 : start);
         }
         this.tentative = -1;
         const sequence = code === 0x2d;
@@ -794,7 +846,7 @@ class Parser extends Scanner {
     }
 
     if (code === 0x7c || code === 0x3e) {
-      if (place === KEY) this.fail("a block scalar cannot be a key", start);
+      if (place === KEY) this.fail("a block scalar cannot be a key");
       this.joinProperties();
       this.blockScalar(n);
       return false;
@@ -829,14 +881,14 @@ class Parser extends Scanner {
     } else if (code === 0x22 || code === 0x27) {
       end = this.quoted(minIndent);
     } else if (code === 0x2a) {
-      if (properties) this.fail("an alias cannot have an anchor or tag", start);
+      if (properties) this.fail("an alias cannot have an anchor or tag");
       this.readAnchor();
       end = this.last = this.pos;
       alias = true;
     } else if (this.plainStart(code, false)) {
       end = this.plain(minIndent, false);
     } else {
-      this.fail(this.cannotStart(false), code === BOM ? this.pos : start);
+      this.cannotStart(false);
     }
 
     if (this.keyFollows()) {
@@ -846,13 +898,15 @@ class Parser extends Scanner {
       // Each form of key is refused at its own place, which also settles
       // whether a scalar is recorded before the refusal.
       if (this.lineStart !== line) {
-        // A flow collection is refused at its closing bracket.
+        // The node is a valid value up to here: the `:` is what cannot follow
+        // it, or what follows a `:` that plain text would have taken.
         if (flow) {
           this.count--;
-          this.fail(ONE_LINE, end - 1);
+          this.fail(ONE_LINE, this.exact ? colon : end - 1);
         }
-        if (this.style !== S.PLAIN) this.fail(ONE_LINE, start);
-        this.fail(KEY_LINES, place === KEY ? this.lineAfter(start) : colon + 1);
+        if (this.style !== S.PLAIN) this.fail(ONE_LINE, this.exact ? colon : start);
+        const next = place === KEY && !this.exact;
+        this.fail(KEY_LINES, next ? this.lineAfter(start) : colon + 1);
       }
       const quoted = !flow && !alias && this.style !== S.PLAIN;
       if (this.tooLong(start, colon)) {
@@ -863,10 +917,9 @@ class Parser extends Scanner {
         if (!collection) {
           const inline = place === VALUE && !fresh && !alias;
           if (quoted) this.scalar(contentStart, end, this.anchor, this.tag, this.tagId);
-          this.fail(
-            this.noCollection(false, fresh, tabbed),
-            flow || quoted ? colon : inline ? colon + 1 : start,
-          );
+          let at = flow || quoted || alias ? colon : colon + 1;
+          if (!this.exact) at = flow || quoted ? colon : inline ? colon + 1 : start;
+          this.fail(this.noCollection(false, fresh, tabbed), at);
         }
         if (!flow) this.tooDeep(this.depth + 1, start);
         this.tentative = -1;
@@ -902,6 +955,7 @@ class Parser extends Scanner {
       return true;
     }
 
+    this.openKey = collection && this.lineStart === line ? this.pos : -1;
     if (place === KEY) {
       let at = this.pos;
       if (flow && this.lineStart === line) {
@@ -915,6 +969,8 @@ class Parser extends Scanner {
       } else if (!flow && this.style === S.PLAIN && this.lineStart !== line) {
         at = this.plainLine(contentStart, false);
       }
+      // White space may still come before the `:`.
+      while (this.exact && isWhite(text.charCodeAt(at))) at++;
       this.fail("expected : after a key", at);
     }
     if (flow) {
@@ -926,7 +982,7 @@ class Parser extends Scanner {
       this.records[at + S.TAG_ID] = this.tagId;
     } else if (alias) {
       if (this.upperAnchor >= 0 || this.upperTag >= 0) {
-        this.fail("an alias cannot have an anchor or tag", start);
+        this.fail("an alias cannot have an anchor or tag", contentStart);
       }
       this.tentative = -1;
       this.emit(S.ALIAS, contentStart, end);
@@ -984,7 +1040,12 @@ class Parser extends Scanner {
       this.pop();
       this.tentative = -1;
     }
-    if (kinds.length === 0) this.fail("unexpected content after the document's top-level value");
+    if (kinds.length === 0) {
+      this.fail(
+        "unexpected content after the document's top-level value",
+        this.pastMarker(this.pos),
+      );
+    }
     const top = kinds.length - 1;
     if ((indents[top] as number) < indent || this.tab) {
       this.fail(
@@ -1004,8 +1065,12 @@ class Parser extends Scanner {
         return true;
       }
       // A sequence at its mapping's indentation ends at the next key.
-      if (top === 0 || indents[top - 1] !== indent)
-        this.fail('expected "-" to start the next item of the sequence');
+      if (top === 0 || indents[top - 1] !== indent) {
+        // A `-` could still begin the next item, or a marker.
+        const past = top === 0 ? this.pastMarker(at) : at;
+        const dash = this.exact && past === at && code === 0x2d ? at + 1 : past;
+        this.fail('expected "-" to start the next item of the sequence', dash);
+      }
       if (this.tentative < 0) this.tentative = this.count;
       this.pop();
     }
@@ -1028,6 +1093,7 @@ class Parser extends Scanner {
     } else {
       if (code === 0x2d && blank) this.fail("expected a mapping key", at + 1);
       this.place = KEY;
+      this.keyFrom = at;
       this.atLine = true;
     }
     return true;
@@ -1071,8 +1137,8 @@ class Parser extends Scanner {
         continue;
       }
       if (!explicit) {
-        if (directives) this.fail("directives must be followed by ---");
-        if (!ended) this.fail("a new document needs --- here");
+        if (directives) this.fail("directives must be followed by ---", this.pastMarker(at));
+        if (!ended) this.fail("a new document needs --- here", this.pastMarker(at));
       }
       if (this.documents++ >= this.limits.maxDocuments) {
         this.fail("the stream has more documents than maxDocuments", at, "limit");
@@ -1145,6 +1211,8 @@ export function parseSyntax(
     parser = new Parser(text, limits, table);
     parser.deficient = deficient;
     parser.endBreak = endBreak;
+    // Only the drop-in modules read the end of input as a line break.
+    parser.exact = !endBreak;
     parser.stream();
     const { records, count, tags, expanded } = parser;
     return { text, records, count, tags, expanded, endBreak };

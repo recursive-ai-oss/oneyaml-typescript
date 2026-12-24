@@ -60,14 +60,14 @@ const messages: [input: string, expected: string][] = [
   ],
   [
     "[a,\n---\n",
-    'a document marker cannot appear inside the "[" opened at line 1, column 1; is its "]" missing? (line 2, column 1)',
+    'a document marker cannot appear inside the "[" opened at line 1, column 1; is its "]" missing? (line 2, column 4)',
   ],
   [
     "[a {b}]",
     'expected "," or "]" (the "[" opened at line 1, column 1 is still open) (line 1, column 4)',
   ],
   ["a:\n\tb: 1\n", "a tab cannot be used for indentation; use spaces (line 2, column 2)"],
-  ["a:\n  \tb: 1\n", "a tab cannot be used for indentation; use spaces (line 2, column 4)"],
+  ["a:\n  \tb: 1\n", "a tab cannot be used for indentation; use spaces (line 2, column 6)"],
   ["a: 1\n\tb: 2\n", "a tab cannot be used for indentation; use spaces (line 2, column 2)"],
   ["a: [1,\n\t2]\n", "a tab cannot be used for indentation; use spaces (line 2, column 2)"],
   [
@@ -77,14 +77,14 @@ const messages: [input: string, expected: string][] = [
   ["a: %x\n", '"%" cannot start a value; put the value in quotes (line 1, column 4)'],
   [
     "[- a]",
-    'expected a value: "-" cannot start a value; put the value in quotes (line 1, column 2)',
+    'expected a value: "-" cannot start a value; put the value in quotes (line 1, column 3)',
   ],
   [
     "a: b: c\n",
     'a mapping cannot start on the same line as its key; a value that holds ": " needs quotes (line 1, column 6)',
   ],
-  ["a: - b\n", "a sequence cannot start on the same line as its key (line 1, column 4)"],
-  ["--- a: 1\n", "a mapping cannot start on the --- line (line 1, column 5)"],
+  ["a: - b\n", "a sequence cannot start on the same line as its key (line 1, column 5)"],
+  ["--- a: 1\n", "a mapping cannot start on the --- line (line 1, column 7)"],
   [
     "a: 1\n b: 2\n",
     'a key must be on one line; check this line and the one before for a missing ":" or extra spaces (line 2, column 4)',
@@ -100,7 +100,7 @@ const messages: [input: string, expected: string][] = [
   ["a: b\u0007\n", "the character U+0007 is not allowed here (line 1, column 5)"],
   [
     'a: "b\u0007"\n',
-    "the control character U+0007 must be written as an escape, in double quotes (line 1, column 4)",
+    "the control character U+0007 must be written as an escape, in double quotes (line 1, column 6)",
   ],
   [
     "a\n---\nb\n",

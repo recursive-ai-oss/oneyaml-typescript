@@ -69,6 +69,12 @@ export class Scanner {
    * that accepts it. Unset, such a line is an error.
    */
   deficient: number[] | undefined;
+  /**
+   * Errors are placed at the first character that cannot belong. Unset, as for
+   * the drop-in modules, they are mostly where the libraries those replace put
+   * them, which is often where the refused token begins.
+   */
+  exact = true;
   protected readonly text: string;
   protected readonly length: number;
   protected readonly limits: ResolvedLimits;
@@ -80,6 +86,12 @@ export class Scanner {
   protected tab = false;
   /** Just after the last indicator or content read. */
   protected last = 0;
+  /** Just after the last plain scalar. */
+  private plainEnd = -1;
+  /** The `:` that starts a line which would otherwise continue a plain scalar. */
+  private colonBelow = -1;
+  /** Just after a quoted or flow node, or an alias, that a `:` could make a key. */
+  protected openKey = -1;
   /** The next character that needs checking against where it stands. */
   protected bad = NONE;
   private readonly carriageReturns: boolean;
@@ -107,8 +119,33 @@ export class Scanner {
     this.findRestricted(0);
   }
 
+  /**
+   * Raises an error at `offset`. When errors are `exact`, a `:` that could still
+   * be text, or still separate a key, is not the character that cannot belong:
+   * the one after it is.
+   */
   protected fail(message: string, offset = this.pos, code: YAMLErrorCode = "syntax"): never {
-    throw errorAt(code, message, this.text, offset);
+    let at = offset;
+    let what = message;
+    if (this.exact && code === "syntax" && this.text.charCodeAt(at) === 0x3a) {
+      let end = at;
+      while (isWhite(this.text.charCodeAt(end - 1))) end--;
+      // A plain scalar takes a `:` that no white space follows.
+      if (end === this.plainEnd || at === this.colonBelow) at++;
+      else if (
+        this.openKey >= 0 &&
+        end === this.openKey &&
+        !isBlank(this.text.charCodeAt(at + 1))
+      ) {
+        at++;
+        // How a message begins is how one of the drop-in modules files it.
+        what = message.startsWith("expected")
+          ? 'expected white space after the ":" before this'
+          : 'white space must follow the ":" before this';
+      }
+      if (at !== offset && at === this.bad) what = notAllowed(this.text, at);
+    }
+    throw errorAt(code, what, this.text, at);
   }
 
   protected findRestricted(from: number): void {
@@ -229,7 +266,11 @@ export class Scanner {
   protected continuation(minIndent: number, opener: number): void {
     if (this.pos === this.lineStart && this.markerAt(this.pos)) {
       const inside = this.openedAt(opener);
-      this.fail(`a document marker cannot appear inside ${inside}; ${this.missing(opener)}`);
+      // On a line indented enough, `---x` would still be text: what follows the
+      // marker is what makes it one.
+      const past = this.exact && (this.indent >= minIndent || this.deficient !== undefined);
+      const at = past ? this.pos + 3 : this.pos;
+      this.fail(`a document marker cannot appear inside ${inside}; ${this.missing(opener)}`, at);
     }
     if (this.indent < minIndent) {
       if (!this.deficient) this.fail(this.shallow(opener));
@@ -251,7 +292,7 @@ export class Scanner {
     const end = Math.min(S.anchorEnd(this.text, start + 1), this.bad);
     if (end === start + 1) {
       const alias = this.text.charCodeAt(start) === 0x2a;
-      this.fail("an anchor or alias needs a name", alias ? start : end);
+      this.fail("an anchor or alias needs a name", alias && !this.exact ? start : end);
     }
     this.pos = end;
   }
@@ -455,6 +496,7 @@ export class Scanner {
       const code = text.charCodeAt(i);
       if (code === 0x23 || (inFlow && classOf(code) & FLOW)) break;
       const next = this.plainLine(i, inFlow);
+      if (next === i) this.colonBelow = i;
       if (next === i || i >= this.bad) break;
       end = next;
       this.lineStart = line;
@@ -469,7 +511,7 @@ export class Scanner {
       if (text.charCodeAt(end - 1) === 0x3a) end--;
       while (isWhite(text.charCodeAt(end - 1))) end--;
     }
-    this.pos = this.last = end;
+    this.pos = this.last = this.plainEnd = end;
     return end;
   }
 
@@ -496,7 +538,7 @@ export class Scanner {
           this.newline();
           while (isWhite(text.charCodeAt(this.pos))) this.pos++;
           if (this.indent < minIndent && text.charCodeAt(this.lineStart + this.indent) === TAB) {
-            this.fail(TAB_INDENT);
+            this.fail(TAB_INDENT, this.exact ? this.lineStart + this.indent : this.pos);
           }
         } while (isBreak(text.charCodeAt(this.pos)));
         if (this.pos < this.length) this.continuation(minIndent, start);
@@ -508,7 +550,7 @@ export class Scanner {
           const name = codePointName(code);
           this.fail(
             `the control character ${name} must be written as an escape, in double quotes`,
-            this.nodeStart(start, this.anchor, this.tag),
+            this.exact ? i : this.nodeStart(start, this.anchor, this.tag),
           );
         }
         this.unclosed(start, i);
@@ -625,7 +667,7 @@ export class Scanner {
     const [name, first, second] = words;
     // A byte order mark spoils the directive as a whole.
     if (this.bad < stop && text.charCodeAt(this.bad) === BOM) {
-      this.fail("malformed directive", start);
+      this.fail("malformed directive", this.exact ? this.bad : start);
     }
     const malformed = (): never => this.fail("malformed directive", start);
     if (name === "") malformed();
