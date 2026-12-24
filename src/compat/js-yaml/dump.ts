@@ -56,7 +56,7 @@ const CORE = "tag:yaml.org,2002:";
 
 /** Strings that YAML 1.1 reads as booleans. */
 const OLD_BOOLEANS = new Set("y Y yes Yes YES on On ON n N no No NO off Off OFF".split(" "));
-const OLD_BASE60 = /^[-+]?[0-9_]+(?::[0-9_]+)+(?:\.[0-9_]*)?$/;
+const OLD_BASE60 = /^[-+]?[0-9_]+(?=:)(?![0-9_:]*:(?![0-9_]))[0-9_:]*(?:\.[0-9_]*)?$/;
 
 /** A character that only a double-quoted scalar can hold, as an escape. */
 const UNPRINTABLE =

@@ -6,6 +6,7 @@ import { utf8Length } from "../../core/chars.ts";
 import { Chains, KeyGuard, LONG_KEY, numberHash } from "../../core/collisions.ts";
 import { nodeCost } from "../../core/cost.ts";
 import { decode } from "../../core/decode.ts";
+import { skipSeparation } from "../../core/lines.ts";
 import { parseSyntax } from "../../core/parser.ts";
 import * as S from "../../core/syntax.ts";
 import { reasonOf, YAMLError } from "../../errors.ts";
@@ -287,10 +288,7 @@ class Builder {
     const between = this.text.slice(this.documentEnd, this.documentStart);
     for (const match of between.matchAll(directive)) {
       // js-yaml warns from where the next thing starts.
-      const space = /(?:[ \t\r\n]+|#[^\r\n]*)*/y;
-      space.lastIndex = this.documentEnd + match.index + match[0].length;
-      space.exec(this.text);
-      const end = space.lastIndex;
+      const end = skipSeparation(this.text, this.documentEnd + match.index + match[0].length);
       const [, name, argument = ""] = match;
       if (name === "YAML") {
         const minor = Number(argument.slice(argument.indexOf(".") + 1));

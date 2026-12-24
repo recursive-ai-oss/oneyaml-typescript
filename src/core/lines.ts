@@ -42,6 +42,13 @@ export function isBlankRange(text: string, from: number, to: number): boolean {
   return true;
 }
 
+/** Where the spaces and tabs that end at `end` start. */
+export function blanksStart(text: string, end: number): number {
+  let i = end;
+  while (text.charCodeAt(i - 1) === 0x20 || text.charCodeAt(i - 1) === 0x09) i--;
+  return i;
+}
+
 export function onlyBlanksBefore(text: string, pos: number): boolean {
   return isBlankRange(text, lineStart(text, pos), pos);
 }
@@ -128,8 +135,23 @@ export function commentLine(text: string, pos: number): number {
   return text.charCodeAt(i) === 0x23 ? i - pos : -1;
 }
 
-export const nextDocument =
-  /(?:\ufeff?[ \t]*(?:#[^\r\n]*)?(?:\r\n|\r|\n))*\ufeff?---(?=[ \t\r\n]|$)/y;
+// Text of any length is scanned by hand here: a regular expression that repeats
+// a group keeps state for every repetition, and runs out of room for it.
+
+/** Whether nothing but empty and comment lines stands between `pos` and a `---`. */
+function headsDocument(text: string, pos: number): boolean {
+  let at = pos;
+  for (;;) {
+    let i = text.charCodeAt(at) === BOM ? at + 1 : at;
+    while (text.charCodeAt(i) === 0x20 || text.charCodeAt(i) === 0x09) i++;
+    if (text.charCodeAt(i) === 0x23) i = lineEnd(text, i);
+    if (!isBreakAt(text, i)) break;
+    at = nextLine(text, i);
+  }
+  if (text.charCodeAt(at) === BOM) at++;
+  if (!text.startsWith("---", at)) return false;
+  return at + 3 === text.length || " \t\r\n".includes(text[at + 3] as string);
+}
 
 /**
  * Past the comment lines from `pos` that are indented deeper than `column`.
@@ -140,17 +162,18 @@ export function deeperComments(text: string, pos: number, column: number): numbe
   let at = pos;
   while (at < text.length && commentLine(text, at) > column) at = nextLine(text, at);
   if (at === pos) return pos;
-  nextDocument.lastIndex = pos;
-  return nextDocument.test(text) ? pos : at;
+  return headsDocument(text, pos) ? pos : at;
 }
-
-export const separation = /(?:[ \t\r\n\ufeff]+|#[^\r\n]*)*/y;
 
 /** Past white space, breaks and comments. */
 export function skipSeparation(text: string, pos: number): number {
-  separation.lastIndex = pos;
-  separation.exec(text);
-  return separation.lastIndex;
+  let i = pos;
+  for (;;) {
+    const code = text.charCodeAt(i);
+    if (code === 0x23) i = lineEnd(text, i);
+    else if (code === 0x20 || code === 0x09 || code === 0x0a || code === 0x0d || code === BOM) i++;
+    else return i;
+  }
 }
 
 /**
@@ -210,7 +233,12 @@ export function leadingComments(
 
 /** The comment on the line of a block scalar's header, with the space before it. */
 export function headerComment(text: string, start: number): string {
-  return /[ \t]+#.*$/.exec(text.slice(start, lineEnd(text, start)))?.[0] ?? "";
+  const line = text.slice(start, lineEnd(text, start));
+  for (let at = line.indexOf("#"); at >= 0; at = line.indexOf("#", at + 1)) {
+    const space = blanksStart(line, at);
+    if (space < at) return line.slice(space);
+  }
+  return "";
 }
 
 /** The indentation of the first content line of a block scalar, or -1. */

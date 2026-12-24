@@ -833,8 +833,12 @@ class Composer {
   private trailing(begin: number): number {
     const source = this.text.slice(begin, this.at);
     if (/^[^\n#]*\+/.test(source)) return 0;
-    const tail = /(?:\n[ \t\r]*)*$/.exec(source)?.[0] ?? "";
-    return Math.max(0, tail.split("\n").length - 2);
+    // The breaks in the white space that ends it, less one.
+    let breaks = 0;
+    for (let i = source.length - 1; i >= 0 && " \t\r\n".includes(source[i] as string); i--) {
+      if (source[i] === "\n") breaks++;
+    }
+    return Math.max(0, breaks - 1);
   }
 
   compose(): void {

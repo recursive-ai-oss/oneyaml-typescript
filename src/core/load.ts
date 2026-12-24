@@ -922,7 +922,10 @@ function exactDecimal(source: string): string {
   const [mantissa = "", power = "0"] = source.split(/[eE]/);
   const [whole = "", fraction = ""] = mantissa.replace(/^[-+]/, "").split(".");
   const all = (whole + fraction).replace(/^0+/, "");
-  const digits = all.replace(/0+$/, "");
+  // By hand: `/0+$/` takes time with the square of a run of zeros inside.
+  let end = all.length;
+  while (all.charCodeAt(end - 1) === 0x30) end--;
+  const digits = all.slice(0, end);
   const exponent = BigInt(power) - BigInt(fraction.length) + BigInt(all.length - digits.length);
   return `${source.startsWith("-") ? "-" : ""}${digits}e${exponent}`;
 }

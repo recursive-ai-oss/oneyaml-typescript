@@ -166,6 +166,37 @@ interface Text {
 // Breaks not at the end of a run.
 const inner = /(^|(?<!\n))\n+(?!\n|$)/g;
 
+/**
+ * Folded text with each more indented line, and the empty lines after it, joined
+ * to what comes before as written: those breaks are not folded.
+ */
+function keepIndented(text: string): string {
+  const line = /(?:^|\n)[\t ].*/g;
+  const blank = /[\n\t ]*/y;
+  let out = "";
+  let done = 0;
+  // Where the white space last looked through ends: not looked through again.
+  let stop = 0;
+  for (let match = line.exec(text); match; match = line.exec(text)) {
+    const from = match[0].startsWith("\n") ? match.index + 1 : match.index;
+    let end = line.lastIndex;
+    if (end >= stop) {
+      blank.lastIndex = end;
+      blank.test(text);
+      stop = blank.lastIndex;
+    }
+    let kept = end;
+    // The empty lines go with it if something other than white space follows.
+    if (stop > end && text[stop - 1] === "\n") {
+      kept = stop - 1;
+      end = stop;
+    }
+    out += text.slice(done, match.index) + text.slice(from, kept);
+    done = line.lastIndex = end;
+  }
+  return out + text.slice(done);
+}
+
 function block(item: Text, place: Place, report: Report): string {
   const { type, comment } = item;
   let { value } = item;
@@ -220,11 +251,8 @@ function block(item: Text, place: Place, report: Report): string {
     report.commented = true;
   }
   if (!literal) {
-    const folded = value
-      .replace(/\n+/g, "\n$&")
-      // More-indented lines are not folded.
-      .replace(/(?:^|\n)([\t ].*)(?:([\n\t ]*)\n(?![\n\t ]))?/g, "$1$2")
-      .replace(/\n+/g, `$&${indent}`);
+    const folded = value.replace(/\n+/g, "\n$&");
+    const laidOut = keepIndented(folded).replace(/\n+/g, `$&${indent}`);
     let fallBack = false;
     const overflow =
       blockQuote !== "folded" && type !== "BLOCK_FOLDED"
@@ -232,7 +260,7 @@ function block(item: Text, place: Place, report: Report): string {
             fallBack = true;
           }
         : undefined;
-    const body = fold(`${start}${folded}${end}`, indent, "block", {
+    const body = fold(`${start}${laidOut}${end}`, indent, "block", {
       ...foldOptions(place, true),
       onOverflow: overflow,
     });

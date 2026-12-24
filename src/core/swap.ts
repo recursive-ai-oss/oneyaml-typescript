@@ -42,8 +42,9 @@ const follows = " \t\r\n]},";
 
 // Words of letters, digits and marks that mean nothing to YAML where they are;
 // a `:` only with such a character after it, as in `name:tag`.
-const plainWords =
-  /^[A-Za-z0-9_/](?:[\w./@+=~-]|:(?=[\w./@+=~-]))*(?: (?:[\w./@+=~-]|:(?=[\w./@+=~-]))+)*$/;
+// Looked at in two passes, neither of which repeats a group.
+const wordCharacters = /^[A-Za-z0-9_/][\w./@+=~: -]*$/;
+const outOfPlace = /:(?![\w./@+=~-])| (?![\w./@+=~:-])/;
 /** Every string taken here is made of these, however it is written. */
 const printable = /^[ -~]*$/;
 /** Far below the longest string an engine holds, so that writing cannot fail. */
@@ -181,11 +182,8 @@ export class Swaps {
     const readsBack =
       item.plain ||
       (written.style === S.PLAIN
-        ? plainWords
-        : written.style === S.SINGLE_QUOTED
-          ? singleQuoted
-          : doubleQuoted
-      ).test(text);
+        ? wordCharacters.test(text) && !outOfPlace.test(text)
+        : (written.style === S.SINGLE_QUOTED ? singleQuoted : doubleQuoted).test(text));
     if (!readsBack || text.length > limits.maxScalarBytes) return false;
     // A scalar that already holds the value keeps its spelling.
     const identity = scalarIdentity(item);

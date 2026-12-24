@@ -51,7 +51,7 @@ const words = new Set([
 // Covers both schemas' integers and floats, sexagesimals, repeated signs and
 // the lone point that YAML 1.1 also takes for a float.
 const number =
-  /^[-+]*(?:\.(?:inf|Inf|INF|nan|NaN|NAN)?|(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?|[0-9]+(?::[0-5]?[0-9])+(?:\.[0-9]*)?)$/;
+  /^[-+]*(?:\.(?:inf|Inf|INF|nan|NaN|NAN)?|(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?|[0-9]+(?=:)(?![0-9:]*:(?![0-5]?[0-9](?![0-9])))[0-9:]*(?:\.[0-9]*)?)$/;
 // A radix prefix in any case, with signs on either side of it.
 const radix = /^[-+]*0[xXoObB][-+]*[0-9a-fA-F_]+$/;
 const timestamp =
@@ -325,8 +325,8 @@ const core = "tag:yaml.org,2002:";
 // the inside of `!<...>`.
 // A `%25`, or the escape of a byte outside ASCII, is read as it is written, so
 // its `%` is not encoded again.
-const outsideSuffix = /(?:(?!%(?:25|[89A-Fa-f][0-9A-Fa-f]))[^0-9A-Za-z\-#;/?:@&=+$_.~*'()])+/g;
-const outsideUri = /(?:(?!%(?:25|[89A-Fa-f][0-9A-Fa-f]))[^0-9A-Za-z\-#;/?:@&=+$,_.!~*'()[\]])+/g;
+const outsideSuffix = /[^0-9A-Za-z\-#;/?:@&=+$_.~*'()%]+|%(?!25|[89A-Fa-f][0-9A-Fa-f])/g;
+const outsideUri = /[^0-9A-Za-z\-#;/?:@&=+$,_.!~*'()[\]%]+|%(?!25|[89A-Fa-f][0-9A-Fa-f])/g;
 
 function percentEncode(run: string): string {
   try {

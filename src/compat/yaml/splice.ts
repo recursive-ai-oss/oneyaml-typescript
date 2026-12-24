@@ -216,6 +216,7 @@ class Splicer {
   private readonly handles: Handles = {};
   private step = 2;
   private indentSeq = true;
+  private lineStarts: number[] | undefined;
 
   constructor(
     origin: Origin,
@@ -238,6 +239,28 @@ class Splicer {
     };
   }
 
+  /**
+   * The column of `offset`, as `columnOf` gives it. Found by the starts of the
+   * lines, so that a long line is not looked back over for each of its entries.
+   */
+  private columnAt(offset: number): number {
+    let starts = this.lineStarts;
+    if (starts === undefined) {
+      const text = this.source;
+      starts = this.lineStarts = [0];
+      for (let i = text.indexOf("\n"); i >= 0; i = text.indexOf("\n", i + 1)) starts.push(i + 1);
+    }
+    let low = 1;
+    let high = starts.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if ((starts[middle] as number) <= offset) low = middle + 1;
+      else high = middle;
+    }
+    const start = starts[low - 1] as number;
+    return offset - start - (start === 0 && this.source.charCodeAt(0) === 0xfeff ? 1 : 0);
+  }
+
   /** The indentation the source uses, so that new lines match it. */
   private detectLayout(): void {
     let step = 0;
@@ -247,8 +270,8 @@ class Splicer {
       const value = node.value as any;
       const key = node.key as any;
       if (!isCollection(value) || (value as any).flow || !key?.range) continue;
-      const keyColumn = columnOf(this.source, key.range[0]);
-      const column = columnOf(this.source, (value as any).range[0]);
+      const keyColumn = this.columnAt(key.range[0]);
+      const column = this.columnAt((value as any).range[0]);
       if (column > keyColumn) step ||= column - keyColumn;
       if (!isMap(value)) seq ??= column > keyColumn;
       if (step && seq !== undefined) break;
@@ -341,7 +364,7 @@ class Splicer {
     if (from === to) return null;
     const block = BLOCK_STYLES.has(was.type as string);
     const place = this.place(column + this.step, flow, key);
-    place.indentAtStart = columnOf(this.source, from);
+    place.indentAtStart = this.columnAt(from);
     const report: Report = {};
     let text = scalarText(node, place, report);
     // A block scalar takes its last break with it.
@@ -391,7 +414,7 @@ class Splicer {
     let column = 0;
     for (let i = 0, at = was.range[0] as number; i < old.length; i++) {
       const start = this.skip(at, false);
-      if (i === 0) column = columnOf(text, start);
+      if (i === 0) column = this.columnAt(start);
       starts.push(start);
       at = this.itemStop(old[i], column);
     }
@@ -405,7 +428,8 @@ class Splicer {
         const relead = !sameLead(head(items[i]), head(old[i]));
         if (relead)
           return (yield this.rebuild(node, was, indexes, starts, stops, column)) as Edit[];
-        if (change) edits.push(...change);
+        // One at a time: a call takes only so many arguments.
+        if (change) for (const edit of change) edits.push(edit);
         else {
           const rendered = (yield this.render(items[i], column, map)) as string;
           edits.push({ from: starts[i] as number, to: stops[i] as number, text: rendered });
@@ -430,7 +454,7 @@ class Splicer {
     const old = was.items as any[];
     const map = isMap(was);
     const first = starts[0] as number;
-    const lineStart = first - columnOf(text, first);
+    const lineStart = first - this.columnAt(first);
     // `- a: 1`: the first entry continues the line of the dash.
     const compact = !/^[ \ufeff]*$/.test(text.slice(lineStart, first));
     let from = compact ? first : lineStart;
@@ -447,6 +471,9 @@ class Splicer {
     const pad = " ".repeat(column);
     const used = new Set<number>();
     let out = "";
+    // Kept apart from `out`: asking a string for its end after each addition
+    // copies the whole of it, every time.
+    let atLineStart = true;
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       let index = indexes[i] as number;
@@ -458,7 +485,7 @@ class Splicer {
         lead =
           index === 0
             ? text.slice(from, compact ? from : lineStart)
-            : text.slice(stops[index - 1] as number, start - columnOf(text, start));
+            : text.slice(stops[index - 1] as number, start - this.columnAt(start));
       } else {
         lead = this.lead(head(item), column);
       }
@@ -469,10 +496,12 @@ class Splicer {
           : null;
       if (change) body = apply(text, starts[index] as number, stops[index] as number, change);
       else body = (yield this.render(item, column, map)) as string;
-      if (out && !out.endsWith("\n")) out += "\n";
+      if (!atLineStart) out += "\n";
       // A comment on the first of compact entries starts after the dash.
-      if (compact && i === 0) out += lead ? `${lead.trimStart()}${pad}${body}` : body;
-      else out += lead + pad + body;
+      let entry = lead + pad + body;
+      if (compact && i === 0) entry = lead ? `${lead.trimStart()}${pad}${body}` : body;
+      out += entry;
+      if (entry) atLineStart = entry.endsWith("\n");
     }
     if (to > 0 && text[to - 1] !== "\n") out = out.replace(/\n$/, "");
     else if (!out.endsWith("\n")) out += "\n";

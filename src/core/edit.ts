@@ -14,6 +14,7 @@ import { resolvePlain } from "./core-schema.ts";
 import { shortened } from "./errors.ts";
 import {
   blankLines,
+  blanksStart,
   commentAfter,
   commentLine,
   contentIndent,
@@ -1427,7 +1428,10 @@ const header = /[|>](?:([1-9])([+-]?)|([+-]?)([1-9])?)/y;
 /** The comment on the line of a block collection's properties. */
 function headComment(node: Node): string {
   const props = propsOf(node);
-  return /^[^\r\n#]*?([ \t]+#[^\r\n]*)/.exec(props)?.[1] ?? "";
+  // From the first `#` of the first line, if a space or tab is before it.
+  const at = props.search(/[#\r\n]/);
+  if (props[at] !== "#" || blanksStart(props, at) === at) return "";
+  return props.slice(blanksStart(props, at), lineEnd(props, at));
 }
 
 /**
@@ -1576,7 +1580,7 @@ function aroundRemoved(before: string, separated: string, last: boolean): string
     return kept !== head && !kept.includes("#") ? rest : kept + rest;
   }
   if (!rest.includes("#")) return head;
-  return (/^[\r\n]/.test(rest) ? head.replace(/[ \t]+$/, "") : head) + rest;
+  return (/^[\r\n]/.test(rest) ? head.slice(0, blanksStart(head, head.length)) : head) + rest;
 }
 
 /** Whether a tag still describes the value, and reads back as exactly it. */

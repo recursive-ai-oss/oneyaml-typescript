@@ -191,7 +191,7 @@ const timestamp: Resolver = {
 const intTime: Resolver = {
   name: "int",
   format: "TIME",
-  test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+$/,
+  test: /^[-+]?[0-9][0-9_]*(?=:)(?![0-9:]*:(?![0-5]?[0-9](?::|$)))[0-9:]*$/,
   resolve(text, big, max = MAX_DIGITS) {
     if (text.length > max && text.replace(/[-+_:]/g, "").length > max) {
       tooManyDigits(max);
@@ -202,7 +202,7 @@ const intTime: Resolver = {
 const floatTime: Resolver = {
   name: "float",
   format: "TIME",
-  test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*$/,
+  test: /^[-+]?[0-9][0-9_]*(?=:)(?![0-9:]*:(?![0-5]?[0-9][:.]))[0-9:]*\.[0-9_]*$/,
   resolve: (text) => ({ value: sexagesimal(text, false), format: "TIME" }),
 };
 

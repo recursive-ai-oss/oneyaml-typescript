@@ -238,3 +238,11 @@ test("the drop-in modules read it as js-yaml and yaml do", () => {
     }
   }
 });
+
+test("a comment on the header stays whole when the value changes", () => {
+  for (const separator of ["\u2028", "\u2029"]) {
+    const document = parseDocument(`a: | # x${separator}y # z\n  old\n`);
+    document.set(["a"], "new\n");
+    assert.equal(document.toString(), `a: | # x${separator}y # z\n  new\n`);
+  }
+});

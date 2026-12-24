@@ -93,7 +93,10 @@ export function prettify(source: string, counter: LineCounter, error: YAMLError)
 
   let at = col - 1;
   const starts = counter.lineStarts;
-  let shown = source.substring(starts[line - 1] as number, starts[line]).replace(/[\n\r]+$/, "");
+  let shown = source.substring(starts[line - 1] as number, starts[line]);
+  let stop = shown.length;
+  while (shown[stop - 1] === "\n" || shown[stop - 1] === "\r") stop--;
+  shown = shown.substring(0, stop);
   // At most 80 characters, with the column kept in view.
   if (at >= 60 && shown.length > 80) {
     const from = Math.min(at - 39, shown.length - 79);
