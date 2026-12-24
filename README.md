@@ -9,6 +9,16 @@ what you touch changes.
 [![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933)](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/stability.md#runtimes)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 
+On every file and task of our benchmark, on Node and on Bun, oneyaml is as fast as
+the fastest of js-yaml, yaml and `Bun.YAML`, or faster.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/docs/img/speed-dark.svg">
+  <img alt="Bar chart: how many times as long the fastest other library takes as oneyaml to load, dump and edit YAML files, on Node and on Bun." src="https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/docs/img/speed-light.svg">
+</picture>
+
+[Full results, and how they were measured →](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/performance.md)
+
 ## Why oneyaml
 
 - **Edits that keep your file.** An unedited document writes back byte for byte.
@@ -109,7 +119,9 @@ object on the first line in a slightly different layout.
   [yaml 2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/migrate-yaml.md).
 - **Choosing a library:**
   [how oneyaml compares](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/comparison.md),
-  including where the others are the better choice.
+  including where the others are the better choice,
+  [performance](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/performance.md),
+  [conformance to YAML 1.2](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/conformance.md).
 - **Releases:**
   [changelog](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/CHANGELOG.md),
   [stability and runtimes](https://github.com/recursive-ai-oss/oneyaml-typescript/blob/main/docs/stability.md).

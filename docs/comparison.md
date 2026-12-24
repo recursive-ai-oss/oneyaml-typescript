@@ -36,15 +36,16 @@ Checked on 2026-12-23 with js-yaml 5.6.1 and 4.3.2, yaml 2.9.1 and Bun 1.5.0.
 **Bun.YAML**
 
 - Your program runs only on Bun, and it only reads or writes values. It is built
-  in, so there is nothing to install.
+  in, so there is nothing to install. It is also the closest to oneyaml in speed:
+  loading a small file takes about as long ([Performance](performance.md)).
 - You want to `import` a YAML file as a module, with hot reload, or have the
   bundler read it at build time.
 
 **All three**
 
 - They are used widely today. oneyaml is new.
-- Each states that it passes the YAML test suite. We have not published our
-  results yet.
+- Each states that it passes the YAML test suite, so that is no reason to switch.
+  [Conformance](conformance.md) has our results, with every case that we fail.
 
 ## Where oneyaml is the better choice
 
@@ -52,6 +53,9 @@ Checked on 2026-12-23 with js-yaml 5.6.1 and 4.3.2, yaml 2.9.1 and Bun 1.5.0.
   your change ([Editing](editing.md)).
 - **You apply a JSON Patch or a merge patch to YAML**
   ([Patches](patches.md)). None of the others has one built in.
+- **Speed matters to you.** In our benchmark, oneyaml loads and dumps faster than
+  js-yaml and yaml, and edits faster than yaml. We chose its files and tasks, and it
+  doesn't cover memory or start-up time ([Performance](performance.md)).
 - **You read files from strangers** and want one setting that caps size, depth,
   aliases and numbers ([Limits](limits.md)).
 - **Silent changes to values would hurt you.** Large integers stay exact, unknown

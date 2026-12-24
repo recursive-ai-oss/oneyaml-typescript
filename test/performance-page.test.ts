@@ -1,0 +1,74 @@
+// The performance page: its tables and charts hold what the result files give,
+// and what the README says about speed holds for every row.
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { pathToFileURL } from "node:url";
+
+interface Row {
+  name: string;
+  why: string | null;
+  rounds: number;
+  figures: Map<string, { median: number; faster: number }>;
+}
+interface Chart {
+  LEVEL: number;
+  measured(files: unknown[]): { label: string; rows: Row[] }[];
+  outputs(directory: string, page: string): Record<string, string>;
+}
+interface Figures {
+  readResults(directory: string): { files: unknown[] };
+}
+
+const root = join(import.meta.dirname, "..");
+const read = (path: string): string =>
+  readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
+// Paths the compiler does not follow: the benchmark is plain JavaScript.
+const load = (name: string) => import(pathToFileURL(join(root, "bench", name)).href);
+const { LEVEL, measured, outputs } = (await load("chart.mjs")) as Chart;
+const { readResults } = (await load("figures.mjs")) as Figures;
+
+const results = join(root, "bench/results");
+const some = existsSync(results) && readdirSync(results).some((name) => name.endsWith(".json"));
+const skip = some ? false : "there are no result files";
+
+test("the charts and the tables are those of the result files", { skip }, () => {
+  for (const [path, content] of Object.entries(outputs(results, read("docs/performance.md")))) {
+    assert.ok(read(path) === content, `${path} is out of date: run node bench/chart.mjs`);
+  }
+});
+
+test("the README's claim about speed holds for every row", { skip }, () => {
+  assert.match(
+    read("README.md").replaceAll("\n", " "),
+    /On every file and task of our benchmark, .* is as fast as the fastest of .*, or faster\./,
+  );
+  for (const { label, rows } of measured(readResults(results).files)) {
+    assert.ok(rows.length > 0, `no finished run on ${label}`);
+    for (const { name, why, rounds, figures } of rows) {
+      assert.ok(figures.size > 0, `${label}, ${name}: ${why}`);
+      for (const [library, { median, faster }] of figures) {
+        // A row without a steady figure has only its count of rounds.
+        const holds = why === null ? median >= 1 - LEVEL : faster >= rounds / 2;
+        assert.ok(holds, `${label}, ${name}: ${library} is faster`);
+      }
+    }
+  }
+});
+
+test("the pages show charts that exist", () => {
+  const raw = "https://raw.githubusercontent.com/recursive-ai-oss/oneyaml-typescript/main/";
+  for (const [page, base] of [
+    ["README.md", raw],
+    ["docs/performance.md", ""],
+  ] as const) {
+    const images = Array.from(read(page).matchAll(/ src(?:set)?="([^"]+)"/g), ([, to = ""]) => to);
+    assert.equal(images.length, 2, page);
+    for (const image of images) {
+      assert.ok(image.startsWith(base), image);
+      const path = base === "" ? `docs/${image}` : image.slice(base.length);
+      assert.ok(existsSync(join(root, path)), `${page}: no ${path}`);
+    }
+  }
+});

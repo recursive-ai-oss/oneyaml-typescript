@@ -79,3 +79,10 @@ It prints Markdown tables for each runtime: the runs and their machines, the
 figures of the steady rows, the rows left out and why, the failures, the paired
 counts, and the rows where oneyaml is slower. A figure is the other library's
 time over oneyaml's: above 1.00, oneyaml is faster.
+
+The charts in `docs/img/` and the tables of
+[the performance page](../docs/performance.md) are written from the same files:
+
+```sh
+node bench/chart.mjs
+```
